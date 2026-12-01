@@ -8515,6 +8515,46 @@
         "outputTokens": 912,
         "costUsd": 0.001338
       }
+    },
+    "2026-12-01": {
+      "headline": "Intune’s Android device administrator guidance now marks GMS devices unavailable",
+      "overview": "The dominant substantive update clarifies Android device administrator (DA) management scope across Intune guidance: DA is deprecated and unavailable on devices with Google Mobile Services, while support documentation remains available for some Android 15 and earlier devices without GMS. Separate updates add a concrete Security Copilot permission prerequisite, sharpen Windows Autopilot network and edition guidance, and strengthen staged-rollout advice for app protection changes. Much of the remaining activity involved terminology, formatting, metadata, and procedure clarification.",
+      "adminImpact": "Administrators using DA management should identify affected GMS devices and review another Android management option; no deadline is stated. Security Copilot administrators using Defender device groups must update Microsoft Entra group membership before running applicable agent sessions. Autopilot and app-protection administrators should use the revised planning guidance, although no configuration change is required by those documentation updates.",
+      "keyChanges": [
+        {
+          "title": "Android DA guidance defines the GMS boundary",
+          "detail": "Intune documentation now states that Android device administrator management is deprecated and unavailable on GMS devices. Support documentation remains available for some Android 15 and earlier devices without GMS, with links to further guidance.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-restrictions-47"
+        },
+        {
+          "title": "Security Copilot agent sessions require device-group permissions",
+          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to each applicable device group before a Vulnerability Remediation Agent session runs.",
+          "product": "Security Copilot",
+          "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
+        },
+        {
+          "title": "Autopilot requirements clarify editions and network access",
+          "detail": "Windows Autopilot requirements guidance now explicitly lists Windows 10 and Windows 11 editions and clarifies the DNS and port-access prerequisites for deployments.",
+          "product": "Windows Autopilot",
+          "sourceId": "doc-2026-12-01-windows-autopilot-requirements-microsoft-learn-01"
+        },
+        {
+          "title": "App protection guidance emphasizes staged production rollout",
+          "detail": "The Data Protection Framework guidance revises descriptions of its three protection levels and deployment-ring advice, noting that user-impacting changes may require slower production deployment and communication after preproduction testing.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-data-protection-framework-15"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:42:44.993Z",
+      "usage": {
+        "inputTokens": 5851,
+        "outputTokens": 2576,
+        "costUsd": 0.004261
+      }
     }
   },
   "weeks": {
@@ -10589,6 +10629,52 @@
         "outputTokens": 2151,
         "costUsd": 0.002856
       }
+    },
+    "2026-11-30": {
+      "headline": "Intune clarifies Android device administrator scope for GMS and non-GMS devices",
+      "overview": "The week was dominated by a broad clarification across Intune's Android device administrator guidance. Updated pages state that DA management is deprecated and unavailable on devices with Google Mobile Services (GMS), while support and help documentation remains available for some Android 15 and earlier devices without GMS. Other substantive updates covered a Security Copilot permission prerequisite, app protection rollout guidance, and Windows Autopilot network and edition requirements.",
+      "adminImpact": "Review DA-managed Android devices by GMS status and use the linked guidance to plan alternative management for affected GMS devices; no migration deadline is stated in the supplied updates. Update Microsoft Entra group membership before running applicable Security Copilot sessions, and use the refreshed app protection and Autopilot guidance when planning deployments.",
+      "keyChanges": [
+        {
+          "title": "Android device administrator guidance now draws a GMS boundary",
+          "detail": "Across Intune enrollment, configuration, security, and Android reference material, the updated guidance says DA management is deprecated and unavailable on devices with GMS. It retains support and help documentation for some Android 15 and earlier devices without GMS and adds links to related or ending-support guidance. Administrators should identify affected GMS deployments and review alternative Android management options.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-manage-device-administrator-40"
+        },
+        {
+          "title": "Vulnerability Remediation Agent adds a device-group permission prerequisite",
+          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to each applicable device group before running a session. Update the relevant group memberships, then run the session and verify that vulnerability recommendations appear.",
+          "product": "Security Copilot",
+          "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
+        },
+        {
+          "title": "App protection guidance now addresses slower production rollout",
+          "detail": "The Data Protection Framework update revises descriptions of the three protection levels and deployment-ring guidance. It now says user-impacting changes may require slower production deployment and communication, reinforcing preproduction testing and staged rollout when planning app protection policy changes.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-data-protection-framework-15"
+        },
+        {
+          "title": "Autopilot requirements now list Windows editions and network prerequisites",
+          "detail": "The Windows Autopilot requirements page now explicitly lists Windows 10 and Windows 11 editions and clarifies DNS and port-access requirements. Administrators preparing deployments can use the revised lists to validate supported editions and network readiness.",
+          "product": "Windows Autopilot",
+          "sourceId": "doc-2026-12-01-windows-autopilot-requirements-microsoft-learn-01"
+        },
+        {
+          "title": "Windows unenrollment guidance adds an antivirus re-enable reminder",
+          "detail": "The refreshed procedure covers Intune software removal, device settings, network access, and Company Portal data, and reminds users to re-enable other disabled antivirus protection after Intune Endpoint Protection is removed. Use the updated guidance when directing users through Windows unenrollment.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-unenroll-windows-69"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:42:44.993Z",
+      "usage": {
+        "inputTokens": 8975,
+        "outputTokens": 3761,
+        "costUsd": 0.006308
+      }
     }
   },
   "months": {
@@ -11097,33 +11183,55 @@
         "outputTokens": 7196,
         "costUsd": 0.010003
       }
+    },
+    "2026-12": {
+      "headline": "Android DA scope dominates December Intune guidance as Security Copilot prerequisites are clarified",
+      "overview": "December’s most consequential Intune guidance change was the repeated clarification that Android device administrator (DA) management is deprecated and unavailable on GMS devices, while support documentation remains for some Android 15 and earlier devices without GMS. Separate updates documented a Microsoft Entra group prerequisite for Security Copilot’s Vulnerability Remediation Agent and sharpened app-protection rollout and Windows Autopilot prerequisites. Most remaining updates were wording, metadata, and procedure refinements.",
+      "adminImpact": "Review DA-managed Android devices by GMS status and use another Android management option for affected GMS devices; no migration deadline is supplied, while some Android 15-and-earlier non-GMS scenarios retain support documentation. For Security Copilot, add the agentic user to the Entra group assigned to every applicable Defender device group before running sessions. Use the revised app-protection rollout guidance and Autopilot edition, DNS, and port requirements when planning deployments.",
+      "keyChanges": [
+        {
+          "title": "Intune Android guidance defines GMS limits for device administrator management",
+          "detail": "Updated Android guidance now explicitly states that DA management is deprecated and unavailable on devices with Google Mobile Services (GMS). Support documentation remains available for some Android 15 and earlier devices without GMS, with links to further guidance. No migration deadline is given.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-restrictions-47"
+        },
+        {
+          "title": "Security Copilot requires Entra group membership before remediation sessions",
+          "detail": "When Vulnerability Remediation Agent sessions use Microsoft Defender for Endpoint device groups, the agentic user must be added to the Microsoft Entra group assigned to each applicable device group before the session runs.",
+          "product": "Security Copilot",
+          "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
+        },
+        {
+          "title": "App protection guidance adds slower rollout advice for user-impacting changes",
+          "detail": "The Data Protection Framework guidance now refines descriptions of the three protection levels and deployment-ring guidance. It notes that user-impacting changes may require slower production deployment and communication, reinforcing preproduction testing and staged rollout practices.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-data-protection-framework-15"
+        },
+        {
+          "title": "Windows Autopilot requirements spell out editions and network prerequisites",
+          "detail": "The requirements page now explicitly lists Windows 10 and Windows 11 editions and clarifies DNS and port-access requirements. Administrators can use the revised details to check deployment readiness; no required configuration change is stated.",
+          "product": "Windows Autopilot",
+          "sourceId": "doc-2026-12-01-windows-autopilot-requirements-microsoft-learn-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:42:44.993Z",
+      "usage": {
+        "inputTokens": 5848,
+        "outputTokens": 2913,
+        "costUsd": 0.004665
+      }
     }
   },
   "version": 3,
-  "generatedAt": "2026-11-26T22:58:22.292Z",
+  "generatedAt": "2026-12-01T04:42:44.993Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-10-22": {
-      "inputTokens": 12168,
-      "outputTokens": 17928,
-      "requests": 3,
-      "costUsd": 0.023947
-    },
-    "2026-10-23": {
-      "inputTokens": 34205,
-      "outputTokens": 46912,
-      "requests": 9,
-      "costUsd": 0.063135
-    },
-    "2026-10-26": {
-      "inputTokens": 11325,
-      "outputTokens": 13739,
-      "requests": 3,
-      "costUsd": 0.018752
-    },
     "2026-10-27": {
       "inputTokens": 20694,
       "outputTokens": 26694,
@@ -11273,18 +11381,24 @@
       "outputTokens": 21114,
       "requests": 6,
       "costUsd": 0.029076
+    },
+    "2026-12-01": {
+      "inputTokens": 20674,
+      "outputTokens": 9250,
+      "requests": 3,
+      "costUsd": 0.015235
     }
   },
   "lastRun": {
-    "inputTokens": 9432,
-    "outputTokens": 10259,
+    "inputTokens": 20674,
+    "outputTokens": 9250,
     "requests": 3,
-    "costUsd": 0.014197
+    "costUsd": 0.015235
   },
   "totalUsage": {
-    "inputTokens": 4228742,
-    "outputTokens": 2795487,
-    "requests": 552,
-    "costUsd": 4.200333
+    "inputTokens": 4249416,
+    "outputTokens": 2804737,
+    "requests": 555,
+    "costUsd": 4.215568
   }
 }

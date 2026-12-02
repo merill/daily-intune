@@ -8557,49 +8557,43 @@
       }
     },
     "2026-12-02": {
-      "headline": "Security Copilot agent retirements dominate as Intune clarifies DDM app assignments",
-      "overview": "Retirement and reference cleanup dominated this period. Removed Security Copilot entries record that Device Offboarding could not be set up after April 30, 2026 and was removed June 1, while the Policy Configuration and Change Review agents were scheduled to leave the Intune admin center after August 31. Intune also made the Company Portal prerequisite explicit for available VPP and line-of-business apps delivered through declarative device management, while other edits consolidated Agent Response and admin-task guidance.",
-      "adminImpact": "The listed agent milestones fall before 2 December 2026, so administrators with dependent processes should review their status and transition affected workflows. The supplied guidance points Device Offboarding users toward existing Intune device lifecycle and remediation options. For available DDM app assignments, configure the iOS/iPadOS Company Portal as a DDM-managed app.",
+      "headline": "Windows 11’s five-digit revisions require Intune OS-version limit updates",
+      "overview": "Windows 11 build revisions now exceed four digits, creating a compliance risk for Intune upper OS version limits that end in .9999. The period also adds a specific declarative device management requirement for available VPP and line-of-business apps in Company Portal, while Security Copilot documentation records the removal and retirement of several Intune agents.",
+      "adminImpact": "Audit Intune maximum OS version settings and update limits that assume four-digit revisions. For available DDM app assignments, configure Company Portal itself as a DDM-managed app. The documented Security Copilot agent deadlines—April 30, June 1, and August 31, 2026—have passed by this reporting period, so review any remaining dependencies and transition affected workflows to available alternatives.",
       "keyChanges": [
         {
-          "title": "Policy Configuration and Change Review retirement guidance records an August 31 cutoff",
-          "detail": "The removed Change Review Agent entry states that the Policy Configuration Agent and Change Review Agent would no longer be available in the Microsoft Intune admin center after August 31, 2026, with existing experiences available until then. Administrators should review affected processes and avoid new dependencies on those experiences.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-02-change-review-agent-09"
+          "title": "Five-digit Windows 11 revisions can break upper OS version limits",
+          "detail": "The Message Center warns that Windows 11 build revision numbers now reach five digits. Devices may be marked noncompliant when an upper OS version limit ends in .9999; review and update affected Intune configurations to avoid access issues.",
+          "product": "Intune",
+          "sourceId": "MC1575953"
         },
         {
-          "title": "Device Offboarding had separate setup and removal cutoffs",
-          "detail": "The removed guidance states that Device Offboarding could not be set up after April 30, 2026, would be removed from the Intune admin center on June 1, 2026, and that existing configurations remained usable until removal. It directs administrators toward existing Intune device lifecycle and remediation options for replacement workflows.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-02-device-offboarding-agent-10"
-        },
-        {
-          "title": "Company Portal must be DDM-managed to display available VPP and LOB apps",
-          "detail": "Updated Apple VPP guidance says iOS/iPadOS Company Portal supports available VPP and line-of-business apps managed through declarative device management. The Company Portal itself must be configured as a DDM-managed app for those assignments to appear.",
+          "title": "Company Portal must be DDM-managed for available VPP and LOB apps",
+          "detail": "Updated iOS/iPadOS guidance says Company Portal supports available-for-enrolled-devices apps managed through declarative device management, including VPP and line-of-business apps assigned to user groups. Company Portal must itself be configured as a DDM-managed app for users to see those assignments.",
           "product": "Intune",
           "sourceId": "doc-2026-12-02-manage-vpp-apple-01"
         },
         {
-          "title": "Archive guidance now covers selecting risk-based Multi Admin Approval suggestions",
-          "detail": "The Archive entry now explains that administrators can select available risk-based suggestions in the Multi Admin Approval experience and removes inline links from the entry. Use the revised entry when locating this Agent Response guidance.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-02-archive-06"
+          "title": "Policy Configuration and Change Review agents pass their August retirement date",
+          "detail": "The documentation states that the Policy Configuration Agent and Change Review Agent, along with their associated experiences, are no longer available in the Intune admin center after August 31, 2026. Existing experiences were available only until that date; review dependent processes and plan alternatives.",
+          "product": "Security Copilot",
+          "sourceId": "doc-2026-12-02-change-review-agent-09"
         },
         {
-          "title": "Unified Admin tasks now identifies three documented source capabilities",
-          "detail": "The updated page lists Endpoint Privilege Management, Microsoft Defender, and Multi Admin Approval as sources for the unified Admin tasks view, while removing Device Offboarding references.",
-          "product": "Endpoint Privilege Management",
-          "sourceId": "doc-2026-12-02-admin-tasks-05"
+          "title": "Device Offboarding Agent had separate setup and removal deadlines",
+          "detail": "The Device Offboarding Agent could not be set up after April 30, 2026 and was scheduled for removal from the Intune admin center on June 1, 2026. Existing configurations were usable until removal; the guidance calls for completing active actions and moving workflows to other Intune device lifecycle and remediation options.",
+          "product": "Security Copilot",
+          "sourceId": "doc-2026-12-02-device-offboarding-agent-10"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:43:38.392Z",
+      "generatedAt": "2026-12-02T12:26:16.335Z",
       "usage": {
-        "inputTokens": 2536,
-        "outputTokens": 6345,
-        "costUsd": 0.008121
+        "inputTokens": 2653,
+        "outputTokens": 2633,
+        "costUsd": 0.00369
       }
     }
   },
@@ -10677,49 +10671,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "Android device administrator guidance now separates GMS limits from non-GMS support",
-      "overview": "This was primarily a documentation-maintenance week: 77 items were updated, none were new, and six were removed. The consequential changes are concentrated in repeated Android device administrator guidance, a newly documented Security Copilot Vulnerability Remediation Agent permission prerequisite, retirement language for Policy Configuration Agent experiences, and more specific DDM Company Portal and app-protection rollout guidance. Most remaining representative updates are wording, metadata, formatting, and tutorial-step refinements across Intune and Windows Autopilot.",
-      "adminImpact": "Review Android device administrator-managed GMS devices and the linked ending-support guidance; the supplied entries do not state a migration deadline. For Vulnerability Remediation Agent sessions using Microsoft Defender for Endpoint device groups, add the agentic user to each applicable Microsoft Entra group first. Configure iOS/iPadOS Company Portal as a DDM-managed app when users need available DDM VPP or line-of-business assignments. For Policy Configuration Agent, review dependencies against the recorded August 31, 2026 cutoff, complete active runs, and avoid new dependencies as indicated. Use the revised staged-rollout guidance for user-impacting app protection changes.",
+      "headline": "Five-digit Windows 11 revisions can trigger Intune noncompliance without limit updates",
+      "overview": "A Message Center warning is the week’s clearest operational change: Windows 11 revision numbers now reach five digits, so Intune upper OS version limits ending in .9999 may mark devices noncompliant. Other significant updates clarify Android device-administrator scope, add a Security Copilot agent permission prerequisite, record the Policy Configuration Agent retirement path, and define a DDM prerequisite for available iOS/iPadOS app assignments.",
+      "adminImpact": "Review Intune configurations with Windows 11 upper OS version limits ending in .9999 and update them for five-digit revisions. Inventory Android device-administrator deployments by GMS status, add the Security Copilot agentic user to each applicable Defender device-group Entra group, verify dependencies on Policy Configuration Agent experiences, and configure Company Portal as a DDM-managed app when using available DDM app assignments.",
       "keyChanges": [
         {
-          "title": "Android DA guidance now states the GMS restriction and non-GMS scope",
-          "detail": "Across Intune enrollment, configuration, and security pages, the updated text says Android device administrator (DA) management is deprecated and unavailable on devices with Google Mobile Services (GMS). It also says support documentation remains for some Android 15 and earlier devices without GMS and adds related guidance links, clarifying the remaining non-GMS documentation scope.",
+          "title": "Windows 11 five-digit revisions invalidate .9999 upper-version assumptions",
+          "detail": "Microsoft warns that Windows 11 build revision numbers now exceed four digits and reach five digits. Devices may be marked noncompliant when an Intune upper OS version limit ends in .9999; review and update affected configurations to avoid access issues.",
+          "product": "Intune",
+          "sourceId": "MC1575953"
+        },
+        {
+          "title": "Android device administrator guidance defines GMS and non-GMS boundaries",
+          "detail": "The Configure Noncompliance Actions guidance now says Android device administrator (DA) management is deprecated and unavailable on GMS devices. Support documentation remains for some Android 15 and earlier devices without GMS, with a link to more information; administrators should review another Android management option.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-configure-noncompliance-actions-50"
         },
         {
-          "title": "Vulnerability Remediation Agent adds a Defender device-group permission prerequisite",
-          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must belong to the Microsoft Entra group assigned to every applicable device group before a session runs. Administrators should update those group memberships, run the session, and verify that vulnerability recommendations appear.",
+          "title": "Vulnerability Remediation Agent requires device-group Entra membership",
+          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to each applicable device group before a session runs. Administrators should update those permissions and verify that vulnerability recommendations appear.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
         },
         {
           "title": "Policy Configuration Agent guidance records an August 31, 2026 cutoff",
-          "detail": "The Policy Configuration Agent article was removed. Its recorded guidance says the agents and associated Intune admin center experiences would no longer be available after August 31, 2026, while existing experiences remained available until then. The supplied admin guidance calls for completing active runs, avoiding new dependencies, and reviewing affected processes for alternatives.",
+          "detail": "The Policy Configuration Agent article was removed. Its retirement guidance says the agents and associated Intune admin-center experiences would no longer be available after August 31, 2026, while existing experiences remained available until then. Review dependent processes and alternatives.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
         },
         {
           "title": "DDM-managed Company Portal is required for available VPP and LOB apps",
-          "detail": "Updated Intune guidance says the iOS/iPadOS Company Portal supports available-for-enrolled-devices apps managed through declarative device management, including VPP and line-of-business apps assigned to user groups. Company Portal must itself be configured as a DDM-managed app for users to see these assignments.",
+          "detail": "For iOS/iPadOS, available VPP and line-of-business apps managed through declarative device management can be displayed in Company Portal when the Company Portal app itself is configured as a DDM-managed app. Apply that configuration when using these available assignments.",
           "product": "Intune",
-          "sourceId": "doc-2026-12-02-index-08"
-        },
-        {
-          "title": "App protection rollout guidance calls for slower deployment of user-impacting changes",
-          "detail": "The Data Protection Framework update revises the three protection-level descriptions and deployment-ring guidance, explicitly noting that user-impacting changes may require slower production deployment and communication. Administrators planning app protection policy changes should use the revised preproduction testing and staged-rollout guidance.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-01-data-protection-framework-15"
+          "sourceId": "doc-2026-12-02-manage-vpp-apple-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:43:38.392Z",
+      "generatedAt": "2026-12-02T12:26:16.335Z",
       "usage": {
-        "inputTokens": 9653,
-        "outputTokens": 5950,
-        "costUsd": 0.009071
+        "inputTokens": 9666,
+        "outputTokens": 3610,
+        "costUsd": 0.006265
       }
     }
   },
@@ -11231,54 +11225,54 @@
       }
     },
     "2026-12": {
-      "headline": "Android DA guidance separates GMS deprecation from support for some non-GMS devices",
-      "overview": "The period’s most consequential update is a repeated clarification of Intune’s Android device administrator (DA) boundary: DA management is deprecated and unavailable on devices with Google Mobile Services, while support documentation remains for some Android 15 and earlier devices without GMS. Security Copilot also gained a specific device-group permission prerequisite, while other notable changes refine Policy Configuration Agent retirement guidance, app-protection rollout practices, and Autopilot deployment prerequisites. Most remaining updates were wording, metadata, and tutorial maintenance.",
-      "adminImpact": "Inventory DA-managed Android devices by GMS status and review the linked alternative-management guidance; no Android migration deadline is stated in the supplied entries. For Vulnerability Remediation Agent sessions, add the agentic user to every applicable Microsoft Entra device-group membership before running sessions. Review any Policy Configuration Agent dependency against the recorded August 31, 2026 cutoff, use staged testing and communication for user-impacting app-protection changes, and validate Windows Autopilot editions, DNS, and port access before deployments.",
+      "headline": "Five-Digit Windows 11 Revisions Trigger Limit Reviews as Android DA Scope Narrows",
+      "overview": "December had one clear operational warning: Windows 11 revision numbers now reach five digits, and Intune upper OS version limits ending in .9999 may mark devices noncompliant. The month also sharpened Android device administrator guidance: DA management is deprecated and unavailable on GMS devices, while support documentation remains for some Android 15 and earlier devices without GMS. Security Copilot guidance added a device-group permission prerequisite, and a removed article recorded the Policy Configuration Agent retirement path. Most other entries were routine documentation, metadata, and tutorial edits, with app-protection rollout guidance a useful exception.",
+      "adminImpact": "Audit Intune compliance policies for upper OS version ceilings ending in .9999 and update them for five-digit revisions. Inventory Android DA deployments by GMS status, review alternatives for GMS devices, and confirm which non-GMS Android 15-and-earlier scenarios remain covered by the documented guidance. Before Vulnerability Remediation Agent sessions, add the agentic user to the Microsoft Entra group assigned to each applicable Defender for Endpoint device group. Review dependencies on the retired Policy Configuration Agent experiences and apply the revised staged-rollout guidance to user-impacting app-protection changes.",
       "keyChanges": [
         {
-          "title": "Android DA guidance now defines the GMS and non-GMS support boundary",
-          "detail": "Updated Intune guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. It also says support documentation remains available for some Android 15 and earlier devices without GMS and adds links to ending-support guidance. Administrators using DA on GMS devices should plan another Android management option.",
+          "title": "Five-digit Windows 11 revisions threaten .9999 upper OS limits",
+          "detail": "A Microsoft 365 Message Center warning says Windows 11 build revision numbers now exceed four digits and reach five digits. Intune configurations whose upper OS version limit ends in .9999 may therefore mark devices noncompliant; review and update those limits to avoid access issues.",
+          "product": "Intune",
+          "sourceId": "MC1575953"
+        },
+        {
+          "title": "Android device administrator guidance now separates GMS and non-GMS scope",
+          "detail": "Updated Intune Restrictions guidance states that Android device administrator management is deprecated and unavailable on GMS devices. It also says support documentation remains available for some Android 15 and earlier devices without GMS, and points to related guidance; administrators should identify affected DA deployments and consider another Android management option.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-restrictions-47"
         },
         {
-          "title": "Vulnerability Remediation Agent adds a Defender device-group permission prerequisite",
-          "detail": "For sessions using Microsoft Defender for Endpoint device groups, the agentic user must be added to the Microsoft Entra group assigned to each applicable device group before running a session. Administrators should update every relevant group, then run the session and verify that vulnerability recommendations appear.",
+          "title": "Vulnerability Remediation Agent requires device-group Entra membership",
+          "detail": "For Microsoft Defender for Endpoint device groups, the agentic user must be added to the Microsoft Entra group assigned to every applicable device group before a Vulnerability Remediation Agent session runs. Update those permissions and verify that vulnerability recommendations appear after the session.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
         },
         {
-          "title": "Policy Configuration Agent guidance records an August 31, 2026 cutoff",
-          "detail": "The removed article states that the agents and associated experiences would no longer be available in the Intune admin center after August 31, 2026, while existing experiences remained available until then. Its guidance called for completing active runs, avoiding new dependencies, and reviewing affected processes.",
+          "title": "Policy Configuration Agent retirement is documented after the August 31 cutoff",
+          "detail": "The removed Security Copilot article states that the agents and associated experiences would no longer be available in the Intune admin center after August 31, 2026, with existing experiences remaining available until then. Review processes that depended on them and plan alternatives rather than building new dependencies.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
         },
         {
-          "title": "App-protection guidance emphasizes slower production rings for user-impacting changes",
-          "detail": "The Data Protection Framework update refines the three protection levels and deployment-ring guidance, explicitly noting that user-impacting changes may require slower production deployment and communication. Administrators should use preproduction testing and staged rollout when applying app protection policy changes.",
+          "title": "App-protection guidance adds slower deployment for user-impacting changes",
+          "detail": "The Data Protection Framework update says user-impacting changes may require slower production deployment and communication, alongside revised preproduction testing, staged-rollout, and three-level protection guidance. Administrators should use that guidance when planning app protection policy changes.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-data-protection-framework-15"
-        },
-        {
-          "title": "Autopilot requirements now spell out Windows editions and network prerequisites",
-          "detail": "The Windows Autopilot requirements page now explicitly lists Windows 10 and Windows 11 editions and clarifies DNS and port-access requirements. Deployment teams can use those details as a preflight check for edition eligibility and network readiness.",
-          "product": "Windows Autopilot",
-          "sourceId": "doc-2026-12-01-windows-autopilot-requirements-microsoft-learn-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:43:38.392Z",
+      "generatedAt": "2026-12-02T12:26:16.335Z",
       "usage": {
-        "inputTokens": 5876,
-        "outputTokens": 5901,
-        "costUsd": 0.008256
+        "inputTokens": 5809,
+        "outputTokens": 4377,
+        "costUsd": 0.006414
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-02T05:43:38.392Z",
+  "generatedAt": "2026-12-02T12:26:16.335Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -11435,22 +11429,22 @@
       "costUsd": 0.015235
     },
     "2026-12-02": {
-      "inputTokens": 18065,
-      "outputTokens": 18196,
-      "requests": 3,
-      "costUsd": 0.025448
+      "inputTokens": 36193,
+      "outputTokens": 28816,
+      "requests": 6,
+      "costUsd": 0.041818
     }
   },
   "lastRun": {
-    "inputTokens": 18065,
-    "outputTokens": 18196,
+    "inputTokens": 18128,
+    "outputTokens": 10620,
     "requests": 3,
-    "costUsd": 0.025448
+    "costUsd": 0.01637
   },
   "totalUsage": {
-    "inputTokens": 4267481,
-    "outputTokens": 2822933,
-    "requests": 558,
-    "costUsd": 4.241016
+    "inputTokens": 4285609,
+    "outputTokens": 2833553,
+    "requests": 561,
+    "costUsd": 4.257386
   }
 }

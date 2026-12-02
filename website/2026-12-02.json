@@ -368,7 +368,46 @@
       }
     }
   ],
-  "messageCenterItems": [],
+  "messageCenterItems": [
+    {
+      "id": "MC1575953",
+      "source": "mc",
+      "sourceLabel": "Message Center",
+      "date": "2026-12-02",
+      "title": "Review max OS version limits as Windows 11 build revision numbers move to five digits",
+      "summary": "Windows 11 build revision numbers now exceed four digits, reaching five digits, which may cause devices to be marked noncompliant if upper OS version limits end in .9999. Review and update Intune configurations to accommodate five-digit revisions to avoid access issues.",
+      "product": {
+        "slug": "intune",
+        "name": "Microsoft Intune",
+        "short": "Intune",
+        "icon": "intune.svg",
+        "learn": "https://learn.microsoft.com/en-us/intune/"
+      },
+      "topic": {
+        "slug": "device-enrollment",
+        "name": "Device enrollment",
+        "icon": "/assets/topics/device-enrollment.svg"
+      },
+      "changeType": "Message",
+      "url": "/message-center/MC1575953/",
+      "originalUrl": "https://mc.merill.net/message/MC1575953",
+      "body": "<p>Windows 11 build revision numbers have incremented beyond 9999 and now have five digits for some versions. The build revision is the last component of the OS version; for example, 10075 in 26300.<b>10075</b>.</p><p>If your organization uses an upper OS version limit ending in .9999, devices with newer, five-digit revisions may fall outside the configured range.</p><p><b>When this will happen:</b></p><p>This has already started with Windows 11 version 25H2 and 26H2 preview updates. Upcoming security updates are expected to expand the use of five-digit revisions across additional supported Windows 11 versions.</p><p><b>How this will affect your organization:</b></p><p>Depending on the configuration, devices may be marked noncompliant, which can result in a grace period, noncompliance notifications, or blocked access to organizational resources. Affected configurations can include:</p><ul><li><a href=\"https://learn.microsoft.com/intune/device-security/compliance/ref-windows-settings#device-properties\" rel=\"noopener noreferrer\">Compliance policies</a> with a maximum OS version ending in .9999, for example 10.0.26200.9999</li><li><a href=\"https://learn.microsoft.com/intune/device-enrollment/restrictions#os-version\" rel=\"noopener noreferrer\">Enrollment restrictions</a> with a maximum OS version</li><li>Device filters, dynamic groups, scripts, or reports that compare OS versions against a four-digit value. For example, operatingSystemVersion -lt 10.0.26200.9999.</li></ul><p>Intune supports version values up to 65535, so a limit can be configured as 10.0.26200.65535.</p><p><b>What you need to do to prepare:</b></p><p>Review Intune configurations that use upper OS version limits ending in .9999 and update them as appropriate. No action is required if your configurations do not exclude five-digit update revisions.</p>",
+      "category": "planForChange",
+      "services": [
+        "Microsoft Intune"
+      ],
+      "tags": [
+        "User impact",
+        "Admin impact"
+      ],
+      "startDate": "2026-12-02T00:41:45Z",
+      "endDate": "2027-03-31T07:00:00Z",
+      "lastModifiedDateTime": "2026-12-02T00:42:38.617Z",
+      "version": "2026-12-02T00:42:38.617Z",
+      "eventId": "message-center:MC1575953:2026-12-02T00:42:38.617Z",
+      "firstSeenAt": "2026-12-02T12:26:16.137Z"
+    }
+  ],
   "summary": {
     "totalCommits": 1,
     "totalFiles": 14,

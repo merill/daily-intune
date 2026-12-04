@@ -1,0 +1,100 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/app-management/configuration/configure-managed-home-screen.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/intune/app-management/configuration/configure-managed-home-screen.md b/intune/app-management/configuration/configure-managed-home-screen.md\nindex 4c7734a8..f114310b 100644\n--- a/intune/app-management/configuration/configure-managed-home-screen.md\n+++ b/intune/app-management/configuration/configure-managed-home-screen.md\n@@ -16,7 +16,7 @@ description: Learn how to configure the Microsoft Managed Home Screen app.\n ms.date: 2026-09-23T00:00:00.0000000Z\n ms.topic: how-to\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1023\n+ms.custom: msecd-doc-authoring-1032\n ms.reviewer: abigailstein\n locale: en-us\n document_id: 5f1cbc09-34f3-e954-098e-9b98d740518a\n@@ -58,6 +58,10 @@ Support and help documentation remain available for some Android 15 and earlier\n \r\n First, ensure that your devices are supported. Intune supports the enrollment of Android Enterprise dedicated devices and fully managed devices running OS version 8.0 and above. Similarly, Managed Home Screen supports Android devices running OS version 8.0 and above.\r\n \r\n+Important\r\n+\r\n+Intune doesn't support Android desktop mode in kiosk configurations, including desktop-mode experiences used while a device is docked or connected to an external display. This limitation isn't specific to Managed Home Screen. For more information, see [Android kiosk mode settings](../../device-configuration/templates/ref-device-restrictions-android-enterprise#device-experience).\r\n+\r\n Typically, if settings are available to you through device configuration profiles (**Devices** &gt; **Manage devices** &gt; **Configuration**), configure the settings there. Doing so saves you time, minimizes errors, and gives you a better Intune-support experience. However, some of the Managed Home Screen settings are currently only available via the **Configuration** pane in the Intune admin center. Use this document to learn how to configure the different settings either using the configuration designer or a JSON script. Additionally, use this document to learn what Managed Home Screen settings are available using [Android Enterprise device restrictions profile](../../device-configuration/templates/ref-device-restrictions-android-enterprise) &gt; **Corporate-owned** &gt; **Device experience**.\r\n \r\n If using App configuration, navigate to the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431) and select **Apps** &gt; **Configuration**. Add a configuration policy for **Managed devices** running **Android** and choose **Managed Home Screen** as the associated app. Select **Configuration settings** to configure the different available Managed Home Screen settings.\r\n",
+      "baseCommitSha": "fbdffee42c217e02b01587136d7b47ff3c82165a",
+      "commitSha": "10cb840a5fced22bb843c63aa91e4e20ac428eea",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-04 08:30:25 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/app-management/configuration/configure-managed-home-screen.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/app-management/configuration/configure-managed-home-screen",
+      "eventId": "intune-docs:10cb840a5fced22bb843c63aa91e4e20ac428eea:modified:intune/app-management/configuration/configure-managed-home-screen.md",
+      "firstSeenAt": "2026-12-04T10:15:01.547Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Android desktop mode limitation added to kiosk documentation",
+        "summary": "The Managed Home Screen documentation now states that Intune doesn't support Android desktop mode in kiosk configurations, including when devices are docked or connected to an external display.",
+        "adminImpact": "Administrators planning Android kiosk deployments should not rely on desktop-mode experiences with Managed Home Screen.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/security-baselines/stig-audit-baseline.md",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 15,
+      "changes": 34,
+      "patch": "diff --git a/intune/device-security/security-baselines/stig-audit-baseline.md b/intune/device-security/security-baselines/stig-audit-baseline.md\nindex 6b0a37f3..b0a7a1a1 100644\n--- a/intune/device-security/security-baselines/stig-audit-baseline.md\n+++ b/intune/device-security/security-baselines/stig-audit-baseline.md\n@@ -13,7 +13,7 @@ ms.collection:\n - sub-secure-endpoints\n ms.subservice: protect\n description: Learn how to use the Security Technical Implementation Guide security baseline in Microsoft Intune to assess Windows device compliance against Security Technical Implementation Guide recommendations for Department of Defense organizations.\n-ms.date: 2026-11-04T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n ms.topic: how-to\n ai-usage: ai-assisted\n ms.custom: msecd-doc-authoring-1032\n@@ -200,18 +200,20 @@ The device list includes the following columns:\n \r\n ### Audit status values\r\n \r\n-Each device is evaluated per setting and assigned one of the following status values:\r\n+Each device is evaluated per setting. In the `IndustryBaselinePerSettingDeviceAuditList` report, `MaxSettingStatus` is an integer. It represents the audit result for a setting on a device.\r\n \r\n-| Status | Description | XCCDF mapping |\r\n-| --- | --- | --- |\r\n-| **Unknown** | The device hasn't reported results for this setting yet. | unknown |\r\n-| **Not applicable** | The setting doesn't apply to this device. | notapplicable |\r\n-| **Pass** | The device passes this STIG check. | pass |\r\n-| **Fail** | The device fails this STIG check. | fail |\r\n-| **Error** | An error occurred while evaluating this setting on the device. | error |\r\n-| **Conflict** | A conflicting policy was detected for this setting. | conflict |\r\n+| Status | MaxSettingStatus | Description | XCCDF mapping |\r\n+| --- | --- | --- | --- |\r\n+| **Unknown** | No separate value | The device hasn't reported results for this setting yet. | unknown |\r\n+| **Not applicable** | `1` | The setting doesn't apply to this device. | notapplicable |\r\n+| **Pass** | `2` | The device passes this STIG check. | pass |\r\n+| **Fail** | `4` | The device fails this STIG check. | fail |\r\n+| **Error** | `5` | An error occurred while evaluating this setting on the device. | error |\r\n+| **Conflict** | No separate value | A conflicting policy was detected for this setting. | No direct equivalent |\r\n \r\n-The **XCCDF mapping** column shows how each Intune status maps to the NIST XCCDF result categories used in formal DISA reporting to auditors.\r\n+The **XCCDF mapping** column shows equivalent XCCDF result categories. Conflict isn't an XCCDF result category.\r\n+\r\n+Don't interpret an unknown or missing result as Pass, or treat an error as a failed benchmark check.\r\n \r\n ### Export audit data\r\n \r\n@@ -292,10 +294,10 @@ The bulk export uses the `exportJobs` endpoint and follows a create, poll, downl\n Start by retrieving metadata about the STIG baseline template. You need the template `id` from this response to look up the PolicyId in the next step.\r\n \r\n ```http\r\n-GET /beta/deviceManagement/templates?$filter=templateFamily eq 'baseline'\r\n+GET https://graph.microsoft.com/beta/deviceManagement/configurationPolicyTemplates?$filter=templateFamily eq 'baseline'\r\n ```\r\n \r\n-The response includes the following fields for the STIG baseline template:\r\n+The response lists baseline templates, not only STIG templates. Select the STIG template and version that your profile uses. Follow `@odata.nextLink` if the response contains another page. The selected template includes the following fields:\r\n \r\n | Field | Description |\r\n | --- | --- |\r\n@@ -313,11 +315,13 @@ Before you can call the report APIs, you need the **PolicyId** (GUID) of your ST\n - **Graph API** — Use the template `id` from the previous section to list all policies created from that template:\r\n \r\n     ```http\r\n-    GET /beta/deviceManagement/configurationPolicies?$filter=templateReference/templateId eq '{templateId}'\r\n+    GET https://graph.microsoft.com/beta/deviceManagement/configurationPolicies?$filter=templateReference/templateId eq '{templateId}'\r\n     ```\r\n \r\n     Where `{templateId}` is the template ID retrieved in the previous section (for example, `c64bf257-bce5-4c4d-8ad8-03222f13d84c_1`). The `id` field in each returned policy is the **PolicyId** to use in the report API calls.\r\n \r\n+    Use the version-specific template `id`, not `baseId`. If the response contains `@odata.nextLink`, follow it to retrieve the remaining profiles.\r\n+\r\n Note\r\n \r\n Policy IDs are tenant-specific. After upgrading to a new STIG version, retrieve the PolicyId for the profile you want to report on. For organizations that aggregate STIG audit data across multiple tenants, such as for the DISA Continuous Monitoring and Risk Scoring (CMRS) program, run this discovery call in each tenant to find the current PolicyId. Setting IDs are globally consistent across tenants for a given STIG template version, so you can correlate results across tenants by SettingId.\r\n@@ -435,7 +439,7 @@ The response columns include:\n | Column | Description |\r\n | --- | --- |\r\n | **DeviceName** | The display name of the device as registered in Intune. |\r\n-| **MaxSettingStatus** | An integer that represents the audit status of the setting on the device. See Audit status values for the full mapping. |\r\n+| **MaxSettingStatus** | An integer that represents the audit status of the setting on the device. See Audit status values for the numeric mapping. |\r\n | **PspdpuLastModifiedTimeUtc** | The last time the device checked in with the Intune service and reported status for this setting, in UTC format. Use this timestamp to identify stale data or to design incremental sync strategies. |\r\n \r\n ## Understand audit-only behavior\r\n",
+      "baseCommitSha": "fbdffee42c217e02b01587136d7b47ff3c82165a",
+      "commitSha": "10cb840a5fced22bb843c63aa91e4e20ac428eea",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-04 08:30:25 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/security-baselines/stig-audit-baseline.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/stig-audit-baseline",
+      "eventId": "intune-docs:10cb840a5fced22bb843c63aa91e4e20ac428eea:modified:intune/device-security/security-baselines/stig-audit-baseline.md",
+      "firstSeenAt": "2026-12-04T10:15:01.565Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "STIG audit status values and Graph API guidance updated",
+        "summary": "The documentation now maps numeric `MaxSettingStatus` values: 1 for Not applicable, 2 for Pass, 4 for Fail, and 5 for Error. Unknown and Conflict have no separate values. It also updates Graph API endpoints and explains template selection, pagination, and using the version-specific template `id` rather than `baseId`.",
+        "adminImpact": "Administrators can interpret audit reports accurately and retrieve the correct STIG templates and profiles, avoiding incorrect conclusions from missing, unknown, or error results.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 2,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Microsoft Intune documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/app-management",
+        "summary": "The Managed Home Screen documentation now states that Intune doesn't support Android desktop mode in kiosk configurations, including when devices are docked or connected to an external display.",
+        "sourceFiles": [
+          "intune/app-management/configuration/configure-managed-home-screen.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/device-security",
+        "summary": "The documentation now maps numeric `MaxSettingStatus` values: 1 for Not applicable, 2 for Pass, 4 for Fail, and 5 for Error. Unknown and Conflict have no separate values. It also updates Graph API endpoints and explains template selection, pagination, and using the version-specific template `id` rather than `baseId`.",
+        "sourceFiles": [
+          "intune/device-security/security-baselines/stig-audit-baseline.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/app-management",
+        "detail": "The Managed Home Screen documentation now states that Intune doesn't support Android desktop mode in kiosk configurations, including when devices are docked or connected to an external display."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/device-security",
+        "detail": "The documentation now maps numeric `MaxSettingStatus` values: 1 for Not applicable, 2 for Pass, 4 for Fail, and 5 for Error. Unknown and Conflict have no separate values. It also updates Graph API endpoints and explains template selection, pagination, and using the version-specific template `id` rather than `baseId`."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

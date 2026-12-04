@@ -8641,6 +8641,34 @@
         "outputTokens": 2853,
         "costUsd": 0.004082
       }
+    },
+    "2026-12-04": {
+      "headline": "STIG audit values clarified, with Android kiosk desktop-mode support explicitly limited",
+      "overview": "This was a quiet, documentation-led period with two Intune updates focused on operational accuracy: interpreting STIG audit results and understanding Managed Home Screen kiosk limitations.",
+      "adminImpact": "STIG administrators should use the documented numeric status mappings and version-specific template IDs when reviewing reports or querying Graph. Teams designing Android kiosk deployments should account for the documented lack of desktop-mode support when devices are docked or connected to external displays.",
+      "keyChanges": [
+        {
+          "title": "STIG audit results now include explicit numeric status mappings",
+          "detail": "The guidance maps MaxSettingStatus values to 1 = Not applicable, 2 = Pass, 4 = Fail, and 5 = Error. Unknown and Conflict do not have separate numeric values. The update also documents the relevant Graph API endpoints, pagination, template selection, and the requirement to use a version-specific template id rather than baseId.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-04-stig-audit-baseline-02"
+        },
+        {
+          "title": "Managed Home Screen guidance states that Android desktop mode is unsupported in kiosk configurations",
+          "detail": "The updated guidance says Intune does not support Android desktop mode with Managed Home Screen kiosk configurations, including when devices are docked or connected to an external display.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-04-configure-managed-home-screen-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-04T10:15:08.630Z",
+      "usage": {
+        "inputTokens": 1166,
+        "outputTokens": 820,
+        "costUsd": 0.001217
+      }
     }
   },
   "weeks": {
@@ -10717,49 +10745,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "Five-digit Windows 11 revisions put Intune OS compliance limits under review",
-      "overview": "The period’s clearest operational warning is that Windows 11 build revision numbers now exceed four digits, so Intune maximum OS-version limits ending in .9999 can incorrectly mark devices noncompliant. Other significant updates clarify Android device administrator scope, record the retirement timing for Security Copilot agent experiences, add a Defender device-group permission prerequisite, and document per-device naming for Windows Autopilot device preparation. Much of the remaining activity consists of terminology, metadata, and procedure updates.",
-      "adminImpact": "Audit Intune compliance policies with upper OS-version limits ending in .9999 and update them to accommodate five-digit Windows 11 revisions. For Android device administrator deployments, identify GMS and non-GMS devices and review migration guidance. Security Copilot teams should remove dependencies on the retired agent experiences and review alternatives. Before running Vulnerability Remediation Agent sessions against Defender for Endpoint device groups, add the agentic user to each applicable Microsoft Entra group. For Autopilot device preparation, use Enrollment > Device association to assign an Associated device name when per-device naming is needed.",
+      "headline": "Five-digit Windows 11 revisions can trip Intune OS version limits",
+      "overview": "Windows 11 compliance is the week's clearest operational risk: five-digit build revisions can exceed Intune maximum OS-version limits ending in .9999. The period also records a firm Android device-administrator boundary on GMS devices, the retirement cutoff for Security Copilot's Policy Configuration Agent, per-device naming for Windows Autopilot device preparation, and DDM app visibility in iOS/iPadOS Company Portal. Much of the remaining activity is documentation maintenance.",
+      "adminImpact": "Audit compliance policies and other Intune maximum OS-version limits for upper bounds ending in .9999, then update them for five-digit revisions to avoid noncompliance and access problems. For Android device administrator estates, identify GMS devices and use the linked migration guidance. Security Copilot administrators should review processes affected by the Policy Configuration Agent retirement and plan alternatives; applicable teams can also adopt per-device Autopilot naming and configure Company Portal as a DDM-managed app.",
       "keyChanges": [
         {
-          "title": "Five-digit Windows 11 revisions create an Intune compliance-policy risk",
-          "detail": "Windows 11 build revision numbers now reach five digits. Devices may be marked noncompliant when an Intune upper OS-version limit ends in .9999, so administrators should review and update affected limits to avoid access issues.",
+          "title": "Five-digit Windows 11 revisions threaten .9999 OS-version ceilings",
+          "detail": "The Message Center warns that Windows 11 build revision numbers now reach five digits. Devices may be marked noncompliant when an upper OS-version limit ends in .9999; review and update those Intune limits to accommodate the new revision length and avoid access issues.",
           "product": "Intune",
           "sourceId": "MC1575953"
         },
         {
-          "title": "Android device administrator guidance now distinguishes GMS support scope",
-          "detail": "Updated Intune guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS, with linked guidance for affected administrators.",
+          "title": "Android device administrator guidance separates GMS and non-GMS coverage",
+          "detail": "The updated Restrictions guidance says Android device administrator management is deprecated and unavailable on GMS devices. Support documentation remains available for some Android 15 and earlier devices without GMS, with a link to further guidance. Administrators using device administrator management should assess affected GMS devices and consider another Android management option.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-restrictions-47"
         },
         {
-          "title": "Security Copilot agent experiences are documented as retired after August 2026",
-          "detail": "The removed Policy Configuration Agent article states that the agents and associated Intune admin center experiences were available only through August 31, 2026. Teams that relied on them should complete any affected work and review alternatives; the setup and usage article is no longer available.",
+          "title": "Security Copilot’s Policy Configuration Agent retirement has an August 31 cutoff",
+          "detail": "The removed article records that the agents and associated Intune admin-center experiences were available through August 31, 2026, with existing experiences available until then. Administrators should review affected processes and plan alternatives rather than build new dependencies on the retired experience.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
         },
         {
-          "title": "Vulnerability Remediation Agent requires Defender device-group membership",
-          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to every applicable device group before a session runs. Administrators should update those permissions and verify that vulnerability recommendations appear afterward.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
-        },
-        {
-          "title": "Windows Autopilot device preparation documents per-device naming",
-          "detail": "Administrators can assign a custom name to an individual associated device in Intune under Enrollment > Device association. The associated name is applied during Windows Autopilot device preparation in OOBE, alongside the existing device-name-template approach.",
+          "title": "Windows Autopilot device preparation documents per-device custom naming",
+          "detail": "Administrators can select an individual associated device under Enrollment > Device association, enter an Associated device name, and have that name applied during Windows Autopilot device preparation in OOBE. The per-device value supplements device name templates when an individual name is needed.",
           "product": "Windows Autopilot",
           "sourceId": "doc-2026-12-03-overview-01"
+        },
+        {
+          "title": "iOS/iPadOS Company Portal surfaces available DDM-managed apps",
+          "detail": "The Company Portal now supports available-for-enrolled-devices apps managed through declarative device management, including VPP and line-of-business apps assigned to user groups. Company Portal must be configured as a DDM-managed app for users to see those assignments.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-02-manage-vpp-apple-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:10:36.514Z",
+      "generatedAt": "2026-12-04T10:15:08.630Z",
       "usage": {
-        "inputTokens": 10132,
-        "outputTokens": 3264,
-        "costUsd": 0.005943
+        "inputTokens": 10191,
+        "outputTokens": 6515,
+        "costUsd": 0.009856
       }
     }
   },
@@ -11271,65 +11299,59 @@
       }
     },
     "2026-12": {
-      "headline": "Five-digit Windows 11 revisions force a review of Intune OS limits",
-      "overview": "The period’s clearest operational risk is Windows 11 compliance: revisions now exceed four digits, so maximum OS-version limits ending in .9999 may mark devices noncompliant. Other substantive updates clarify Android device administrator scope, record Security Copilot agent retirement, add a Defender device-group permission prerequisite, and document per-device naming for Windows Autopilot. Much of the remaining activity refined terminology, procedures, and deployment guidance.",
-      "adminImpact": "Prioritize an audit of Intune maximum OS-version limits ending in .9999 and update them to accommodate five-digit revisions. For Android device administrator deployments, identify GMS and non-GMS devices and review migration guidance. Security Copilot teams should remove dependencies on the retired agent experiences. Before running Vulnerability Remediation Agent sessions against Defender for Endpoint device groups, grant the agentic user membership in each applicable Microsoft Entra group. For Autopilot device preparation, use Enrollment > Device association when individual device names are needed.",
+      "headline": "Five-digit Windows 11 revisions can trigger Intune noncompliance at .9999 limits",
+      "overview": "December’s clearest operational warning is a Windows 11 build-number change: revisions now reach five digits, so Intune upper OS-version limits ending in .9999 can mark devices noncompliant and cause access problems. Updated Android guidance repeatedly sets out the deprecated, GMS-unavailable scope of device administrator management, while Security Copilot records the retirement of the Policy Configuration Agent experience. The remaining activity is largely documentation maintenance, with useful additions for per-device Autopilot naming and Windows custom-setting validation.",
+      "adminImpact": "Audit Intune maximum OS-version limits and update upper bounds that assume four-digit Windows 11 revisions. If Android device administrator management is still in use, identify GMS devices and plan migration to another Android management option; support documentation remains for only some Android 15 and earlier devices without GMS. Review workflows that depended on the Security Copilot Policy Configuration Agent against the stated August 31, 2026 cutoff. Use the Autopilot naming and OMA-URI guidance where those scenarios apply.",
       "keyChanges": [
         {
-          "title": "Five-digit Windows 11 revisions expose .9999 OS-version limits",
-          "detail": "Windows 11 build revision numbers now reach five digits. Intune maximum OS-version limits that end in .9999 may therefore mark otherwise eligible devices noncompliant and cause access issues; review and update those limits.",
+          "title": "Five-digit Windows 11 revisions can exceed .9999 OS-version ceilings",
+          "detail": "The Microsoft 365 Message Center warns that Windows 11 build revision numbers now exceed four digits and reach five digits. Devices may be marked noncompliant when Intune upper OS-version limits end in .9999, potentially causing access issues; review and update affected configurations.",
           "product": "Intune",
           "sourceId": "MC1575953"
         },
         {
-          "title": "Android device administrator guidance separates GMS and non-GMS coverage",
-          "detail": "Updated Intune Android guidance states that device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS, with linked guidance for the remaining scenarios.",
+          "title": "Android device administrator guidance draws a firm GMS boundary",
+          "detail": "Updated Intune guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. It says support documentation remains available for some Android 15 and earlier devices without GMS and links to further guidance.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-restrictions-47"
         },
         {
-          "title": "Security Copilot agent experiences passed the August 31, 2026 retirement point",
-          "detail": "The Policy Configuration Agent guidance states that the agents and associated experiences would no longer be available in the Intune admin center after August 31, 2026; existing experiences remained available until that date. Teams should complete active runs and review dependent processes and alternatives.",
+          "title": "Policy Configuration Agent retirement guidance is removed",
+          "detail": "The Security Copilot article was removed. Its documented cutoff says the agents and associated experiences would no longer be available in the Intune admin center after August 31, 2026, while existing experiences remained available until then. Administrators should review affected processes and alternatives rather than rely on the deleted setup guidance.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
         },
         {
-          "title": "Vulnerability Remediation Agent requires Defender group membership first",
-          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to every applicable device group before a session runs. Administrators should then verify that vulnerability recommendations appear.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
-        },
-        {
-          "title": "Windows Autopilot documents individual device naming during OOBE",
-          "detail": "The Autopilot overview now documents assigning a custom name to an individual associated device in addition to using a device name template. The name is applied during Windows Autopilot device preparation in OOBE, through Enrollment > Device association.",
+          "title": "Windows Autopilot adds individual associated-device naming during OOBE",
+          "detail": "The updated overview documents assigning a custom name to an individual associated device in addition to using a device name template. The name is applied during Windows Autopilot device preparation in OOBE, with per-device assignment available under Enrollment > Device association.",
           "product": "Windows Autopilot",
           "sourceId": "doc-2026-12-03-overview-01"
+        },
+        {
+          "title": "Windows custom settings require CSP Add, Replace, and Get support",
+          "detail": "The revised Intune guidance explicitly says OMA-URI settings must support Add, Replace, and Get operations. It also warns that mismatched returned values can cause a compliance error, giving administrators a concrete check when selecting settings or troubleshooting custom profiles.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-03-add-custom-settings-for-windows-devices-in-microsoft-intune-microsoft-intune-microsoft-learn-05"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:10:36.514Z",
+      "generatedAt": "2026-12-04T10:15:08.630Z",
       "usage": {
-        "inputTokens": 5835,
-        "outputTokens": 2726,
-        "costUsd": 0.004438
+        "inputTokens": 5808,
+        "outputTokens": 4982,
+        "costUsd": 0.00714
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-03T10:10:36.514Z",
+  "generatedAt": "2026-12-04T10:15:08.630Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-10-29": {
-      "inputTokens": 10669,
-      "outputTokens": 15368,
-      "requests": 3,
-      "costUsd": 0.020575
-    },
     "2026-10-30": {
       "inputTokens": 82087,
       "outputTokens": 61930,
@@ -11479,18 +11501,24 @@
       "outputTokens": 8843,
       "requests": 3,
       "costUsd": 0.014464
+    },
+    "2026-12-04": {
+      "inputTokens": 17165,
+      "outputTokens": 12317,
+      "requests": 3,
+      "costUsd": 0.018213
     }
   },
   "lastRun": {
-    "inputTokens": 19260,
-    "outputTokens": 8843,
+    "inputTokens": 17165,
+    "outputTokens": 12317,
     "requests": 3,
-    "costUsd": 0.014464
+    "costUsd": 0.018213
   },
   "totalUsage": {
-    "inputTokens": 4304869,
-    "outputTokens": 2842396,
-    "requests": 564,
-    "costUsd": 4.27185
+    "inputTokens": 4322034,
+    "outputTokens": 2854713,
+    "requests": 567,
+    "costUsd": 4.290063
   }
 }

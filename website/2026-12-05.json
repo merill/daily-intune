@@ -1,0 +1,100 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/device-configuration/endpoint-security/firewall.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "diff --git a/intune/device-configuration/endpoint-security/firewall.md b/intune/device-configuration/endpoint-security/firewall.md\nindex 563dc770..e5fbfd99 100644\n--- a/intune/device-configuration/endpoint-security/firewall.md\n+++ b/intune/device-configuration/endpoint-security/firewall.md\n@@ -193,6 +193,10 @@ This view provides:\n - An aggregate count of devices that have the firewall turned off.\r\n - A list of your Firewall policies, including the name, type, if it's assigned, and when it was last modified.\r\n \r\n+Important\r\n+\r\n+Per-setting reporting is available for most Endpoint Security policies. For Firewall Rules and Attack Surface Reduction (ASR) Rules policies managed through MDM, reporting is limited to policy-level status and doesn't include per-setting reporting statuses. To view per-setting status for Firewall Rules and ASR Rules policies, devices must be enrolled with [Defender for Endpoint security settings management](/en-us/intune/device-security/microsoft-defender/security-settings-management).\r\n+\r\n ### MDM devices running Windows with firewall off\r\n \r\n This report is located in the Endpoint security node. Open the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431), and then go to **Endpoint security** &gt; **Firewall** &gt; **MDM devices running Windows 10 or later with firewall off**.\r\n",
+      "baseCommitSha": "10cb840a5fced22bb843c63aa91e4e20ac428eea",
+      "commitSha": "6cf485db0dfd061bdbe6ff05a1f0acb0c026be2e",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-05 21:37:28 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-configuration/endpoint-security/firewall.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/firewall",
+      "eventId": "intune-docs:6cf485db0dfd061bdbe6ff05a1f0acb0c026be2e:modified:intune/device-configuration/endpoint-security/firewall.md",
+      "firstSeenAt": "2026-12-05T21:52:44.359Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Reporting limitation added for Firewall Rules and ASR Rules",
+        "summary": "The documentation now states that MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules policies provide policy-level status only, without per-setting reporting statuses.",
+        "adminImpact": "Administrators should use policy-level status when reviewing reporting for these policies; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-management/reports/overview.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "diff --git a/intune/device-management/reports/overview.md b/intune/device-management/reports/overview.md\nindex 547b5c23..662077ba 100644\n--- a/intune/device-management/reports/overview.md\n+++ b/intune/device-management/reports/overview.md\n@@ -690,6 +690,10 @@ To view the **Device assignment status** report:\n \r\n ### Per setting status report (Operational)\r\n \r\n+Important\r\n+\r\n+Per-setting reporting is available for most Endpoint Security policies. For Firewall Rules and Attack Surface Reduction (ASR) Rules policies managed through MDM, reporting is limited to policy-level status and doesn't include per-setting reporting statuses. To view per-setting status for Firewall Rules and ASR Rules policies, devices must be enrolled with [Defender for Endpoint security settings management](/en-us/intune/device-security/microsoft-defender/security-settings-management).\r\n+\r\n The **Per setting status** report surfaces the summary of device and user check-ins that are in **Success**, **Conflict**, **Error** states at the granular setting level within the device configuration profile. This report uses the same consistency and performance updates and navigation tools we've made available to other reports.\r\n \r\n To view the **Per setting status** report:\r\n",
+      "baseCommitSha": "10cb840a5fced22bb843c63aa91e4e20ac428eea",
+      "commitSha": "6cf485db0dfd061bdbe6ff05a1f0acb0c026be2e",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-05 21:37:28 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-management/reports/overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-management/reports/overview",
+      "eventId": "intune-docs:6cf485db0dfd061bdbe6ff05a1f0acb0c026be2e:modified:intune/device-management/reports/overview.md",
+      "firstSeenAt": "2026-12-05T21:52:44.376Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Endpoint Security reporting limitations clarified",
+        "summary": "The documentation now states that per-setting reporting is unavailable for Firewall Rules and Attack Surface Reduction Rules policies managed through MDM; only policy-level status is reported.",
+        "adminImpact": "Administrators should rely on policy-level status for these policies and should not expect per-setting reporting details.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 2,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Microsoft Intune documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/device-configuration",
+        "summary": "The documentation now states that MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules policies provide policy-level status only, without per-setting reporting statuses.",
+        "sourceFiles": [
+          "intune/device-configuration/endpoint-security/firewall.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/device-management",
+        "summary": "The documentation now states that per-setting reporting is unavailable for Firewall Rules and Attack Surface Reduction Rules policies managed through MDM; only policy-level status is reported.",
+        "sourceFiles": [
+          "intune/device-management/reports/overview.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/device-configuration",
+        "detail": "The documentation now states that MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules policies provide policy-level status only, without per-setting reporting statuses."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/device-management",
+        "detail": "The documentation now states that per-setting reporting is unavailable for Firewall Rules and Attack Surface Reduction Rules policies managed through MDM; only policy-level status is reported."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

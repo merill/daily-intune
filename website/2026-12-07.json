@@ -1,0 +1,100 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "diff --git a/intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md b/intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md\nindex 5182286b..5c01662f 100644\n--- a/intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md\n+++ b/intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md\n@@ -315,6 +315,10 @@ Use these settings to configure a kiosk-style experience on your dedicated or fu\n - **Not configured**: Intune doesn't change or update this setting. By default, users might see the device's default home screen experience.\r\n - **Kiosk mode (dedicated and fully managed)**: Configure a kiosk-style experience on your dedicated and fully managed devices. You can configure devices to run one app, or run many apps. When a device is set with kiosk mode, only the apps you add are available. Before you configure these settings, be sure to [add](../../app-management/deployment/add-managed-google-play), and [assign](../../app-management/deployment/assign-groups) the apps you want on the devices.\r\n \r\n+    Important\r\n+\r\n+    Intune doesn't support Android desktop mode in single-app or multi-app kiosk configurations, including desktop-mode experiences used while a device is docked or connected to an external display. This limitation applies regardless of the target kiosk app, including Managed Home Screen.\r\n+\r\n     When you use kiosk mode (single-app or multi-app), by default, the platform disables familiar user interfaces and workflows. Some of these features can be re-enabled on OS 9 and newer. For example, when a device is operating in a kiosk state, the system changes some behaviors, including:\r\n \r\n     - The device's status bar is removed from view. System information and notifications are hidden from end users.\r\n",
+      "baseCommitSha": "6cf485db0dfd061bdbe6ff05a1f0acb0c026be2e",
+      "commitSha": "a549f4247c9078e34b8776b22a56a165168cf933",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-07 10:38:51 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-device-restrictions-android-enterprise",
+      "eventId": "intune-docs:a549f4247c9078e34b8776b22a56a165168cf933:modified:intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md",
+      "firstSeenAt": "2026-12-07T11:29:46.865Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Android desktop mode is unsupported in kiosk configurations",
+        "summary": "The documentation now states that Intune doesn't support Android desktop mode in single-app or multi-app kiosk configurations, including devices docked or connected to an external display. This applies to all kiosk apps, including Managed Home Screen.",
+        "adminImpact": "Account for this limitation when designing Android Enterprise kiosk deployments that use desktop-mode experiences.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/microsoft-defender/security-settings-management.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "patch": "diff --git a/intune/device-security/microsoft-defender/security-settings-management.md b/intune/device-security/microsoft-defender/security-settings-management.md\nindex 903d1edc..6eae6e78 100644\n--- a/intune/device-security/microsoft-defender/security-settings-management.md\n+++ b/intune/device-security/microsoft-defender/security-settings-management.md\n@@ -14,9 +14,10 @@ ms.collection:\n ms.reviewer: laarrizz\n ms.subservice: protect\n description: Learn how to use Intune policy to manage Microsoft Defender security settings on devices that aren't enrolled with Microsoft Intune.\n-ms.date: 2026-07-17T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n ms.topic: how-to\n ai-usage: ai-assisted\n+ms.custom: msecd-doc-authoring-1033\n locale: en-us\n document_id: ec488a92-f2a1-6223-55e0-83d76e83666d\n document_version_independent_id: ec488a92-f2a1-6223-55e0-83d76e83666d\n@@ -497,10 +498,9 @@ When you select a policy, you can view information about the device check-in sta\n - **View report** - View a list of devices that received the policy. You can select a device to drill in and see its per-setting status. You can then select a setting to view more information about it, including other policies that manage that same setting, which could be a source of conflict.\r\n - **Per setting status** - View the settings that are managed by the policy, and a count of success, errors, or conflicts for each setting.\r\n \r\n-    [!IMPORTANT]\r\n+    Important\r\n \r\n-> \r\n-> Per-setting reporting is available for most Endpoint Security policies. For Firewall Rules and Attack Surface Reduction (ASR) Rules policies managed through MDM, reporting is limited to policy-level status and doesn't include per-setting reporting statuses. To view per-setting status for Firewall Rules and ASR Rules policies, devices must be enrolled with [Defender for Endpoint security settings management]. (/intune/device-security/microsoft-defender/security-settings-management).\r\n+    Per-setting reporting is available for most Endpoint Security policies. For Firewall Rules and Attack Surface Reduction (ASR) Rules policies managed through MDM, reporting is limited to policy-level status and doesn't include per-setting reporting statuses. To view per-setting status for Firewall Rules and ASR Rules policies, devices must be enrolled with [Defender for Endpoint security settings management](/en-us/intune/device-security/microsoft-defender/security-settings-management).\r\n \r\n **Defender Portal:**\r\n \r\n",
+      "baseCommitSha": "6cf485db0dfd061bdbe6ff05a1f0acb0c026be2e",
+      "commitSha": "a549f4247c9078e34b8776b22a56a165168cf933",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-07 10:38:51 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/microsoft-defender/security-settings-management.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/microsoft-defender/security-settings-management",
+      "eventId": "intune-docs:a549f4247c9078e34b8776b22a56a165168cf933:modified:intune/device-security/microsoft-defender/security-settings-management.md",
+      "firstSeenAt": "2026-12-07T11:29:46.876Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated reporting guidance formatting",
+        "summary": "The page metadata was updated, a custom authoring tag was added, and the Important callout for per-setting reporting limitations was reformatted. The guidance text remains substantively unchanged.",
+        "adminImpact": "No administrator action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 2,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Microsoft Intune documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Feature update",
+        "title": "intune/device-configuration",
+        "summary": "The documentation now states that Intune doesn't support Android desktop mode in single-app or multi-app kiosk configurations, including devices docked or connected to an external display. This applies to all kiosk apps, including Managed Home Screen.",
+        "sourceFiles": [
+          "intune/device-configuration/templates/ref-device-restrictions-android-enterprise.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/device-security",
+        "summary": "The page metadata was updated, a custom authoring tag was added, and the Important callout for per-setting reporting limitations was reformatted. The guidance text remains substantively unchanged.",
+        "sourceFiles": [
+          "intune/device-security/microsoft-defender/security-settings-management.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Feature update",
+        "headline": "intune/device-configuration",
+        "detail": "The documentation now states that Intune doesn't support Android desktop mode in single-app or multi-app kiosk configurations, including devices docked or connected to an external display. This applies to all kiosk apps, including Managed Home Screen."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/device-security",
+        "detail": "The page metadata was updated, a custom authoring tag was added, and the Important callout for per-setting reporting limitations was reformatted. The guidance text remains substantively unchanged."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

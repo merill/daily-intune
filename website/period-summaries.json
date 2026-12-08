@@ -8719,6 +8719,34 @@
         "outputTokens": 727,
         "costUsd": 0.001096
       }
+    },
+    "2026-12-08": {
+      "headline": "Endpoint analytics guidance specifies policy-level status for MDM Firewall and ASR rules",
+      "overview": "This quiet period brings two substantive Intune documentation updates. Endpoint analytics guidance now distinguishes broad per-setting reporting from MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules, which provide policy-level status only. The CIS Audit Baseline page also documents a fuller programmatic workflow for retrieving and interpreting audit results.",
+      "adminImpact": "For MDM-managed Firewall and ASR monitoring, administrators should use policy-level status rather than expect per-setting results. Teams automating CIS audit reviews can follow the documented status mappings, Microsoft Graph examples, profile and PolicyId discovery, permissions, and cached-report retrieval steps; the source states that no action is required.",
+      "keyChanges": [
+        {
+          "title": "MDM-managed Firewall and ASR reporting is documented as policy-level only",
+          "detail": "The Monitor Device Profile guidance states that per-setting reporting is available for most Endpoint Security policies, but MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules provide only policy-level status. Administrators monitoring these policies should interpret status at the policy level.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-08-monitor-device-profile-01"
+        },
+        {
+          "title": "CIS Audit Baseline guidance adds a documented API workflow",
+          "detail": "The page now covers audit status values and their XCCDF mappings, CIS-specific Microsoft Graph examples, profile and PolicyId discovery, required permissions, and cached report retrieval. This supports programmatic retrieval and interpretation of CIS audit results.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-08-cis-audit-baseline-02"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-08T03:30:34.138Z",
+      "usage": {
+        "inputTokens": 1131,
+        "outputTokens": 1340,
+        "costUsd": 0.001834
+      }
     }
   },
   "weeks": {
@@ -10841,19 +10869,31 @@
       }
     },
     "2026-12-07": {
-      "headline": "Android Enterprise kiosk guidance clarifies desktop mode limitations",
-      "overview": "The period’s meaningful change is an explicit Android Enterprise kiosk limitation: Intune doesn’t support Android desktop mode in single-app or multi-app kiosk configurations, including devices docked or connected to an external display, across all kiosk apps, including Managed Home Screen. The other update changes page metadata, adds a custom authoring tag, and reformats an Important callout; its guidance remains substantively unchanged.",
-      "adminImpact": "Administrators designing Android Enterprise kiosks should account for the unsupported desktop-mode scenario when devices are docked or connected to an external display. No action is required for Security Settings Management.",
+      "headline": "Android kiosk desktop-mode limits and Endpoint analytics reporting scope gain detail",
+      "overview": "The period’s most useful changes clarify Intune guidance: Android Enterprise kiosk configurations do not support desktop mode, while Endpoint analytics identifies where per-setting reporting is unavailable. The CIS Audit Baseline page also adds a concrete Graph and report-retrieval workflow; a Security Settings Management update was editorial only.",
+      "adminImpact": "Account for the desktop-mode limitation when designing Android Enterprise single-app or multi-app kiosks, including deployments using external displays or Managed Home Screen. For MDM-managed Firewall Rules and ASR Rules, use policy-level rather than per-setting status. Administrators automating CIS audit review can use the documented status mappings, permissions, discovery steps, and cached-report retrieval procedure.",
       "keyChanges": [
         {
-          "title": "Android Enterprise kiosk guidance explicitly limits desktop mode",
-          "detail": "The device restrictions guidance now states that Intune doesn’t support Android desktop mode in single-app or multi-app kiosk configurations. The limitation includes devices docked or connected to an external display and applies to all kiosk apps, including Managed Home Screen.",
+          "title": "Android Enterprise kiosk guidance explicitly excludes desktop mode",
+          "detail": "The reference now states that Intune doesn't support Android desktop mode in single-app or multi-app kiosk configurations, including devices docked or connected to an external display. The limitation applies to all kiosk apps, including Managed Home Screen.",
           "product": "Intune",
           "sourceId": "doc-2026-12-07-ref-device-restrictions-android-enterprise-01"
         },
         {
-          "title": "Security Settings Management page receives editorial updates",
-          "detail": "The page metadata was updated, a custom authoring tag was added, and the Important callout describing per-setting reporting limitations was reformatted. The guidance text remains substantively unchanged, so no administrator action is required.",
+          "title": "Endpoint analytics narrows per-setting reporting for two policy types",
+          "detail": "Monitor Device Profile now says per-setting reporting is available for most Endpoint Security policies, but MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules provide only policy-level status. Use policy-level status when monitoring those policies.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-08-monitor-device-profile-01"
+        },
+        {
+          "title": "CIS Audit Baseline adds status mappings and Graph retrieval procedure",
+          "detail": "The page now documents audit status values with their XCCDF mappings, CIS-specific Microsoft Graph examples, profile and PolicyId discovery, required permissions, and cached report retrieval steps. This provides a documented workflow for retrieving and interpreting CIS audit results programmatically.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-08-cis-audit-baseline-02"
+        },
+        {
+          "title": "Security Settings Management update changes metadata and callout formatting",
+          "detail": "The page received updated metadata, a custom authoring tag, and a reformatted Important callout covering per-setting reporting limitations. The guidance text remains substantively unchanged, so no administrator action is required.",
           "product": "Intune",
           "sourceId": "doc-2026-12-07-security-settings-management-02"
         }
@@ -10861,11 +10901,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-07T11:29:53.118Z",
+      "generatedAt": "2026-12-08T03:30:34.138Z",
       "usage": {
-        "inputTokens": 936,
-        "outputTokens": 833,
-        "costUsd": 0.001187
+        "inputTokens": 1174,
+        "outputTokens": 1937,
+        "costUsd": 0.002559
       }
     }
   },
@@ -11377,65 +11417,59 @@
       }
     },
     "2026-12": {
-      "headline": "Five-digit Windows 11 revisions put Intune OS-limit policies under review",
-      "overview": "The period’s most consequential operational warning is a Windows 11 versioning edge case: build revision numbers now reach five digits, so Intune upper OS-version limits ending in .9999 can mark devices noncompliant and cause access issues. Other meaningful updates clarify Android device administrator coverage by GMS status, record the Policy Configuration Agent cutoff, add a Security Copilot device-group prerequisite, and specify compatibility requirements for custom Windows OMA-URI settings. Much of the remaining activity was wording, metadata, or procedural maintenance.",
-      "adminImpact": "First audit Intune compliance policies with upper OS limits ending in .9999 and update them for five-digit revisions. Review DA-managed Android devices using GMS and plan alternative management where applicable. For Security Copilot, grant the agentic user membership in every Microsoft Entra group assigned to relevant Defender device groups before running remediation sessions. Check for Policy Configuration Agent dependencies against the documented August 31, 2026 cutoff, and validate custom OMA-URI settings against the required operations.",
+      "headline": "Five-digit Windows 11 revisions trigger Intune compliance reviews as Android DA scope narrows",
+      "overview": "Windows 11 build revisions now exceed four digits, so Intune upper OS-version limits ending in .9999 can mark devices noncompliant and cause access issues. Intune guidance also clarifies that Android device administrator management is deprecated and unavailable on Google Mobile Services devices, while Security Copilot documentation adds concrete access prerequisites and records the Policy Configuration Agent retirement cutoff. Most other December changes were documentation refreshes or removals rather than new capability announcements.",
+      "adminImpact": "Audit Intune compliance policies for upper OS-version limits ending in .9999 and update affected configurations. Inventory Android device administrator usage on GMS devices and plan migration to another Android management option, using the updated guidance for applicable Android 15 and earlier non-GMS devices. Monitor MDM-managed Firewall Rules and ASR Rules at policy level, grant the Vulnerability Remediation Agent’s agentic user access through each applicable Defender device-group Entra group, and review any remaining Policy Configuration Agent dependencies against the August 31, 2026 retirement cutoff.",
       "keyChanges": [
         {
-          "title": "Five-digit Windows 11 revisions can invalidate .9999 upper limits",
-          "detail": "Windows 11 build revision numbers now exceed four digits and reach five digits. Intune upper OS-version limits ending in .9999 can mark devices noncompliant and cause access issues; Microsoft advises reviewing and updating configurations to accommodate the longer revisions.",
+          "title": "Windows 11 revisions now exceed four digits",
+          "detail": "Windows 11 build revision numbers have reached five digits. Intune upper OS-version limits ending in .9999 may mark devices noncompliant and cause access issues, so affected limits should be reviewed and updated.",
           "product": "Intune",
           "sourceId": "MC1575953"
         },
         {
-          "title": "Restrictions guidance clarifies Android DA’s GMS boundary",
-          "detail": "The updated Restrictions guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services (GMS). Support documentation remains available for some Android 15 and earlier devices without GMS, with a related guidance link added.",
+          "title": "Android device administrator scope is explicit for GMS devices",
+          "detail": "The Restrictions guidance now states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-restrictions-47"
         },
         {
-          "title": "Policy Configuration Agent guidance records the August 31, 2026 cutoff",
-          "detail": "The removed article states that the Policy Configuration Agent and associated experiences would no longer be available after August 31, 2026, while existing experiences remained available until that date.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
+          "title": "Endpoint Analytics reporting is policy-level for Firewall and ASR rules",
+          "detail": "The guidance states that per-setting reporting is available for most Endpoint Security policies, while MDM-managed Firewall Rules and Attack Surface Reduction Rules provide policy-level status.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-08-monitor-device-profile-01"
         },
         {
-          "title": "Vulnerability Remediation Agent requires device-group Entra membership",
-          "detail": "Before running a Vulnerability Remediation Agent session with Microsoft Defender for Endpoint device groups, the agentic user must be added to the Microsoft Entra group assigned to each applicable device group. The guidance also calls for verifying that vulnerability recommendations appear after the session.",
+          "title": "Vulnerability Remediation Agent sessions require device-group access",
+          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to every applicable device group before a session runs. Administrators should then verify that vulnerability recommendations appear.",
           "product": "Security Copilot",
           "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
         },
         {
-          "title": "Custom Windows OMA-URI settings must support three operations",
-          "detail": "The updated custom-settings guidance explicitly says OMA-URI settings must support Add, Replace, and Get operations. A mismatch between the expected and returned values can cause a compliance error.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-03-add-custom-settings-for-windows-devices-in-microsoft-intune-microsoft-intune-microsoft-learn-05"
+          "title": "Policy Configuration Agent experiences reached their retirement cutoff",
+          "detail": "The guidance states that the agents and associated Intune admin center experiences remained available until August 31, 2026 and were no longer available after that date. Existing dependencies and processes therefore require alternative planning.",
+          "product": "Security Copilot",
+          "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-07T11:29:53.118Z",
+      "generatedAt": "2026-12-08T03:30:34.138Z",
       "usage": {
-        "inputTokens": 5915,
-        "outputTokens": 4809,
-        "costUsd": 0.006954
+        "inputTokens": 5888,
+        "outputTokens": 3547,
+        "costUsd": 0.005434
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-07T11:29:53.118Z",
+  "generatedAt": "2026-12-08T03:30:34.138Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-02": {
-      "inputTokens": 4885,
-      "outputTokens": 6943,
-      "requests": 3,
-      "costUsd": 0.009309
-    },
     "2026-11-03": {
       "inputTokens": 11497,
       "outputTokens": 19875,
@@ -11591,18 +11625,24 @@
       "outputTokens": 6369,
       "requests": 3,
       "costUsd": 0.009236
+    },
+    "2026-12-08": {
+      "inputTokens": 8193,
+      "outputTokens": 6824,
+      "requests": 3,
+      "costUsd": 0.009827
     }
   },
   "lastRun": {
-    "inputTokens": 7967,
-    "outputTokens": 6369,
+    "inputTokens": 8193,
+    "outputTokens": 6824,
     "requests": 3,
-    "costUsd": 0.009236
+    "costUsd": 0.009827
   },
   "totalUsage": {
-    "inputTokens": 4347062,
-    "outputTokens": 2872600,
-    "requests": 573,
-    "costUsd": 4.316533
+    "inputTokens": 4355255,
+    "outputTokens": 2879424,
+    "requests": 576,
+    "costUsd": 4.32636
   }
 }

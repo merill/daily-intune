@@ -1,0 +1,100 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/device-configuration/monitor-device-profile.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "diff --git a/intune/device-configuration/monitor-device-profile.md b/intune/device-configuration/monitor-device-profile.md\nindex 0da087cc..8c551a39 100644\n--- a/intune/device-configuration/monitor-device-profile.md\n+++ b/intune/device-configuration/monitor-device-profile.md\n@@ -113,6 +113,10 @@ After you create your device configuration policy, Intune provides reporting dat\n     ![Screenshot that shows the per setting status report in Microsoft Intune and Intune admin center.](media/monitor-device-profile/per-setting-status.png)\r\n \r\n     This report shows the individual settings in the policy, and their status.\r\n+\r\n+    Important\r\n+\r\n+    Per-setting reporting is available for most Endpoint Security policies. For Firewall Rules and Attack Surface Reduction (ASR) Rules policies managed through MDM, reporting is limited to policy-level status and doesn't include per-setting reporting statuses. To view per-setting status for Firewall Rules and ASR Rules policies, devices must be enrolled with [Defender for Endpoint security settings management](/en-us/intune/device-security/microsoft-defender/security-settings-management).\r\n 5. Go back to **Device and user check-in status** and select **View report**:\r\n \r\n     ![Screenshot that shows to select view report on a device configuration policy to get the device and user check-in status in Microsoft Intune and Intune admin center.](media/monitor-device-profile/device-user-check-in-status-view-report.png)\r\n",
+      "baseCommitSha": "a549f4247c9078e34b8776b22a56a165168cf933",
+      "commitSha": "bd023a9851c12f86defa9aec5885d1d78355c140",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-08 03:18:15 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-configuration/monitor-device-profile.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-configuration/monitor-device-profile",
+      "eventId": "intune-docs:bd023a9851c12f86defa9aec5885d1d78355c140:modified:intune/device-configuration/monitor-device-profile.md",
+      "firstSeenAt": "2026-12-08T03:30:27.078Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Reporting limitations documented for Firewall and ASR policies",
+        "summary": "The documentation now states that per-setting reporting is available for most Endpoint Security policies, but MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules provide only policy-level status.",
+        "adminImpact": "When monitoring these policies, administrators should use policy-level status because per-setting reporting statuses aren't available.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/security-baselines/cis-audit-baseline.md",
+      "status": "modified",
+      "additions": 161,
+      "deletions": 2,
+      "changes": 163,
+      "patch": "diff --git a/intune/device-security/security-baselines/cis-audit-baseline.md b/intune/device-security/security-baselines/cis-audit-baseline.md\nindex 68ad7576..92f18373 100644\n--- a/intune/device-security/security-baselines/cis-audit-baseline.md\n+++ b/intune/device-security/security-baselines/cis-audit-baseline.md\n@@ -13,7 +13,7 @@ ms.collection:\n - sub-secure-endpoints\n ms.subservice: protect\n description: Create a CIS audit profile in Microsoft Intune, assign it to Windows devices, review per-setting results, and export audit findings.\n-ms.date: 2026-11-12T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n ms.topic: how-to\n ai-usage: ai-generated\n ms.custom: msecd-doc-authoring-1032\n@@ -105,6 +105,21 @@ Results aren't real-time. Review the report's generated timestamp and device che\n \r\n The audit report shows the pass or fail result of each check but doesn't display the actual configuration value on the device.\r\n \r\n+### Audit status values\r\n+\r\n+Each device is evaluated per setting. In the `IndustryBaselinePerSettingDeviceAuditList` report, `MaxSettingStatus` is an integer. It represents the audit result for a setting on a device.\r\n+\r\n+The table also shows equivalent Extensible Configuration Checklist Description Format (XCCDF) result categories. These categories don't describe a separate export format.\r\n+\r\n+| Status | MaxSettingStatus | Description | XCCDF mapping |\r\n+| --- | --- | --- | --- |\r\n+| **Unknown** | No separate value | The device hasn't reported results for this setting yet. | unknown |\r\n+| **Not applicable** | `1` | The setting doesn't apply to this device. | notapplicable |\r\n+| **Pass** | `2` | The device passes this CIS check. | pass |\r\n+| **Fail** | `4` | The device fails this CIS check. | fail |\r\n+| **Error** | `5` | An error occurred while evaluating this setting on the device. | error |\r\n+| **Conflict** | No separate value | A conflicting policy was detected for this setting. | No direct equivalent |\r\n+\r\n ## Export audit results\r\n \r\n Export results when you need to review findings outside the admin center.\r\n@@ -112,4 +127,148 @@ Export results when you need to review findings outside the admin center.\n 1. Open the profile's **Audit report**.\r\n 2. Select **Export** and save the exported results.\r\n \r\n-For general guidance on programmatic report exports, see [Export Intune reports using Microsoft Graph APIs](../../device-management/reports/export-graph-apis). That article describes the export mechanism, not a CIS-specific request or permission set.\n\\ No newline at end of file\n+For programmatic access, use the CIS-specific examples in Use the Microsoft Graph API for CIS audit reports.\r\n+\r\n+## Use the Microsoft Graph API for CIS audit reports\r\n+\r\n+Use Microsoft Graph to discover your CIS audit profile, retrieve summary and device results, or export results for that profile. Create and assign the profile in the admin center before retrieving its audit results.\r\n+\r\n+The examples use the `/beta` endpoint and the shared `IndustryBaseline` report names. Filter requests by the **PolicyId** of your CIS profile. You don't need a Security Technical Implementation Guide (STIG) profile to retrieve CIS results.\r\n+\r\n+Authenticate to Microsoft Graph for the tenant that contains the profile. Include an `Authorization: Bearer {token}` header with each request and `Content-Type: application/json` for POST requests. For authentication and consent, see [Use the Microsoft Graph API](/en-us/graph/use-the-api). For template-read permissions, see [List configuration policy templates](/en-us/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicytemplate-list?view=graph-rest-beta&amp;preserve-view=true).\r\n+\r\n+For configuration reporting, `DeviceManagementConfiguration.Read.All` permits reading cached report results. Creating cached report configurations or export jobs requires `DeviceManagementConfiguration.ReadWrite.All`. These permissions apply to delegated work or school accounts and applications. See [Create a cached report configuration](/en-us/graph/api/intune-reporting-devicemanagementcachedreportconfiguration-create?view=graph-rest-beta&amp;preserve-view=true) and [Get cached report results](/en-us/graph/api/intune-reporting-devicemanagementreports-getcachedreport?view=graph-rest-beta&amp;preserve-view=true). Use only the permissions needed for your workflow.\r\n+\r\n+### Retrieve baseline metadata\r\n+\r\n+List the baseline templates:\r\n+\r\n+```http\r\n+GET https://graph.microsoft.com/beta/deviceManagement/configurationPolicyTemplates?$filter=templateFamily eq 'baseline'\r\n+```\r\n+\r\n+The response lists baseline templates, not only CIS templates. Select **CIS Microsoft Intune for Windows 11 Benchmark (Audit Only)** and the version that your profile uses. If the response contains `@odata.nextLink`, follow it to retrieve the remaining templates.\r\n+\r\n+| Field | How to use it |\r\n+| --- | --- |\r\n+| **displayName** | Identify the CIS audit baseline. |\r\n+| **displayVersion** | Identify the benchmark version. |\r\n+| **settingTemplateCount** | Review the number of setting templates in the baseline. |\r\n+| **baseId** | Identify the template family across versions. Don't use this value as the version-specific template ID. |\r\n+| **id** | Use this version-specific value as `{templateId}` in the next request. |\r\n+\r\n+### Retrieve the PolicyId\r\n+\r\n+List the audit profiles created from the selected template:\r\n+\r\n+```http\r\n+GET https://graph.microsoft.com/beta/deviceManagement/configurationPolicies?$filter=templateReference/templateId eq '{templateId}'\r\n+```\r\n+\r\n+Replace `{templateId}` with the template's **id**, not its **baseId**. Select the CIS profile you want to report on. Use that profile's **id** as `{PolicyId}` in the following examples. Policy IDs are tenant-specific. If the response contains `@odata.nextLink`, follow it to retrieve the remaining profiles.\r\n+\r\n+### Retrieve the per-policy audit summary\r\n+\r\n+Use `IndustryBaselinePerSettingDeviceAuditSummary` to retrieve setting names, setting IDs, and summary counts for the CIS profile.\r\n+\r\n+1. Create a cached report configuration:\r\n+\r\n+    ```http\r\n+    POST https://graph.microsoft.com/beta/deviceManagement/reports/cachedReportConfigurations\r\n+    Content-Type: application/json\r\n+    \r\n+    {\r\n+        \"id\": \"IndustryBaselinePerSettingDeviceAuditSummary_{PolicyId}\",\r\n+        \"filter\": \"(PolicyId eq '{PolicyId}')\",\r\n+        \"orderBy\": [],\r\n+        \"select\": [\"SettingName\", \"SettingId\", \"NumberOfCompliantDevices\"]\r\n+    }\r\n+    ```\r\n+2. Check the report status until it is complete. If report generation fails, resolve the reported error before retrieving results:\r\n+\r\n+    ```http\r\n+    GET https://graph.microsoft.com/beta/deviceManagement/reports/cachedReportConfigurations('IndustryBaselinePerSettingDeviceAuditSummary_{PolicyId}')\r\n+    ```\r\n+3. Retrieve the results:\r\n+\r\n+    ```http\r\n+    POST https://graph.microsoft.com/beta/deviceManagement/reports/getCachedReport\r\n+    Content-Type: application/json\r\n+    \r\n+    {\r\n+        \"id\": \"IndustryBaselinePerSettingDeviceAuditSummary_{PolicyId}\",\r\n+        \"filter\": \"(PolicyId eq '{PolicyId}')\",\r\n+        \"orderBy\": [],\r\n+        \"select\": [\"SettingName\", \"SettingId\", \"NumberOfCompliantDevices\"],\r\n+        \"skip\": 0,\r\n+        \"top\": 50\r\n+    }\r\n+    ```\r\n+\r\n+    `SettingId` identifies the setting for the device-detail request. `NumberOfCompliantDevices` is the service-reported compliant-device count. Increase `skip` by `top` to retrieve subsequent pages until no rows remain. Read the returned `Schema` to identify the columns in `Values`.\r\n+\r\n+### Retrieve per-setting device details\r\n+\r\n+Use `IndustryBaselinePerSettingDeviceAuditList` to retrieve device results for a setting. Replace `{SettingId}` with a setting ID from the summary and `{PolicyId}` with the same CIS profile ID.\r\n+\r\n+1. Create the cached report configuration:\r\n+\r\n+    ```http\r\n+    POST https://graph.microsoft.com/beta/deviceManagement/reports/cachedReportConfigurations\r\n+    Content-Type: application/json\r\n+    \r\n+    {\r\n+        \"id\": \"IndustryBaselinePerSettingDeviceAuditList_{PolicyId}\",\r\n+        \"filter\": \"(PolicyId eq '{PolicyId}') and (SettingId eq '{SettingId}')\",\r\n+        \"orderBy\": [],\r\n+        \"select\": [\"DeviceName\", \"MaxSettingStatus\", \"PspdpuLastModifiedTimeUtc\"]\r\n+    }\r\n+    ```\r\n+2. Check the report status until it is complete. If report generation fails, resolve the reported error before retrieving results:\r\n+\r\n+    ```http\r\n+    GET https://graph.microsoft.com/beta/deviceManagement/reports/cachedReportConfigurations('IndustryBaselinePerSettingDeviceAuditList_{PolicyId}')\r\n+    ```\r\n+3. Retrieve the results:\r\n+\r\n+    ```http\r\n+    POST https://graph.microsoft.com/beta/deviceManagement/reports/getCachedReport\r\n+    Content-Type: application/json\r\n+    \r\n+    {\r\n+        \"id\": \"IndustryBaselinePerSettingDeviceAuditList_{PolicyId}\",\r\n+        \"filter\": \"(PolicyId eq '{PolicyId}') and (SettingId eq '{SettingId}')\",\r\n+        \"orderBy\": [],\r\n+        \"select\": [\"DeviceName\", \"MaxSettingStatus\", \"PspdpuLastModifiedTimeUtc\"],\r\n+        \"skip\": 0,\r\n+        \"top\": 50\r\n+    }\r\n+    ```\r\n+\r\n+    Read the returned `Schema` to identify the columns in `Values`. Increase `skip` by `top` to retrieve subsequent pages until no rows remain. Repeat the workflow for each setting you need, or use bulk export for all settings. For the numeric `MaxSettingStatus` mapping, see Audit status values.\r\n+\r\n+### Export CIS audit data in bulk\r\n+\r\n+Use `IndustryBaselinePerSettingDeviceAuditList` with `exportJobs` to export results across all settings for the selected CIS profile. Don't include a `SettingId` filter when you want all settings.\r\n+\r\n+1. Create the export job:\r\n+\r\n+    ```http\r\n+    POST https://graph.microsoft.com/beta/deviceManagement/reports/exportJobs\r\n+    Content-Type: application/json\r\n+    \r\n+    {\r\n+        \"reportName\": \"IndustryBaselinePerSettingDeviceAuditList\",\r\n+        \"filter\": \"(PolicyId eq '{PolicyId}')\",\r\n+        \"format\": \"csv\",\r\n+        \"select\": [\"PolicyId\", \"SettingId\", \"DeviceId\", \"MaxSettingStatus\", \"DeviceName\", \"PspdpuLastModifiedTimeUtc\"]\r\n+    }\r\n+    ```\r\n+2. Use the returned job **id** as `{exportJobId}` and check its status:\r\n+\r\n+    ```http\r\n+    GET https://graph.microsoft.com/beta/deviceManagement/reports/exportJobs('{exportJobId}')\r\n+    ```\r\n+3. When `status` is `completed`, download the file from the response's `url`. If the job fails, resolve the reported error before starting another export.\r\n+\r\n+For export permissions, request parameters, job status, and download handling, see [Create an export job](/en-us/graph/api/intune-reporting-devicemanagementexportjob-create?view=graph-rest-beta&amp;preserve-view=true) and [Export Intune reports using Microsoft Graph APIs](../../device-management/reports/export-graph-apis).\n\\ No newline at end of file\n",
+      "baseCommitSha": "a549f4247c9078e34b8776b22a56a165168cf933",
+      "commitSha": "bd023a9851c12f86defa9aec5885d1d78355c140",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-08 03:18:15 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/security-baselines/cis-audit-baseline.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/cis-audit-baseline",
+      "eventId": "intune-docs:bd023a9851c12f86defa9aec5885d1d78355c140:modified:intune/device-security/security-baselines/cis-audit-baseline.md",
+      "firstSeenAt": "2026-12-08T03:30:27.093Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "CIS audit baseline page adds Graph reporting guidance",
+        "summary": "The page now documents audit status values, their XCCDF mappings, CIS-specific Microsoft Graph examples, profile and PolicyId discovery, required permissions, and cached report retrieval steps.",
+        "adminImpact": "Administrators can use the documented status mappings and API workflow to retrieve and interpret CIS audit results programmatically. No action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 2,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Microsoft Intune documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/device-configuration",
+        "summary": "The documentation now states that per-setting reporting is available for most Endpoint Security policies, but MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules provide only policy-level status.",
+        "sourceFiles": [
+          "intune/device-configuration/monitor-device-profile.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/device-security",
+        "summary": "The page now documents audit status values, their XCCDF mappings, CIS-specific Microsoft Graph examples, profile and PolicyId discovery, required permissions, and cached report retrieval steps.",
+        "sourceFiles": [
+          "intune/device-security/security-baselines/cis-audit-baseline.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/device-configuration",
+        "detail": "The documentation now states that per-setting reporting is available for most Endpoint Security policies, but MDM-managed Firewall Rules and Attack Surface Reduction (ASR) Rules provide only policy-level status."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/device-security",
+        "detail": "The page now documents audit status values, their XCCDF mappings, CIS-specific Microsoft Graph examples, profile and PolicyId discovery, required permissions, and cached report retrieval steps."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

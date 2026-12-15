@@ -8747,6 +8747,52 @@
         "outputTokens": 1340,
         "costUsd": 0.001834
       }
+    },
+    "2026-12-15": {
+      "headline": "Intune ends new Company Portal Apple enrollment; 2609 upgrades require CMG security",
+      "overview": "Most of the 3,539 records were routine Learn metadata and title normalization, particularly across Configuration Manager. The consequential updates affect Apple enrollment, Jamf macOS compliance, Remote Help compatibility, and a new Configuration Manager 2609 upgrade prerequisite.",
+      "adminImpact": "Update new Apple enrollment procedures to use account-driven enrollment, while existing Apple User Enrollment devices remain supported. Review Jamf Pro macOS Conditional Access deployments, migrated Apple enrollment profiles, and Remote Help device editions. Before upgrading to Configuration Manager 2609, enable CMG enhanced security on existing cloud management gateways and complete the prerequisite workflow.",
+      "keyChanges": [
+        {
+          "title": "New Company Portal-based Apple User Enrollment is unavailable",
+          "detail": "Intune guidance now says Apple User Enrollment with the Company Portal is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment; existing devices with the enrollment profile remain supported.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-322"
+        },
+        {
+          "title": "Configuration Manager 2609 adds a CMG security upgrade gate",
+          "detail": "A prerequisite check blocks upgrades when existing cloud management gateways do not have CMG enhanced security enabled. Administrators must enable the setting in the Configuration Manager console, complete the workflow, and then retry the prerequisite check.",
+          "product": "Configuration Manager",
+          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-1427"
+        },
+        {
+          "title": "Jamf Pro Conditional Access guidance moves macOS devices to Device Compliance",
+          "detail": "The updated guidance states that the platform supporting Jamf Pro’s Conditional Access feature has been unsupported since January 31, 2025. Administrators using it for macOS should follow Jamf’s migration guidance to Device Compliance integration.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-jamf-managed-device-compliance-with-microsoft-entra-id-microsoft-intune-microsoft-learn-414"
+        },
+        {
+          "title": "Migrated Apple enrollment profiles now require Company Portal for new enrollments",
+          "detail": "New enrollments using migrated iOS/iPadOS profiles deploy Company Portal as a required app even when the legacy profile set Install Company Portal with VPP to No. Existing enrollments are unaffected, and just-in-time registration still deploys the app. Set the option to Yes if users should not need to provide an Apple ID during setup.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-authentication-methods-for-apple-automated-device-enrollment-microsoft-intune-microsoft-learn-299"
+        },
+        {
+          "title": "Remote Help guidance excludes Windows Server and some Education editions",
+          "detail": "The planning guidance now states that Remote Help isn't supported on Windows Server and that unattended control doesn't support Windows Education or Windows Pro Education editions. Verify operating systems and editions before deployment.",
+          "product": "Remote Help",
+          "sourceId": "doc-2026-12-15-plan-for-remote-help-with-microsoft-intune-microsoft-intune-microsoft-learn-675"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-15T03:53:09.606Z",
+      "usage": {
+        "inputTokens": 6471,
+        "outputTokens": 3253,
+        "costUsd": 0.005198
+      }
     }
   },
   "weeks": {
@@ -10907,6 +10953,52 @@
         "outputTokens": 1937,
         "costUsd": 0.002559
       }
+    },
+    "2026-12-14": {
+      "headline": "Intune guidance directs new Apple enrollments to account-driven enrollment",
+      "overview": "Intune's Apple enrollment guidance now identifies Apple User Enrollment with the Company Portal as deprecated and unavailable for newly enrolled devices, directing new enrollments to account-driven enrollment. Related Apple ADE guidance says migrated iOS/iPadOS profiles deploy Company Portal as a required app even when the legacy setting was No, while Jamf Pro Conditional Access is tied to a platform unsupported since January 31, 2025. Remote Help guidance specifies limits for Windows Server and Education editions, and Configuration Manager 2609 adds a CMG enhanced-security upgrade gate. The remaining representative changes are mostly Learn metadata, title, link, and formatting cleanup; the Account protection title now omits “(Preview)”.",
+      "adminImpact": "Move new Apple enrollment procedures to account-driven enrollment, review migrated ADE profiles, and set Install Company Portal with VPP to Yes when users should not need to provide an Apple ID during setup. For Jamf Pro macOS Conditional Access users, follow Jamf's migration guidance to Device Compliance integration. Check Remote Help operating-system and edition eligibility, and enable CMG enhanced security before upgrading existing cloud management gateways to Configuration Manager 2609. The remaining listed metadata and formatting edits specify no administrator action.",
+      "keyChanges": [
+        {
+          "title": "Apple User Enrollment with Company Portal is deprecated for new devices",
+          "detail": "The overview now says Apple User Enrollment with the Intune Company Portal is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-322"
+        },
+        {
+          "title": "Migrated ADE profiles make Company Portal required on new enrollments",
+          "detail": "New enrollments using migrated iOS/iPadOS profiles deploy Company Portal as a required app even when the legacy profile set Install Company Portal with VPP to No. Existing enrollments are unaffected, and JIT registration still deploys the app. Set the setting to Yes if users should not need to provide an Apple ID during setup.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-authentication-methods-for-apple-automated-device-enrollment-microsoft-intune-microsoft-learn-299"
+        },
+        {
+          "title": "Jamf Pro Conditional Access now points to an unsupported platform",
+          "detail": "The guidance states that the platform supporting Jamf Pro's Conditional Access feature has been unsupported since January 31, 2025, and directs administrators to migrate macOS devices to Device Compliance integration.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-jamf-managed-device-compliance-with-microsoft-entra-id-microsoft-intune-microsoft-learn-414"
+        },
+        {
+          "title": "Remote Help excludes Windows Server and Education editions for unattended control",
+          "detail": "The planning guidance now states that Remote Help isn't supported on Windows Server and that unattended control doesn't support Windows Education or Windows Pro Education editions. Verify operating-system and edition eligibility before deployment.",
+          "product": "Remote Help",
+          "sourceId": "doc-2026-12-15-plan-for-remote-help-with-microsoft-intune-microsoft-intune-microsoft-learn-675"
+        },
+        {
+          "title": "Configuration Manager 2609 adds a CMG enhanced-security upgrade gate",
+          "detail": "The 2609 guidance documents a prerequisite check that blocks upgrades when CMG enhanced security isn't enabled on existing cloud management gateways. Enable CMG enhanced security in the Configuration Manager console and complete the workflow before retrying the prerequisite check.",
+          "product": "Configuration Manager",
+          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-1427"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-15T03:53:09.606Z",
+      "usage": {
+        "inputTokens": 10982,
+        "outputTokens": 8833,
+        "costUsd": 0.012796
+      }
     }
   },
   "months": {
@@ -11417,95 +11509,59 @@
       }
     },
     "2026-12": {
-      "headline": "Five-digit Windows 11 revisions trigger Intune compliance reviews as Android DA scope narrows",
-      "overview": "Windows 11 build revisions now exceed four digits, so Intune upper OS-version limits ending in .9999 can mark devices noncompliant and cause access issues. Intune guidance also clarifies that Android device administrator management is deprecated and unavailable on Google Mobile Services devices, while Security Copilot documentation adds concrete access prerequisites and records the Policy Configuration Agent retirement cutoff. Most other December changes were documentation refreshes or removals rather than new capability announcements.",
-      "adminImpact": "Audit Intune compliance policies for upper OS-version limits ending in .9999 and update affected configurations. Inventory Android device administrator usage on GMS devices and plan migration to another Android management option, using the updated guidance for applicable Android 15 and earlier non-GMS devices. Monitor MDM-managed Firewall Rules and ASR Rules at policy level, grant the Vulnerability Remediation Agent’s agentic user access through each applicable Defender device-group Entra group, and review any remaining Policy Configuration Agent dependencies against the August 31, 2026 retirement cutoff.",
+      "headline": "Five-digit Windows 11 revisions prompt Intune OS-limit reviews",
+      "overview": "December’s meaningful administrator impact was concentrated in compatibility and lifecycle guidance rather than broad feature rollout. Intune must account for five-digit Windows 11 revisions in upper OS-version limits; migrated Apple ADE profiles now deploy Company Portal as required; and the period documents deprecated or unsupported Android device administrator and Jamf Pro Conditional Access paths. A separate Configuration Manager 2609 update adds an enhanced-security gate for CMG upgrades, while most other supplied edits are metadata, title, and formatting normalization.",
+      "adminImpact": "Audit Intune compliance policies with upper OS-version limits ending in .9999. Review migrated Apple enrollment profiles, Android device administrator deployments, and Jamf macOS Conditional Access dependencies; set Install Company Portal with VPP to Yes when applicable and follow the relevant migration guidance. If your team manages CMG, enable enhanced security before upgrading to Configuration Manager 2609.",
       "keyChanges": [
         {
-          "title": "Windows 11 revisions now exceed four digits",
-          "detail": "Windows 11 build revision numbers have reached five digits. Intune upper OS-version limits ending in .9999 may mark devices noncompliant and cause access issues, so affected limits should be reviewed and updated.",
+          "title": "Review upper OS-version limits ending in .9999",
+          "detail": "Windows 11 build revision values have reached five digits. Intune upper OS-version limits ending in .9999 can now mark devices noncompliant and cause access issues, so review and update those limits.",
           "product": "Intune",
           "sourceId": "MC1575953"
         },
         {
-          "title": "Android device administrator scope is explicit for GMS devices",
-          "detail": "The Restrictions guidance now states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS.",
+          "title": "Migrated iOS/iPadOS ADE profiles now require Company Portal",
+          "detail": "For new enrollments using migrated iOS/iPadOS profiles, Intune deploys Company Portal as a required app even when the legacy profile set Install Company Portal with VPP to No. Existing enrollments are unaffected; set the value to Yes when users should not need to provide an Apple ID during setup.",
           "product": "Intune",
-          "sourceId": "doc-2026-12-01-restrictions-47"
+          "sourceId": "doc-2026-12-15-authentication-methods-for-apple-automated-device-enrollment-microsoft-intune-microsoft-learn-299"
         },
         {
-          "title": "Endpoint Analytics reporting is policy-level for Firewall and ASR rules",
-          "detail": "The guidance states that per-setting reporting is available for most Endpoint Security policies, while MDM-managed Firewall Rules and Attack Surface Reduction Rules provide policy-level status.",
+          "title": "Jamf Pro Conditional Access requires a migration path",
+          "detail": "The platform supporting Jamf Pro’s Conditional Access feature has been unsupported since January 31, 2025. Administrators using that macOS path should follow Jamf’s migration guidance to Device Compliance integration.",
           "product": "Intune",
-          "sourceId": "doc-2026-12-08-monitor-device-profile-01"
+          "sourceId": "doc-2026-12-15-jamf-managed-device-compliance-with-microsoft-entra-id-microsoft-intune-microsoft-learn-414"
         },
         {
-          "title": "Vulnerability Remediation Agent sessions require device-group access",
-          "detail": "When Microsoft Defender for Endpoint device groups are used, the agentic user must be added to the Microsoft Entra group assigned to every applicable device group before a session runs. Administrators should then verify that vulnerability recommendations appear.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-01-vulnerability-remediation-agent-18"
+          "title": "Android device administrator management is deprecated",
+          "detail": "The guidance identifies DA management as deprecated and unavailable on GMS devices, while retaining support documentation for some Android 15 and earlier devices without GMS. Review deployments using device administrator and move to another Android management option.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-01-configure-noncompliance-actions-50"
         },
         {
-          "title": "Policy Configuration Agent experiences reached their retirement cutoff",
-          "detail": "The guidance states that the agents and associated Intune admin center experiences remained available until August 31, 2026 and were no longer available after that date. Existing dependencies and processes therefore require alternative planning.",
-          "product": "Security Copilot",
-          "sourceId": "doc-2026-12-02-policy-configuration-agent-14"
+          "title": "Configuration Manager 2609 adds a CMG security gate",
+          "detail": "The December 11, 2026 replacement update adds a prerequisite check that blocks upgrades when CMG enhanced security is not enabled. Enable CMG enhanced security before upgrading existing cloud management gateways.",
+          "product": "Configuration Manager",
+          "sourceId": "doc-2026-12-15-summary-of-changes-in-configuration-manager-current-branch-version-2609-configuration-manager-mi-3389"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-08T03:30:34.138Z",
+      "generatedAt": "2026-12-15T03:53:09.606Z",
       "usage": {
-        "inputTokens": 5888,
-        "outputTokens": 3547,
-        "costUsd": 0.005434
+        "inputTokens": 6881,
+        "outputTokens": 5209,
+        "costUsd": 0.007627
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-08T03:30:34.138Z",
+  "generatedAt": "2026-12-15T03:53:09.606Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-03": {
-      "inputTokens": 11497,
-      "outputTokens": 19875,
-      "requests": 6,
-      "costUsd": 0.026149
-    },
-    "2026-11-04": {
-      "inputTokens": 28276,
-      "outputTokens": 15596,
-      "requests": 6,
-      "costUsd": 0.024371
-    },
-    "2026-11-05": {
-      "inputTokens": 34920,
-      "outputTokens": 18094,
-      "requests": 6,
-      "costUsd": 0.028697
-    },
-    "2026-11-06": {
-      "inputTokens": 20716,
-      "outputTokens": 7106,
-      "requests": 3,
-      "costUsd": 0.01267
-    },
-    "2026-11-07": {
-      "inputTokens": 193768,
-      "outputTokens": 196809,
-      "requests": 48,
-      "costUsd": 0.274925
-    },
-    "2026-11-09": {
-      "inputTokens": 15511,
-      "outputTokens": 12406,
-      "requests": 3,
-      "costUsd": 0.017989
-    },
     "2026-11-10": {
       "inputTokens": 26718,
       "outputTokens": 20308,
@@ -11631,18 +11687,24 @@
       "outputTokens": 6824,
       "requests": 3,
       "costUsd": 0.009827
+    },
+    "2026-12-15": {
+      "inputTokens": 24334,
+      "outputTokens": 17295,
+      "requests": 3,
+      "costUsd": 0.025621
     }
   },
   "lastRun": {
-    "inputTokens": 8193,
-    "outputTokens": 6824,
+    "inputTokens": 24334,
+    "outputTokens": 17295,
     "requests": 3,
-    "costUsd": 0.009827
+    "costUsd": 0.025621
   },
   "totalUsage": {
-    "inputTokens": 4355255,
-    "outputTokens": 2879424,
-    "requests": 576,
-    "costUsd": 4.32636
+    "inputTokens": 4379589,
+    "outputTokens": 2896719,
+    "requests": 579,
+    "costUsd": 4.351981
   }
 }

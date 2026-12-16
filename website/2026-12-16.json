@@ -1,5 +1,32 @@
 {
-  "newFiles": [],
+  "newFiles": [
+    {
+      "filename": "intune/device-security/compliance/software-compliance-policy-windows.md",
+      "status": "added",
+      "additions": 176,
+      "deletions": 0,
+      "changes": 176,
+      "patch": "diff --git a/intune/device-security/compliance/software-compliance-policy-windows.md b/intune/device-security/compliance/software-compliance-policy-windows.md\nnew file mode 100644\nindex 00000000..4b1dd58b\n--- /dev/null\n+++ b/intune/device-security/compliance/software-compliance-policy-windows.md\n@@ -0,0 +1,176 @@\n+---\n+title: Create a Windows software compliance policy in Microsoft Intune - Microsoft Intune | Microsoft Learn\n+description: Create a Windows software compliance policy in Microsoft Intune to mark devices noncompliant when Intune detects restricted software in inventory.\n+canonicalUrl: https://learn.microsoft.com/en-us/intune/device-security/compliance/software-compliance-policy-windows\n+platformId: 39a544a3-45b8-7d0d-be26-5b49eeb8b83e\n+locale: en-us\n+uhfHeaderId: MSDocsHeader-Intune\n+page_type: conceptual\n+author: rishitasarin\n+ms.author: rishitasarin\n+breadcrumb_path: /intune/breadcrumb/toc.json\n+feedback_system: Standard\n+ms.service: microsoft-intune\n+ms.collection:\n+- tier1\n+- M365-identity-device-management\n+- compliance\n+ms.subservice: protect\n+manager: andcerat\n+ms.date: 2026-10-14T00:00:00Z\n+ms.topic: how-to\n+ms.localizationpriority: medium\n+ms.reviewer: ''\n+document_id: 032a3770-996e-548c-7201-f6f2c34b29aa\n+document_version_independent_id: 032a3770-996e-548c-7201-f6f2c34b29aa\n+original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-security/compliance/software-compliance-policy-windows.md\n+site_name: Docs\n+depot_name: MSDN.memdocs\n+schema: Conceptual\n+toc_rel: ../../toc.json\n+pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/MSDN.memdocs/{branchName}{pdfName}\n+feedback_product_url: ''\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: device-security/compliance/software-compliance-policy-windows\n+moniker_range_name: ''\n+source_path: intune/device-security/compliance/software-compliance-policy-windows.md\n+github_feedback_content_git_url: https://github.com/MicrosoftDocs/memdocs/blob/main/intune/device-security/compliance/software-compliance-policy-windows.md\n+---\n+\n+# Create a Windows software compliance policy in Microsoft Intune - Microsoft Intune\n+\n+Important\r\n+\r\n+This feature is in public preview.\r\n+\r\n+Software compliance policies are a Windows-specific set of rules and settings regarding software presence on a device that you deploy to groups of users or devices. Devices evaluate the rules in the policy to report a device compliance status. A noncompliant status can result in one or more actions for noncompliance. Microsoft Entra Conditional Access policies can also use that status to block access to organizational resources from that device.\r\n+\r\n+With this policy type, you can define software that should be restricted on a managed Windows device, and Intune marks the device noncompliant if the restricted software is detected on the device.\r\n+\r\n+This article:\r\n+\r\n+- Lists the prerequisites and steps to create a software compliance policy.\r\n+- Shows you how to assign the policy to your user and device groups.\r\n+- Describes other features, including scope tags to \"filter\" your policies, and steps you can take on devices that aren't compliant.\r\n+- Lists the check-in refresh cycle times when devices receive policy updates.\r\n+\r\n+This feature applies to:\r\n+\r\n+- Windows 10/11\r\n+\r\n+## Requirements\r\n+\r\n+![](../../media/icons/16/devices.svg)**Device platform requirements**\r\n+\r\n+![](../../media/icons/16/licensing.svg)**Licensing requirements**\r\n+\r\n+> \r\n+> - Microsoft Intune subscription\r\n+> - If you use Conditional Access, then you need Microsoft Entra ID P1 or P2 edition. [Microsoft Entra pricing](https://azure.microsoft.com/pricing/details/active-directory/) lists what you get with the different editions. Intune compliance doesn't require Microsoft Entra ID.\r\n+> \r\n+\r\n+> \r\n+> - Windows 10/11\r\n+> \r\n+\r\n+Important\r\n+\r\n+Android device administrator (DA) management is deprecated. It's no longer available for devices with access to Google Mobile Services (GMS). If you currently use DA management, we recommend switching to another Android management option.\r\n+\r\n+Support and help documentation remain available for some Android 15 and earlier devices without GMS. For more information, see [Ending support for Android device administrator on GMS devices](https://techcommunity.microsoft.com/t5/intune-customer-success/microsoft-intune-ending-support-for-android-device-administrator/ba-p/3915443).\r\n+\r\n+![](../../media/icons/16/enrollment.svg)**Enrollment methods**\r\n+\r\n+> \r\n+> - Enroll devices in Intune (required to see the compliance status)\r\n+> - Enroll devices to one user, or enroll without a primary user. Single devices can't be enrolled to multiple users.\r\n+> \r\n+\r\n+Windows also supports a separate [custom compliance settings](custom-settings) experience when you need to evaluate settings beyond built-in device compliance settings or restricted software detection.\r\n+\r\n+## Create a software compliance policy\r\n+\r\n+1. Sign in to the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431).\r\n+2. Go to **Devices**.\r\n+3. Under **Manage devices**, select **Compliance**. Then choose **Create policy**.\r\n+4. For **Platform**, select **Windows 10 and later**.\r\n+5. For **Policy type**, select **Software compliance**.\r\n+6. On the **Basics** tab, enter a name and optional description for the policy, and then select **Next**.\r\n+7. On the **Software** tab, define the restricted software for the policy:\r\n+\r\n+    - Enter the software details manually.\r\n+    - Import a JSON file that contains the software definitions.\r\n+\r\n+    When you enter software details manually, provide the software information required by the policy, such as the **product family name** and **MSI product code** when applicable.\r\n+8. On the **Actions for noncompliance** tab, select a sequence of actions to apply automatically to devices that don't meet this compliance policy.\r\n+\r\n+    You can add multiple actions, and configure schedules and details for some actions. For example, you might change the schedule of the default action **Mark device noncompliant** to occur after one day. You can then add an action to send an email to the user when the device isn't compliant to warn them of that status. You can also add actions that lock or retire devices that remain noncompliant.\r\n+\r\n+    For information about the actions you can configure, see [Add actions for noncompliant devices](configure-noncompliance-actions), including how to create notification emails to send to your users.\r\n+\r\n+    Another example includes the use of Locations where you add at least one location to a compliance policy. In this case, the default action for noncompliance applies when you select at least one location. If the device isn't connected to any of the selected locations, it's considered not compliant. You can configure the schedule to give your users a grace period, such as one day.\r\n+9. On the **Scope tags** tab, select tags to help filter policies to specific groups, such as `US-NC IT Team` or `JohnGlenn_ITDepartment`. After you add the settings, you can also add a scope tag to your compliance policies.\r\n+\r\n+    For information on using scope tags, see [Use scope tags to filter policies](../../fundamentals/role-based-access-control/scope-tags).\r\n+10. On the **Assignments** tab, assign the policy to your groups.\r\n+\r\n+    Select **Add groups**, and then assign the policy to one or more groups. The policy applies to these groups when you save the policy after the next step.\r\n+11. On the **Review + create** tab, review the settings and select **Create** when ready to save the software compliance policy.\r\n+\r\n+    Intune evaluates the users or devices targeted by your policy for compliance when they check in with Intune.\r\n+\r\n+## Refresh cycle times\r\n+\r\n+Intune uses different refresh cycles to check for updates to compliance policies. If the device recently enrolled, the check-in runs more frequently. [Policy and profile refresh cycles](../../device-configuration/troubleshoot-device-profiles#policy-refresh-intervals) lists the estimated refresh times.\r\n+\r\n+At any time, users can open the Company Portal app, and sync the device to immediately check for policy updates.\r\n+\r\n+### Client-driven compliance evaluation\r\n+\r\n+For software compliance policies, Intune supports client-driven compliance evaluation. With this capability, a device can detect certain local state changes and proactively request a compliance re-evaluation, rather than waiting for the next scheduled check-in cycle.\r\n+\r\n+State changes that can trigger a client-driven compliance evaluation include uninstallation of a restricted software. For more information, see [How compliance calculation is triggered on Windows devices](ref-windows-settings#compliance-recalculation-triggers).\r\n+\r\n+### Assign an InGracePeriod status\r\n+\r\n+The InGracePeriod status for a compliance policy is a value. This value is determined by the combination of a device's grace period, and a device's actual status for that compliance policy.\r\n+\r\n+Specifically, if a device has a NonCompliant status for an assigned compliance policy, and:\r\n+\r\n+- The device has no grace period assigned to it, then the assigned value for the compliance policy is NonCompliant\r\n+- The device has a grace period that's expired, then the assigned value for the compliance policy is NonCompliant\r\n+- The device has a grace period that's in the future, then the assigned value for the compliance policy is InGracePeriod\r\n+\r\n+The following table summarizes these points:\r\n+\r\n+| Actual compliance status | Value of assigned grace period | Effective compliance status |\r\n+| --- | --- | --- |\r\n+| NonCompliant | No grace period assigned | NonCompliant |\r\n+| NonCompliant | Yesterday's date | NonCompliant |\r\n+| NonCompliant | Tomorrow's date | InGracePeriod |\r\n+\r\n+### Assign a resulting compliance policy status\r\n+\r\n+If a device has multiple compliance policies, and the device has different compliance statuses for two or more of the assigned compliance policies, then a single resulting compliance status is assigned. This assignment is based on a conceptual severity level assigned to each compliance status. Each compliance status has the following severity level:\r\n+\r\n+| Status | Severity |\r\n+| --- | --- |\r\n+| Unknown | 1 |\r\n+| NotApplicable | 2 |\r\n+| Compliant | 3 |\r\n+| InGracePeriod | 4 |\r\n+| NonCompliant | 5 |\r\n+| Error | 6 |\r\n+\r\n+When a device has multiple compliance policies, Intune assigns the highest severity level of all the policies to that device.\r\n+\r\n+For example, a device has three compliance policies assigned to it: one Unknown status (severity = 1), one Compliant status (severity = 3), and one InGracePeriod status (severity = 4). The InGracePeriod status has the highest severity level, so the device is given the InGracePeriod compliance status.\r\n+\r\n+## Monitor software compliance policies\r\n+\r\n+Software compliance policies use the same compliance reporting experience as other Intune compliance policies. You don't need a separate report to monitor them.\r\n+\r\n+Use the following reports:\r\n+\r\n+- [Monitor device compliance](monitor-policy) for overall policy, device, and per-setting status.\n\\ No newline at end of file\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/compliance/software-compliance-policy-windows.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/compliance/software-compliance-policy-windows",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:added:intune/device-security/compliance/software-compliance-policy-windows.md",
+      "firstSeenAt": "2026-12-16T20:17:38.063Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Windows software compliance policies are documented in Intune",
+        "summary": "The article explains how to create and assign policies that mark enrolled Windows 10/11 devices noncompliant when restricted software is detected.",
+        "adminImpact": "Admins can use restricted software detection in compliance policies. Devices must be enrolled in Intune; Conditional Access scenarios require Microsoft Entra ID P1 or P2.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
   "modifiedFiles": [
     {
       "filename": "intune/device-enrollment/apple/setup-account-driven-user.md",
@@ -52,6 +79,214 @@
         "generatedBy": "openai",
         "model": "gpt-5.6-luna"
       }
+    },
+    {
+      "filename": "autopilot/device-preparation/desktop-onboarding.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "patch": "diff --git a/autopilot/device-preparation/desktop-onboarding.md b/autopilot/device-preparation/desktop-onboarding.md\nindex bbe2209e..9c19083d 100644\n--- a/autopilot/device-preparation/desktop-onboarding.md\n+++ b/autopilot/device-preparation/desktop-onboarding.md\n@@ -15,10 +15,10 @@ breadcrumb_path: /autopilot/breadcrumb/toc.json\n feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/ef1d6d38-fd1b-ec11-b6e7-0022481f8472\n feedback_system: Standard\n permissioned-type: public\n-ms.date: 2026-12-07T00:00:00Z\n+ms.date: 2026-12-14T00:00:00Z\n ms.topic: how-to\n ai-usage: ai-assisted\n-ms.custom: msecd-doc-authoring-1032\n+ms.custom: msecd-doc-authoring-1033\n document_id: 1cfddafb-00ba-9f13-cb66-d2e3c41f8491\n document_version_independent_id: 1cfddafb-00ba-9f13-cb66-d2e3c41f8491\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/autopilot/device-preparation/desktop-onboarding.md\n@@ -60,6 +60,10 @@ The desktop onboarding experience in Company Portal extends the Windows Autopilo\n | **During OOBE** | The device joins Microsoft Entra ID, enrolls in Intune, installs the selected apps, and runs the selected scripts. Company Portal must be installed during this phase. |\r\n | **After the user reaches the desktop** | Company Portal automatically opens the Desktop onboarding page. The page shows required app installation progress and device compliance status while the remaining setup continues. |\r\n \r\n+Note\r\n+\r\n+If Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch.\r\n+\r\n Selecting an app in the device preparation policy and assigning an app as **Required** are separate actions:\r\n \r\n - Apps selected in the policy's **Apps** section are tracked during device preparation and must be assigned to the device group specified in the policy.\r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/autopilot/device-preparation/desktop-onboarding.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/autopilot/device-preparation/desktop-onboarding",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:autopilot/device-preparation/desktop-onboarding.md",
+      "firstSeenAt": "2026-12-16T20:17:37.997Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Autopilot documentation adds a desktop onboarding failure condition",
+        "summary": "The documentation now states that if Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch.",
+        "adminImpact": "Administrators troubleshooting OOBE failures can use this information to understand why Company Portal desktop onboarding may not appear.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "autopilot/device-preparation/troubleshooting-faq.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/autopilot/device-preparation/troubleshooting-faq.md b/autopilot/device-preparation/troubleshooting-faq.md\nindex 6f7e9d6a..1038074c 100644\n--- a/autopilot/device-preparation/troubleshooting-faq.md\n+++ b/autopilot/device-preparation/troubleshooting-faq.md\n@@ -17,9 +17,11 @@ breadcrumb_path: /autopilot/breadcrumb/toc.json\n feedback_product_url: https://feedbackportal.microsoft.com/feedback/forum/ef1d6d38-fd1b-ec11-b6e7-0022481f8472\n feedback_system: Standard\n permissioned-type: public\n-ms.date: 2026-10-23T00:00:00Z\n+ms.date: 2026-12-14T00:00:00Z\n ms.collection: M365-modern-desktop\n ms.topic: faq\n+ai-usage: ai-assisted\n+ms.custom: msecd-doc-authoring-1033\n document_id: b8f2b988-a367-f387-b7f1-f6897cf6cacd\n document_version_independent_id: b8f2b988-a367-f387-b7f1-f6897cf6cacd\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/autopilot/device-preparation/troubleshooting-faq.yml\n@@ -46,6 +48,8 @@ This article provides troubleshooting for common Windows Autopilot device prepar\n \r\n Check that the effective device preparation policy enables [the desktop onboarding experience in Company Portal](desktop-onboarding). Verify the app's version, **System** installation context, **Required** device-group assignment, and selection in the policy's **Apps** section. For more information, see [Requirements](desktop-onboarding#requirements).\r\n \r\n+If Windows Autopilot device preparation fails during the out-of-box experience (OOBE), the desktop onboarding experience in Company Portal doesn't launch.\r\n+\r\n ## Company Portal doesn't open automatically after a restart.\r\n \r\n This behavior is expected. Company Portal automatically launches only after the initial sign-in. Open Company Portal manually to return to the onboarding page. Until onboarding completes, the onboarding page appears when Company Portal is opened.\r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/autopilot/device-preparation/troubleshooting-faq.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/autopilot/device-preparation/troubleshooting-faq",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:autopilot/device-preparation/troubleshooting-faq.md",
+      "firstSeenAt": "2026-12-16T20:17:38.007Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Autopilot troubleshooting FAQ adds a Company Portal onboarding note",
+        "summary": "The FAQ now states that when Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch.",
+        "adminImpact": "Administrators can use this information when troubleshooting failed device-preparation deployments; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-management/reports/overview.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "patch": "diff --git a/intune/device-management/reports/overview.md b/intune/device-management/reports/overview.md\nindex f0f30a48..676b7ce8 100644\n--- a/intune/device-management/reports/overview.md\n+++ b/intune/device-management/reports/overview.md\n@@ -79,6 +79,8 @@ The **Home**, **Dashboard**, and **Apps Overview** panes provide updated tiles t\n \r\n This set of reports focuses on compliance settings in your policies. You can get a list of all the devices that are noncompliant, review device compliance trends, and see the device names and their individual noncompliant settings.\r\n \r\n+For Windows, these reports can include results from standard device compliance policies and Windows [software compliance policies](../../device-security/compliance/software-compliance-policy-windows) (public preview).\r\n+\r\n Tip\r\n \r\n You can view a list of all device monitoring reports in [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431) by selecting **Devices** &gt; **Monitor**. The **Monitor** pane provides reports related to configuration, compliance, enrollment, and software updates. Additionally, there are other reports that you can view, such as **Device actions**.\r\n@@ -207,6 +209,8 @@ This report is also known as the **Per policy device compliance status** report.\n \r\n This report displays a list of compliance policies with a count of devices that are compliant or not compliant to each policy. After the report has been generated, The top-level details you'll see include:\r\n \r\n+For Windows, this report can include both standard device compliance policies and software compliance policies.\r\n+\r\n - Policy name\r\n - Policy platform\r\n - Compliant devices\r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-management/reports/overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-management/reports/overview",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:intune/device-management/reports/overview.md",
+      "firstSeenAt": "2026-12-16T20:17:38.021Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Windows reports include software compliance policy results",
+        "summary": "The documentation states that Windows reports can include results from standard device compliance policies and software compliance policies.",
+        "adminImpact": "Admins can use these reports to review results from both compliance policy types; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/compliance/create-policy.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "patch": "diff --git a/intune/device-security/compliance/create-policy.md b/intune/device-security/compliance/create-policy.md\nindex c736c4b9..5517201b 100644\n--- a/intune/device-security/compliance/create-policy.md\n+++ b/intune/device-security/compliance/create-policy.md\n@@ -43,9 +43,13 @@ Device compliance policies are a key feature when using Intune to protect your o\n \r\n You can also take actions for noncompliance, such as sending a notification email to the user. For an overview of what compliance policies do, and how they're used, see [get started with device compliance](overview).\r\n \r\n+Important\r\n+\r\n+This article covers standard device compliance policies. For Windows software compliance policies, see [Software compliance policies for Windows devices](software-compliance-policy-windows).\r\n+\r\n This article:\r\n \r\n-- Lists the prerequisites and steps to create a compliance policy.\r\n+- Lists the prerequisites and steps to create a device compliance policy.\r\n - Shows you how to assign the policy to your user and device groups.\r\n - Describes other features, including scope tags to \"filter\" your policies, and steps you can take on devices that aren't compliant.\r\n - Lists the check-in refresh cycle times when devices receive policy updates.\r\n@@ -128,8 +132,8 @@ For more information about using custom compliance settings, including supported\n     - [iOS/iPadOS](ref-ios-ipados-settings)\r\n     - [Linux](ref-linux-settings)\r\n     - [macOS](ref-macos-settings)\r\n-    - [Windows 8.1 and later](ref-windows-8-1-settings)\r\n     - [Windows](ref-windows-settings)\r\n+    - [Windows 8.1 and later](ref-windows-8-1-settings)\r\n 7. Optionally, add custom settings for supported platforms.\r\n \r\n     Tip\r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/compliance/create-policy.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/compliance/create-policy",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:intune/device-security/compliance/create-policy.md",
+      "firstSeenAt": "2026-12-16T20:17:38.030Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Compliance policy article clarifies its scope",
+        "summary": "The article now identifies its coverage as standard device compliance policies and links to the separate Windows software compliance policies article.",
+        "adminImpact": "Administrators can more easily determine which guidance applies to their compliance policy scenario.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/compliance/monitor-policy.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "patch": "diff --git a/intune/device-security/compliance/monitor-policy.md b/intune/device-security/compliance/monitor-policy.md\nindex cd60c4b6..44835fa5 100644\n--- a/intune/device-security/compliance/monitor-policy.md\n+++ b/intune/device-security/compliance/monitor-policy.md\n@@ -46,6 +46,8 @@ Compliance reports help you understand when devices fail to meet your [complianc\n - The compliance status for an individual policy\r\n - Drill down into individual devices to view specific settings and policies that affect the device\r\n \r\n+These reporting experiences apply to standard device compliance policies and to Windows [software compliance policies](software-compliance-policy-windows) (public preview).\r\n+\r\n This article applies to:\r\n \r\n - Android device administrator\r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/compliance/monitor-policy.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/compliance/monitor-policy",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:intune/device-security/compliance/monitor-policy.md",
+      "firstSeenAt": "2026-12-16T20:17:38.040Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Compliance reporting guidance now covers Windows software compliance policies",
+        "summary": "The documentation adds Windows software compliance policies to the policy types covered by these reporting experiences, alongside standard device compliance policies.",
+        "adminImpact": "Administrators managing Windows software compliance policies can use these reporting experiences when monitoring compliance.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/compliance/overview.md",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 5,
+      "changes": 35,
+      "patch": "diff --git a/intune/device-security/compliance/overview.md b/intune/device-security/compliance/overview.md\nindex 8c913f96..5443b0ba 100644\n--- a/intune/device-security/compliance/overview.md\n+++ b/intune/device-security/compliance/overview.md\n@@ -43,10 +43,11 @@ Microsoft Intune compliance policies are sets of rules and conditions that you u\n \r\n If you integrate the compliance results from your policies with Microsoft Entra Conditional Access, you can benefit from an extra layer of security. Conditional Access enforces Microsoft Entra access controls based on a device's current compliance status, helping ensure only compliant devices can access corporate resources.\r\n \r\n-Intune compliance policies are divided into two areas:\r\n+Intune compliance policies are divided into three areas:\r\n \r\n - Compliance policy settings are tenant-wide configurations that act like a built-in compliance policy that every device receives. Compliance policy settings establish how compliance policy works in your Intune environment, including how to treat devices that aren't assigned an explicit device compliance policy.\r\n - Device compliance policies are discrete sets of platform-specific rules and settings you deploy to groups of users or devices. Devices evaluate the rules in the policy to report a device compliance status. A noncompliant status can result in one or more actions for noncompliance. Microsoft Entra Conditional Access policies can also use that status to block access to organizational resources from that device.\r\n+- Software compliance policies are Windows-specific compliance policies that mark devices noncompliant when Intune detects restricted software in inventory. They use the same compliance and reporting framework as device compliance policies, but they evaluate software inventory instead of built-in device settings.\r\n \r\n ## Compliance policy settings\r\n \r\n@@ -97,7 +98,7 @@ The following topics link to dedicated articles for different aspects of device\n     - **Sending email alerts** to users and groups with details about the noncompliant device. You might configure the policy to send an email immediately upon being marked as noncompliant, and then again, periodically, until the device becomes compliant.\r\n     - **Remotely lock devices** that are noncompliant for some time.\r\n     - **Retire devices** after they're noncompliant for some time. This action marks a qualifying device as ready to be retired. An admin can then view a list of devices marked for retirement and must take an explicit action to retire one or more devices. Retiring a device removes the device from Intune management and removes all company data from the device. For more information about this action, see [Available actions for noncompliance](configure-noncompliance-actions#available-actions-for-noncompliance).\r\n-- [**Create a compliance policy**](create-policy) - With the information in the linked article, you can review prerequisites, work through the options to configure rules, specify actions for noncompliance, and assign the policy to groups. This article also includes information about policy refresh times.\r\n+- [**Create a device compliance policy**](create-policy) - With the information in the linked article, you can review prerequisites, work through the options to configure rules, specify actions for noncompliance, and assign the policy to groups. This article also includes information about policy refresh times.\r\n \r\n     View the device compliance settings for the different device platforms:\r\n \r\n@@ -123,17 +124,41 @@ The following topics link to dedicated articles for different aspects of device\n     - macOS\r\n     - Windows\r\n \r\n+## Software compliance policies\r\n+\r\n+Important\r\n+\r\n+This feature is in public preview.\r\n+\r\n+Software compliance policies are a Windows-specific set of rules and settings regarding software presence on a device that you deploy to groups of users or devices. Devices evaluate the rules in the policy to report a device compliance status. A noncompliant status can result in one or more actions for noncompliance. Microsoft Entra Conditional Access policies can also use that status to block access to organizational resources from that device.\r\n+\r\n+Use software compliance policies to:\r\n+\r\n+- Define the rules and settings regarding software presence that users and managed devices must meet to be compliant. Examples of rules include restricting an app or AI agent from being present on a managed device.\r\n+- Support [actions for noncompliance](configure-noncompliance-actions) that apply to devices that don't meet the policy's compliance rules. Examples of actions for noncompliance include marking the device as noncompliant, being remotely locked, and sending a device user email about the device status so they can fix it.\r\n+\r\n+When using software compliance policies:\r\n+\r\n+- You can deploy policies to users in user groups or devices in device groups. When you deploy a compliance policy to a user, Intune checks all the user's Windows devices for software compliance. Using device groups in this scenario helps with compliance reporting.\r\n+- If you use Microsoft Entra Conditional Access, your Conditional Access policies can use the software compliance results to block access to resources from noncompliant devices.\r\n+- Intune supports [client-driven compliance evaluation](create-policy#client-driven-compliance-evaluation-preview) for software compliance policies. With this capability, supported devices can proactively request compliance re-evaluation when local state changes are detected.\r\n+\r\n+Use the following related articles when you work with Windows software compliance and related Windows compliance scenarios:\r\n+\r\n+- [**Create a software compliance policy for Windows devices**](software-compliance-policy-windows)\r\n+- [**Use custom compliance settings**](custom-settings)\r\n+\r\n ## Monitor compliance status\r\n \r\n-Intune includes a device compliance dashboard that you use to monitor the compliance status of devices, and to drill into policies and devices for more information. To learn more about this dashboard, see [Monitor device compliance](monitor-policy).\r\n+Intune includes a device compliance dashboard that you use to monitor the compliance status of devices, and to drill into policies and devices for more information. These monitoring experiences apply to standard device compliance policies and Windows software compliance policies. To learn more about this dashboard, see [Monitor device compliance](monitor-policy).\r\n \r\n ## Integrate with Conditional Access\r\n \r\n-When you use Conditional Access, you can configure your Conditional Access policies to use the results of your device compliance policies to determine which devices can access your organizational resources. This access control is in addition to and separate from the actions for noncompliance that you include in your device compliance policies.\r\n+When you use Conditional Access, you can configure your Conditional Access policies to use the results of your compliance policies to determine which devices can access your organizational resources. This access control is in addition to and separate from the actions for noncompliance that you include in your compliance policies.\r\n \r\n When a device enrolls in Intune, it registers in Microsoft Entra ID. The compliance status for devices is reported to Microsoft Entra ID. If your Conditional Access policies have Access controls set to *Require device to be marked as compliant*, Conditional Access uses that compliance status to determine whether to grant or block access to email and other organization resources.\r\n \r\n-If you use device compliance status with Conditional Access policies, review how your tenant configures the *Mark devices with no compliance policy assigned as* option, which you manage under Compliance policy settings.\r\n+If you use compliance status with Conditional Access policies, review how your tenant configures the *Mark devices with no compliance policy assigned as* option, which you manage under Compliance policy settings.\r\n \r\n For more information about using Conditional Access with your device compliance policies, see [Device-based Conditional Access](../conditional-access-integration/scenarios#device-based-conditional-access).\r\n \r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/compliance/overview.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/compliance/overview",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:intune/device-security/compliance/overview.md",
+      "firstSeenAt": "2026-12-16T20:17:38.049Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Windows software compliance policies added to the compliance overview",
+        "summary": "The documentation now describes software compliance policies as a separate compliance area for evaluating software presence on Windows devices, applying noncompliance actions, and integrating results with reporting and Conditional Access.",
+        "adminImpact": "Administrators can use the documented policy model to restrict software or AI agents and deploy policies to user or device groups. No required action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-security/compliance/ref-windows-settings.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/intune/device-security/compliance/ref-windows-settings.md b/intune/device-security/compliance/ref-windows-settings.md\nindex 92d60e55..3da85791 100644\n--- a/intune/device-security/compliance/ref-windows-settings.md\n+++ b/intune/device-security/compliance/ref-windows-settings.md\n@@ -50,9 +50,13 @@ This feature applies to:\n \r\n Settings in this article are organized by the sections that appear in the admin center when you create a compliance policy.\r\n \r\n+Important\r\n+\r\n+This article documents the standard Windows device compliance settings, such as OS version, encryption, firewall, and Microsoft Defender requirements. If you want to mark Windows devices noncompliant when Intune detects restricted software on a managed device, see [Software compliance policies for Windows devices](software-compliance-policy-windows).\r\n+\r\n ## Before you begin\r\n \r\n-[Create a compliance policy](create-policy#create-the-policy). For **Platform**, select **Windows 10 and later**.\r\n+[Create a device compliance policy](create-policy#create-the-policy). For **Platform**, select **Windows 10 and later**.\r\n \r\n ## Device health\r\n \r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-security/compliance/ref-windows-settings.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:intune/device-security/compliance/ref-windows-settings.md",
+      "firstSeenAt": "2026-12-16T20:17:38.059Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Windows compliance settings guidance clarified",
+        "summary": "The article now adds an Important note describing its standard Windows compliance settings and linking restricted-software scenarios to the relevant software compliance policies. It also updates the policy-creation link text.",
+        "adminImpact": "Administrators get clearer guidance and navigation; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/fundamentals/deploy-compliance-step-3.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 5,
+      "changes": 11,
+      "patch": "diff --git a/intune/fundamentals/deploy-compliance-step-3.md b/intune/fundamentals/deploy-compliance-step-3.md\nindex 86e20c6a..dc901788 100644\n--- a/intune/fundamentals/deploy-compliance-step-3.md\n+++ b/intune/fundamentals/deploy-compliance-step-3.md\n@@ -78,7 +78,8 @@ The following articles can help you understand the settings that Intune policies\n - [Android Open-Source Project (AOSP)](../device-security/compliance/ref-android-aosp-settings)\r\n - [iOS](../device-security/compliance/ref-ios-ipados-settings)\r\n - [macOS](../device-security/compliance/ref-macos-settings)\r\n-- [Windows](../device-security/compliance/ref-windows-settings)\r\n+- [Windows 10/11 device compliance](../device-security/compliance/ref-windows-settings)\r\n+- [Windows 10/11 software compliance (public preview)](../device-security/compliance/software-compliance-policy-windows)\r\n \r\n ## Level 1 - Minimal device compliance\r\n \r\n@@ -166,10 +167,10 @@ We recommend using the following settings in your enhanced device compliance pol\n \r\n | Enhanced device compliance categories and examples | Information |\r\n | --- | --- |\r\n-| **Applications** **Android Enterprise**:- Block apps from unknown sources- Company Portal app runtime integrity - Manage source locations for apps - Google Play services - SafteyNet options for attestation and evaluation **iOS/iPadOS**- Restricted apps**macOS**:- Allow apps from specific locations- Block apps from unknown sources- Firewall settings**Windows**:- Block apps from unknown sources- Firewall settings | Configure requirements for various applications.  For Android, manage the use and operation of applications like Google Play, SafteyNet, and evaluation of the Company Portal app runtime integrity.  For all platforms, when supported, manage where apps can be installed from, and which apps shouldn't be allowed on devices that access your organizations resources.  For macOS and Windows, compliance settings support requiring an active and configured Firewall. |\r\n-| **Encryption** **Android Enterprise**:- Require encryption of data storage**Android AOSP**:- Require encryption of data storage**macOS**:- Require encryption of data storage**Linux**: - Require encryption of data storage**Windows**:- Require encryption of data storage- BitLocker | Add compliance settings that require the encryption of data storage. Windows also supports requiring use of BitLocker. |\r\n-| **Password configurations** **Android Enterprise**:- Password expiration, and reuse**iOS/iPadOS**: - Password expiration, and reuse**macOS**: - Password expiration, and reuse**Windows**: - Password expiration, and reuse | Add password compliance settings to ensure passwords are rotated periodically, and that passwords aren't reused frequently. |\r\n-| **System level file and boot protection** **Android AOSP**:- Rooted devices **Android Enterprise**: - Block USB debugging on device- Rooted devices **iOS/iPadOS**- Jailbroken devices**macOS**:- Require system integrity protection **Windows**:- Require code integrity- Require Secure Boot to be enabled on the device- Trusted Platform Module (TPM) | Configure the platform specific options that evaluate devices for system level or kernel level risks. |\r\n+| **Applications** **Android Enterprise**: - Block apps from unknown sources - Company Portal app runtime integrity  - Manage source locations for apps  - Google Play services  - SafteyNet options for attestation and evaluation **iOS/iPadOS** - Restricted apps**macOS**: - Allow apps from specific locations - Block apps from unknown sources - Firewall settings**Windows**: - Block apps from unknown sources - Firewall settings - Software compliance policies for restricted software detection (public preview) | Configure requirements for various applications.  For Android, manage the use and operation of applications like Google Play, SafteyNet, and evaluation of the Company Portal app runtime integrity.  For all platforms, when supported, manage where apps can be installed from, and which apps shouldn't be allowed on devices that access your organizations resources.  For macOS and Windows, compliance settings support requiring an active and configured Firewall. Windows also supports [software compliance policies](../device-security/compliance/software-compliance-policy-windows) that can mark devices noncompliant when Intune detects restricted software in inventory. |\r\n+| **Encryption** **Android Enterprise**: - Require encryption of data storage**Android AOSP**: - Require encryption of data storage**macOS**: - Require encryption of data storage**Linux**:  - Require encryption of data storage**Windows**: - Require encryption of data storage - BitLocker | Add compliance settings that require the encryption of data storage. Windows also supports requiring use of BitLocker. |\r\n+| **Password configurations** **Android Enterprise**: - Password expiration, and reuse**iOS/iPadOS**:  - Password expiration, and reuse**macOS**:  - Password expiration, and reuse**Windows**: - Password expiration, and reuse | Add password compliance settings to ensure passwords are rotated periodically, and that passwords aren't reused frequently. |\r\n+| **System level file and boot protection** **Android AOSP**: - Rooted devices **Android Enterprise**:  - Block USB debugging on device - Rooted devices **iOS/iPadOS** - Jailbroken devices**macOS**: - Require system integrity protection **Windows**: - Require code integrity - Require Secure Boot to be enabled on the device - Trusted Platform Module (TPM) | Configure the platform specific options that evaluate devices for system level or kernel level risks. |\r\n \r\n ## Level 3 - Advanced device compliance configurations\r\n \r\n",
+      "baseCommitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitMessage": "Mirror Learn: 8 changed, 1 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 19:52:53 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/fundamentals/deploy-compliance-step-3.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/fundamentals/deploy-compliance-step-3",
+      "eventId": "intune-docs:6348d9ee21e9bec31459c46b974d66c5c17b7182:modified:intune/fundamentals/deploy-compliance-step-3.md",
+      "firstSeenAt": "2026-12-16T20:17:38.073Z",
+      "englishSummary": {
+        "category": "Public preview",
+        "headline": "Windows 10/11 software compliance documentation added",
+        "summary": "The compliance deployment guide now links to Windows 10/11 device compliance and Windows 10/11 software compliance, identified as public preview. Several compliance-setting table entries were also reformatted.",
+        "adminImpact": "Administrators managing Windows 10/11 compliance can use the added software compliance documentation; no required action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
     }
   ],
   "deletedFiles": [],
@@ -98,15 +333,27 @@
     }
   ],
   "summary": {
-    "totalCommits": 1,
-    "totalFiles": 2,
+    "totalCommits": 2,
+    "totalFiles": 11,
     "authors": [
       "github-actions[bot]"
     ]
   },
   "englishSummary": {
-    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Microsoft Intune documentation files across 2 documentation areas.",
+    "overview": "Today's report includes 1 new, 10 updated, and 0 removed Microsoft Intune documentation files across 6 documentation areas.",
     "groups": [
+      {
+        "category": "Public preview",
+        "title": "intune/device-security",
+        "summary": "The article explains how to create and assign policies that mark enrolled Windows 10/11 devices noncompliant when restricted software is detected. The article now identifies its coverage as standard device compliance policies and links to the separate Windows software compliance policies article. The documentation adds Windows software compliance policies to the policy types covered by these reporting experiences, alongside standard device compliance policies. The documentation now describes software compliance policies as a separate compliance area for evaluating software presence on Windows devices, applying noncompliance actions, and integrating results with reporting and Conditional Acce",
+        "sourceFiles": [
+          "intune/device-security/compliance/software-compliance-policy-windows.md",
+          "intune/device-security/compliance/create-policy.md",
+          "intune/device-security/compliance/monitor-policy.md",
+          "intune/device-security/compliance/overview.md",
+          "intune/device-security/compliance/ref-windows-settings.md"
+        ]
+      },
       {
         "category": "Doc update",
         "title": "intune/device-enrollment",
@@ -122,9 +369,39 @@
         "sourceFiles": [
           "intune/user-help/enrollment/enroll-ios.md"
         ]
+      },
+      {
+        "category": "Doc update",
+        "title": "autopilot/device-preparation",
+        "summary": "The documentation now states that if Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch. The FAQ now states that when Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch.",
+        "sourceFiles": [
+          "autopilot/device-preparation/desktop-onboarding.md",
+          "autopilot/device-preparation/troubleshooting-faq.md"
+        ]
+      },
+      {
+        "category": "Public preview",
+        "title": "intune/device-management",
+        "summary": "The documentation states that Windows reports can include results from standard device compliance policies and software compliance policies.",
+        "sourceFiles": [
+          "intune/device-management/reports/overview.md"
+        ]
+      },
+      {
+        "category": "Public preview",
+        "title": "intune/fundamentals",
+        "summary": "The compliance deployment guide now links to Windows 10/11 device compliance and Windows 10/11 software compliance, identified as public preview. Several compliance-setting table entries were also reformatted.",
+        "sourceFiles": [
+          "intune/fundamentals/deploy-compliance-step-3.md"
+        ]
       }
     ],
     "highlights": [
+      {
+        "category": "Public preview",
+        "headline": "intune/device-security",
+        "detail": "The article explains how to create and assign policies that mark enrolled Windows 10/11 devices noncompliant when restricted software is detected. The article now identifies its coverage as standard device compliance policies and links to the separate Windows software compliance policies article. The documentation adds Windows software compliance policies to the policy types covered by these reporting experiences, alongside standard device compliance policies. The documentation now describes software compliance policies as a separate compliance area for evaluating software presence on Windows devices, applying noncompliance actions, and integrating results with reporting and Conditional Acce"
+      },
       {
         "category": "Doc update",
         "headline": "intune/device-enrollment",
@@ -134,6 +411,21 @@
         "category": "Doc update",
         "headline": "intune/user-help",
         "detail": "The guide now warns that enrollment may show a Remove Existing App screen. Users should select Skip to preserve Authenticator account information."
+      },
+      {
+        "category": "Doc update",
+        "headline": "autopilot/device-preparation",
+        "detail": "The documentation now states that if Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch. The FAQ now states that when Windows Autopilot device preparation fails during OOBE, the desktop onboarding experience in Company Portal doesn't launch."
+      },
+      {
+        "category": "Public preview",
+        "headline": "intune/device-management",
+        "detail": "The documentation states that Windows reports can include results from standard device compliance policies and software compliance policies."
+      },
+      {
+        "category": "Public preview",
+        "headline": "intune/fundamentals",
+        "detail": "The compliance deployment guide now links to Windows 10/11 device compliance and Windows 10/11 software compliance, identified as public preview. Several compliance-setting table entries were also reformatted."
       }
     ],
     "generatedBy": "fallback"

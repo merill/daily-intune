@@ -1,6 +1,59 @@
 {
   "newFiles": [],
-  "modifiedFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/device-enrollment/apple/setup-account-driven-user.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/intune/device-enrollment/apple/setup-account-driven-user.md b/intune/device-enrollment/apple/setup-account-driven-user.md\nindex 9e872294..0c067b1c 100644\n--- a/intune/device-enrollment/apple/setup-account-driven-user.md\n+++ b/intune/device-enrollment/apple/setup-account-driven-user.md\n@@ -13,7 +13,7 @@ feedback_system: Standard\n ms.service: microsoft-intune\n ms.collection: M365-identity-device-management\n ms.subservice: enrollment\n-ms.date: 2026-10-27T00:00:00Z\n+ms.date: 2026-12-15T00:00:00Z\n ms.topic: how-to\n document_id: 1f8b72f3-eaa9-89fb-d7af-4abc41da0e21\n document_version_independent_id: 1f8b72f3-eaa9-89fb-d7af-4abc41da0e21\n@@ -164,6 +164,10 @@ To initiate device enrollment on a personal device, the device owner must go to\n \r\n This section describes the enrollment steps for device users. We recommend using this information in your organization's device onboarding documentation or for troubleshooting and support.\r\n \r\n+Important\r\n+\r\n+In iOS/iPadOS 27.2, Apple introduced a **Remove Existing App** screen that can appear during account driven user enrollment when Microsoft Authenticator is already installed. Tell users to select **Skip**, not **Remove App**, to keep their existing Authenticator app and account information. Removing the app can delete stored accounts and multifactor authentication (MFA) information and disrupt sign-in. Include this guidance in your onboarding documentation and notify your help desk.\r\n+\r\n 1. Open the **Settings** app on your device.\r\n 2. Select **General**.\r\n 3. Select **VPN & Device Management**.\r\n",
+      "baseCommitSha": "e7f25c3fef60eea5fe592974076273a838f64470",
+      "commitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 13:51:33 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-enrollment/apple/setup-account-driven-user.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-account-driven-user",
+      "eventId": "intune-docs:91f1a3489f993a62a6b07688485fe4c51e405170:modified:intune/device-enrollment/apple/setup-account-driven-user.md",
+      "firstSeenAt": "2026-12-16T14:17:51.974Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Guidance added for existing Microsoft Authenticator installations",
+        "summary": "The documentation now notes that iOS/iPadOS 27.2 may show a Remove Existing App screen during account-driven user enrollment when Microsoft Authenticator is installed. Users should select Skip to retain the app and account information.",
+        "adminImpact": "Tell enrolling users to select Skip when this screen appears.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/user-help/enrollment/enroll-ios.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/intune/user-help/enrollment/enroll-ios.md b/intune/user-help/enrollment/enroll-ios.md\nindex 186a77e2..7fbdb9a7 100644\n--- a/intune/user-help/enrollment/enroll-ios.md\n+++ b/intune/user-help/enrollment/enroll-ios.md\n@@ -13,7 +13,7 @@ feedback_system: Standard\n ms.service: microsoft-intune\n ms.subservice: end-user\n ms.topic: end-user-help\n-ms.date: 2026-10-03T00:00:00Z\n+ms.date: 2026-12-15T00:00:00Z\n document_id: 99a6423f-d6c8-0300-4155-0c42198d558c\n document_version_independent_id: 99a6423f-d6c8-0300-4155-0c42198d558c\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/user-help/enrollment/enroll-ios.md\n@@ -62,6 +62,10 @@ Initiate enrollment in the Settings app by signing in with your work or school a\n \r\n If this method is unavailable on your device, enroll your device with the Company Portal app or by using web enrollment.\r\n \r\n+Important\r\n+\r\n+In iOS/iPadOS 27.2, you might see a **Remove Existing App** screen for Microsoft Authenticator during enrollment. Select **Skip**, not **Remove App**, to keep your existing Authenticator app and account information. Removing the app can delete the account information you use to sign in. If you already removed the app and need help signing in, contact your organization's support person.\r\n+\r\n 1. Open the Settings app on your device.\r\n 2. Go to **General** &gt; **VPN & Device Management**.\r\n 3. Tap the option to sign in. Sign in with your work or school account, or with the Apple ID provided to you by your organization.\r\n",
+      "baseCommitSha": "e7f25c3fef60eea5fe592974076273a838f64470",
+      "commitSha": "91f1a3489f993a62a6b07688485fe4c51e405170",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-16 13:51:33 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/user-help/enrollment/enroll-ios.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/user-help/enrollment/enroll-ios",
+      "eventId": "intune-docs:91f1a3489f993a62a6b07688485fe4c51e405170:modified:intune/user-help/enrollment/enroll-ios.md",
+      "firstSeenAt": "2026-12-16T14:17:51.983Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Enrollment guide adds Microsoft Authenticator warning for iOS/iPadOS 27.2",
+        "summary": "The guide now warns that enrollment may show a Remove Existing App screen. Users should select Skip to preserve Authenticator account information.",
+        "adminImpact": "Inform affected users to select Skip during enrollment to avoid removing their existing Authenticator account information.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
   "deletedFiles": [],
   "messageCenterItems": [
     {
@@ -45,14 +98,44 @@
     }
   ],
   "summary": {
-    "totalCommits": 0,
-    "totalFiles": 0,
-    "authors": []
+    "totalCommits": 1,
+    "totalFiles": 2,
+    "authors": [
+      "github-actions[bot]"
+    ]
   },
   "englishSummary": {
-    "overview": "No substantive Microsoft Intune documentation changes were detected for this report.",
-    "groups": [],
-    "highlights": [],
+    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Microsoft Intune documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/device-enrollment",
+        "summary": "The documentation now notes that iOS/iPadOS 27.2 may show a Remove Existing App screen during account-driven user enrollment when Microsoft Authenticator is installed. Users should select Skip to retain the app and account information.",
+        "sourceFiles": [
+          "intune/device-enrollment/apple/setup-account-driven-user.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/user-help",
+        "summary": "The guide now warns that enrollment may show a Remove Existing App screen. Users should select Skip to preserve Authenticator account information.",
+        "sourceFiles": [
+          "intune/user-help/enrollment/enroll-ios.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/device-enrollment",
+        "detail": "The documentation now notes that iOS/iPadOS 27.2 may show a Remove Existing App screen during account-driven user enrollment when Microsoft Authenticator is installed. Users should select Skip to retain the app and account information."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/user-help",
+        "detail": "The guide now warns that enrollment may show a Remove Existing App screen. Users should select Skip to preserve Authenticator account information."
+      }
+    ],
     "generatedBy": "fallback"
   }
 }

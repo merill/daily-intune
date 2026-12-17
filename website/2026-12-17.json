@@ -1,0 +1,166 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/advanced-analytics/ref-data-platform-schema.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 2,
+      "changes": 19,
+      "patch": "diff --git a/intune/advanced-analytics/ref-data-platform-schema.md b/intune/advanced-analytics/ref-data-platform-schema.md\nindex c3e3a67b..d3203d5a 100644\n--- a/intune/advanced-analytics/ref-data-platform-schema.md\n+++ b/intune/advanced-analytics/ref-data-platform-schema.md\n@@ -12,7 +12,7 @@ breadcrumb_path: /intune/breadcrumb/toc.json\n feedback_system: Standard\n ms.service: microsoft-intune\n ms.subservice: suite\n-ms.date: 2026-10-26T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.topic: reference\n document_id: 2e80527c-7c5b-3351-7af9-4b8b94b31013\n document_version_independent_id: 2e80527c-7c5b-3351-7af9-4b8b94b31013\n@@ -542,7 +542,7 @@ On Android Enterprise personally owned devices with a work profile (BYOD), only\n ## `SimInfo`\r\n \r\n > \r\n-> **Description**: Information on the SIM cards found on the device**Supported platforms**: Android, iOS, iPadOS, macOS, Windows**Supported for**: Device query for multiple devices, Inventory.\r\n+> **Description**: Reports information about SIM cards and embedded SIM (eSIM) profiles collected from managed devices.**Supported platforms**: Android, iOS, iPadOS, macOS, Windows**Supported for**: Device query for multiple devices, Inventory.\r\n \r\n | Property | Type | Description | Supported platforms |\r\n | --- | --- | --- | --- |\r\n@@ -563,6 +563,21 @@ On Android Enterprise personally owned devices with a work profile (BYOD), only\n | `Label` | String | Label the user assigned to the SIM. | iOS, iPadOS |\r\n | `PhoneNumber` | String | Phone Number associated with the SIM. | Android, iOS, iPadOS |\r\n | `SubscriberCarrierNetwork` | String | Name of the home carrier network. | Android, iOS, iPadOS |\r\n+| `EntityId` | String | Composite inventory identifier for the eSIM profile instance. | Windows |\r\n+| `IsEnabled` | Boolean | Indicates whether the eSIM profile is enabled. | Windows |\r\n+| `State` | enum | Current profile installation state. Possible values: `unknown`, `installing`, `installed`, `deleting`, `error`, `unknownFutureValue`. | Windows |\r\n+| `ErrorDetail` | enum | Error associated with profile download or installation. Possible values: `none`, `cardGeneralFailure`, `confirmationCodeIncorrect`, `confirmationCodeMissing`, `confirmationCodeMaxRetriesExceeded`, `forbiddenByPolicy`, `invalidMatchingId`, `noEligibleProfileForThisDevice`, `notEnoughSpaceOnCard`, `operationAborted`, `profileEidMismatch`, `profileNotAvailableForNewBinding`, `profileNotReleasedByOperator`, `remoteServerGeneralFailure`, `remoteServerUnreachable`, `timeoutWaitingForUserConsent`, `operationProhibitedByProfileClass`, `provisioningProfileNotPresent`, `noCorrespondingRequest`, `timeoutWaitingForResponse`, `iccidAlreadyExists`, `profileProcessingError`, `remoteServerNotTrusted`, `profileDownloadMaxRetriesExceeded`, `winhttpNameNotResolved`, `winhttpOperationCancelled`, `statusUnspecified`, `inProgress`, `pendingUserAction`, `errorSetupInProgress`, `errorUserDenied`, `internalError`, `errorIccIdNotFound`, `errorMultipleActiveEsimsNoAvailableSlot`, `unknownFutureValue`. | Windows |\r\n+| `MatchingId` | String | Activation-code token used to download the profile. | Windows |\r\n+| `ServerName` | String | Fully qualified domain name of the Subscription Manager Data Preparation+ (SM-DP+) server. | Windows |\r\n+| `ConfiguredBy` | String | Indicates whether a user or an administrator configured the profile. | Windows |\r\n+| `DownloadServerName` | String | Name of the SM-DP+ server or discovery server used to download profiles. | Windows |\r\n+| `AutoEnable` | Boolean | Indicates whether a discovered profile should be enabled automatically after installation. | Windows |\r\n+| `DiscoveryState` | enum | Current state of the download-server discovery operation. Possible values: `unknown`, `requested`, `executing`, `completed`, `failed`, `unknownFutureValue`. | Windows |\r\n+| `DownloadErrorDetail` | enum | Error associated with profile download and installation on the download server. Possible values: `none`, `cardGeneralFailure`, `confirmationCodeIncorrect`, `confirmationCodeMissing`, `confirmationCodeMaxRetriesExceeded`, `forbiddenByPolicy`, `invalidMatchingId`, `noEligibleProfileForThisDevice`, `notEnoughSpaceOnCard`, `operationAborted`, `profileEidMismatch`, `profileNotAvailableForNewBinding`, `profileNotReleasedByOperator`, `remoteServerGeneralFailure`, `remoteServerUnreachable`, `timeoutWaitingForUserConsent`, `operationProhibitedByProfileClass`, `provisioningProfileNotPresent`, `noCorrespondingRequest`, `timeoutWaitingForResponse`, `iccidAlreadyExists`, `profileProcessingError`, `remoteServerNotTrusted`, `profileDownloadMaxRetriesExceeded`, `winhttpNameNotResolved`, `winhttpOperationCancelled`, `statusUnspecified`, `inProgress`, `pendingUserAction`, `errorSetupInProgress`, `errorUserDenied`, `internalError`, `errorIccIdNotFound`, `errorMultipleActiveEsimsNoAvailableSlot`, `unknownFutureValue`. | Windows |\r\n+| `IsDiscoveryServer` | Boolean | Indicates whether the server is used for discovery rather than bulk download. | Windows |\r\n+| `MaximumAttempts` | Int32 | Maximum number of profile-download attempts. | Windows |\r\n+\r\n+`statusUnspecified` isn't used. `unknownFutureValue` is an evolvable-enum sentinel value.\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 01:51:56 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/advanced-analytics/ref-data-platform-schema.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/advanced-analytics/ref-data-platform-schema",
+      "eventId": "intune-docs:e515bc108a0b4901c6c1d963f66ad643e4d418e9:modified:intune/advanced-analytics/ref-data-platform-schema.md",
+      "firstSeenAt": "2026-12-17T02:21:02.255Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Windows eSIM profile fields added to the data platform schema",
+        "summary": "The SIM-card schema now includes eSIM profile details such as enablement, installation state, errors, server information, configuration source, discovery state, and download-attempt limits. The documentation also adds enum values and clarifies support for device query and Inventory.",
+        "adminImpact": "Administrators using SIM-card inventory or queries can use the newly documented Windows eSIM attributes for state, configuration, and troubleshooting analysis.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-updates/windows/configure-expedite-policy.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/intune/device-updates/windows/configure-expedite-policy.md b/intune/device-updates/windows/configure-expedite-policy.md\nindex 4da436bc..bdce00a4 100644\n--- a/intune/device-updates/windows/configure-expedite-policy.md\n+++ b/intune/device-updates/windows/configure-expedite-policy.md\n@@ -12,7 +12,7 @@ breadcrumb_path: /intune/breadcrumb/toc.json\n feedback_system: Standard\n ms.service: microsoft-intune\n ms.subservice: protect\n-ms.date: 2026-03-31T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.reviewer: mobattul\n ms.topic: how-to\n document_id: ff8fca75-6908-c455-a359-7ae2448a0bf7\n@@ -161,6 +161,10 @@ A more recent update is deployed when the following conditions are met:\n \r\n While expedite update policies will override an update deferral for the update version that's specified in the policy, they don't override deferrals that are in place for any other update version.\r\n \r\n+Tip\r\n+\r\n+Before you expedite, check for paused quality updates. Devices with an active pause don't get expedited updates until the pause ends or is removed.\r\n+\r\n ### Example of installing an expedited update\r\n \r\n The following sequence of events provides an example of how two devices, named *Test-1* and *Test-2*, install an update based on a quality update policy that's assigned to the devices.\r\n",
+      "baseCommitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 01:51:56 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-updates/windows/configure-expedite-policy.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-expedite-policy",
+      "eventId": "intune-docs:e515bc108a0b4901c6c1d963f66ad643e4d418e9:modified:intune/device-updates/windows/configure-expedite-policy.md",
+      "firstSeenAt": "2026-12-17T02:21:02.270Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Active quality-update pauses block expedited updates",
+        "summary": "The documentation now states that devices with an active quality-update pause do not receive expedited updates until the pause ends or is removed.",
+        "adminImpact": "Check for active quality-update pauses before using an expedite policy, and remove or end them when necessary.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/whats-new/in-development.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 9,
+      "changes": 10,
+      "patch": "diff --git a/intune/whats-new/in-development.md b/intune/whats-new/in-development.md\nindex d76cbd87..23b1eeb7 100644\n--- a/intune/whats-new/in-development.md\n+++ b/intune/whats-new/in-development.md\n@@ -11,7 +11,7 @@ ms.author: acabello\n breadcrumb_path: /intune/breadcrumb/toc.json\n feedback_system: Standard\n ms.service: microsoft-intune\n-ms.date: 2026-11-30T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.topic: whats-new\n ai-usage: ai-assisted\n ms.custom: msecd-doc-authoring-1030\n@@ -58,14 +58,6 @@ We're fixing how scope tags work with Endpoint Privilege Management (EPM) report\n \r\n ## Device configuration\r\n \r\n-### View eSIM profiles and deployment status for Windows devices\r\n-\r\n-Microsoft Intune will add Windows eSIM profile information and deployment status to the Properties Catalog. This visibility will make it easier to identify devices that require follow-up and validate profile deployment across your managed Windows estate.\r\n-\r\n-Applies to:\r\n-\r\n-- Windows\r\n-\r\n ### Support for the KEYENCE OEMConfig app on Android Enterprise\r\n \r\n Microsoft Intune will add support for the KEYENCE OEMConfig app (`com.keyence.autoid.oemconfigs`) for Android Enterprise devices. You'll be able to use the app with Intune's OEMConfig workflow to configure the device settings that KEYENCE exposes through its app schema.\r\n",
+      "baseCommitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 01:51:56 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/whats-new/in-development.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/whats-new/in-development",
+      "eventId": "intune-docs:e515bc108a0b4901c6c1d963f66ad643e4d418e9:modified:intune/whats-new/in-development.md",
+      "firstSeenAt": "2026-12-17T02:21:02.280Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Windows eSIM roadmap entry removed",
+        "summary": "The in-development page date changed to December 16, 2026, and the section describing Windows eSIM profile information and deployment status was removed.",
+        "adminImpact": "Administrators will no longer find this eSIM item on the in-development page. No action is specified.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/whats-new/index.md",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 1,
+      "changes": 16,
+      "patch": "diff --git a/intune/whats-new/index.md b/intune/whats-new/index.md\nindex 829f1f31..a492ed11 100644\n--- a/intune/whats-new/index.md\n+++ b/intune/whats-new/index.md\n@@ -11,7 +11,7 @@ ms.author: acabello\n breadcrumb_path: /intune/breadcrumb/toc.json\n feedback_system: Standard\n ms.service: microsoft-intune\n-ms.date: 2026-12-09T00:00:00Z\n+ms.date: 2026-12-16T00:00:00Z\n ms.topic: whats-new\n ai-usage: ai-assisted\n ms.custom: msecd-doc-authoring-1032\n@@ -58,6 +58,20 @@ For new information about Windows Autopilot solutions, see:\n \r\n You can use RSS to be notified when this page is updated. For more information, see [How to use the docs](../fundamentals/use-docs#notifications).\r\n \r\n+## Week of December 14, 2026\r\n+\r\n+### Device management\r\n+\r\n+#### Report tenant-wide eSIM profile status with Microsoft Graph (beta)\r\n+\r\n+You can use Microsoft Graph beta to retrieve read-only eSIM profile status across your Microsoft Intune tenant for bulk reporting and export. Profile details include identifiers, installation states, and reported download or installation errors.\r\n+\r\n+Use `GET /deviceManagement/deviceESimStatuses` to list device status objects. Each object contains an `eSimProfiles` collection for that device. The API doesn't create, update, or delete eSIM profiles.\r\n+\r\n+Applies to:\r\n+\r\n+- Windows\r\n+\r\n ## Week of December 7, 2026\r\n \r\n ### Advanced capabilities (formerly \"Microsoft Intune Suite\")\r\n",
+      "baseCommitSha": "6348d9ee21e9bec31459c46b974d66c5c17b7182",
+      "commitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 01:51:56 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/whats-new/index.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/whats-new/index",
+      "eventId": "intune-docs:e515bc108a0b4901c6c1d963f66ad643e4d418e9:modified:intune/whats-new/index.md",
+      "firstSeenAt": "2026-12-17T02:21:02.416Z",
+      "englishSummary": {
+        "category": "New feature",
+        "headline": "Microsoft Graph beta supports tenant-wide eSIM status reporting",
+        "summary": "The documentation adds a read-only Microsoft Graph beta endpoint, GET /deviceManagement/deviceESimStatuses, for retrieving Windows eSIM profile identifiers, installation states, and download or installation errors across an Intune tenant.",
+        "adminImpact": "Administrators can use the endpoint for bulk eSIM status reporting and export. No configuration change is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 4,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 4 updated, and 0 removed Microsoft Intune documentation files across 3 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/advanced-analytics",
+        "summary": "The SIM-card schema now includes eSIM profile details such as enablement, installation state, errors, server information, configuration source, discovery state, and download-attempt limits. The documentation also adds enum values and clarifies support for device query and Inventory.",
+        "sourceFiles": [
+          "intune/advanced-analytics/ref-data-platform-schema.md"
+        ]
+      },
+      {
+        "category": "Feature update",
+        "title": "intune/device-updates",
+        "summary": "The documentation now states that devices with an active quality-update pause do not receive expedited updates until the pause ends or is removed.",
+        "sourceFiles": [
+          "intune/device-updates/windows/configure-expedite-policy.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/whats-new",
+        "summary": "The in-development page date changed to December 16, 2026, and the section describing Windows eSIM profile information and deployment status was removed. The documentation adds a read-only Microsoft Graph beta endpoint, GET /deviceManagement/deviceESimStatuses, for retrieving Windows eSIM profile identifiers, installation states, and download or installation errors across an Intune tenant.",
+        "sourceFiles": [
+          "intune/whats-new/in-development.md",
+          "intune/whats-new/index.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/advanced-analytics",
+        "detail": "The SIM-card schema now includes eSIM profile details such as enablement, installation state, errors, server information, configuration source, discovery state, and download-attempt limits. The documentation also adds enum values and clarifies support for device query and Inventory."
+      },
+      {
+        "category": "Feature update",
+        "headline": "intune/device-updates",
+        "detail": "The documentation now states that devices with an active quality-update pause do not receive expedited updates until the pause ends or is removed."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/whats-new",
+        "detail": "The in-development page date changed to December 16, 2026, and the section describing Windows eSIM profile information and deployment status was removed. The documentation adds a read-only Microsoft Graph beta endpoint, GET /deviceManagement/deviceESimStatuses, for retrieving Windows eSIM profile identifiers, installation states, and download or installation errors across an Intune tenant."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

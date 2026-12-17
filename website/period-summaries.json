@@ -8839,6 +8839,40 @@
         "outputTokens": 3443,
         "costUsd": 0.004582
       }
+    },
+    "2026-12-17": {
+      "headline": "Intune guidance adds Windows eSIM inventory fields and a beta status endpoint",
+      "overview": "The period’s most substantive updates expand documented Windows eSIM visibility: the SIM-card schema now covers profile state and troubleshooting attributes, while Intune guidance identifies a read-only Microsoft Graph beta endpoint for tenant-wide status retrieval. A separate Expedite Policy update clarifies how active quality-update pauses affect expedited updates.",
+      "adminImpact": "Administrators using SIM-card Inventory or device queries can work with the newly documented Windows eSIM attributes, and can use GET /deviceManagement/deviceESimStatuses for bulk eSIM status reporting and export without a configuration change. Before relying on an expedite policy, check whether quality updates are paused and end or remove an active pause when appropriate.",
+      "keyChanges": [
+        {
+          "title": "SIM-card schema documents Windows eSIM profile and troubleshooting data",
+          "detail": "The Ref Data Platform Schema now includes eSIM enablement, installation state, errors, server information, configuration source, discovery state, and download-attempt limits. It also adds enum values and clarifies support for device query and Inventory.",
+          "product": "Advanced Analytics",
+          "sourceId": "doc-2026-12-17-ref-data-platform-schema-01"
+        },
+        {
+          "title": "A beta Graph endpoint enables tenant-wide Windows eSIM status retrieval",
+          "detail": "The Index now documents the read-only Microsoft Graph beta endpoint GET /deviceManagement/deviceESimStatuses, which returns Windows eSIM profile identifiers, installation states, and download or installation errors across an Intune tenant.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-17-index-04"
+        },
+        {
+          "title": "Active quality-update pauses block expedited updates until they end",
+          "detail": "Configure Expedite Policy now states that devices with an active quality-update pause do not receive expedited updates until the pause ends or is removed.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-17-configure-expedite-policy-02"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-17T02:21:14.739Z",
+      "usage": {
+        "inputTokens": 1370,
+        "outputTokens": 915,
+        "costUsd": 0.001372
+      }
     }
   },
   "weeks": {
@@ -11001,49 +11035,49 @@
       }
     },
     "2026-12-14": {
-      "headline": "Windows MDM-only CNAME discovery ends as Apple enrollment shifts to account-driven",
-      "overview": "The week’s clearest operational changes affect enrollment and deployment. Starting 15 December 2026, Intune ends DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Current Apple guidance says Company Portal-based Apple User Enrollment is deprecated and unavailable for new enrollments, while Jamf Pro’s Conditional Access platform is documented as unsupported since 31 January 2025. Windows Autopilot device preparation gains documented post-sign-in onboarding, and Configuration Manager 2609 adds a blocking CMG enhanced-security prerequisite.",
-      "adminImpact": "Update Windows MDM-only enrollment instructions so users enter the Microsoft enrollment server URL manually. Route new Apple enrollments through account-driven enrollment, migrate Jamf-managed macOS devices to Device Compliance integration, and use the documented Company Portal prerequisites before enabling Autopilot desktop onboarding. Teams upgrading Configuration Manager 2609 should enable CMG enhanced security before retrying the prerequisite check.",
+      "headline": "Intune ends Windows DNS CNAME auto-discovery for MDM-only enrollment",
+      "overview": "Most entries were editorial refreshes, but this period includes several administrator-relevant changes. Starting 15 December 2026, Windows MDM-only enrollment requires manual entry of the Microsoft enrollment server URL instead of DNS CNAME auto-discovery. Apple User Enrollment with Company Portal is unavailable for new enrollments, Configuration Manager 2609 adds a blocking CMG security prerequisite, and new guidance covers post-sign-in Autopilot onboarding and Windows software-compliance policies.",
+      "adminImpact": "Revise Windows MDM-only enrollment instructions to require manual server URL entry from 15 December 2026. Move new Apple enrollments to account-driven enrollment while existing profile-based devices remain supported. Enable CMG enhanced security before retrying the Configuration Manager 2609 prerequisite check. Teams adopting Autopilot desktop onboarding must meet the Company Portal version, context, assignment, and policy requirements. Windows software-compliance policies require enrolled devices, and Conditional Access scenarios require Microsoft Entra ID P1 or P2.",
       "keyChanges": [
         {
           "title": "Windows MDM-only enrollment loses DNS CNAME auto-discovery",
-          "detail": "Starting 15 December 2026, Intune ends support for DNS CNAME-based auto-discovery in Windows MDM-only enrollment. Affected users must manually enter the Microsoft enrollment server URL; existing devices and other enrollment methods are unaffected.",
-          "product": "Intune — Windows MDM-only enrollment",
+          "detail": "Starting 15 December 2026, Intune ends support for DNS CNAME-based auto-discovery in Windows MDM-only enrollment. Users in affected organizations must enter the Microsoft enrollment server URL manually; existing devices and other enrollment methods are unaffected.",
+          "product": "Intune",
           "sourceId": "MC1509780"
         },
         {
-          "title": "Company Portal-based Apple User Enrollment is unavailable for new enrollments",
-          "detail": "The current Intune guidance states that Apple User Enrollment with the Company Portal is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
-          "product": "Intune — Apple User Enrollment",
+          "title": "Apple User Enrollment with Company Portal is unavailable for new enrollments",
+          "detail": "Apple User Enrollment with the Intune Company Portal is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
+          "product": "Intune",
           "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-11"
         },
         {
-          "title": "Jamf Pro Conditional Access guidance directs macOS migration",
-          "detail": "The updated guidance says the platform supporting Jamf Pro’s Conditional Access feature has been unsupported since 31 January 2025 and directs administrators to migrate macOS devices to Device Compliance integration.",
-          "product": "Intune — Jamf Pro integration",
-          "sourceId": "doc-2026-12-15-jamf-managed-device-compliance-with-microsoft-entra-id-microsoft-intune-microsoft-learn-20"
+          "title": "Configuration Manager 2609 requires CMG enhanced security before upgrade",
+          "detail": "The 2609 guidance adds a blocking prerequisite check requiring enhanced security on existing cloud management gateways. Administrators must enable CMG enhanced security in the Configuration Manager console and complete the workflow before retrying the check.",
+          "product": "Configuration Manager",
+          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
         },
         {
-          "title": "Autopilot desktop onboarding requires specific Company Portal configuration",
-          "detail": "For Windows Autopilot device preparation user-driven deployments, Company Portal can launch after first sign-in to show required-app and compliance status while setup continues. The documented setup requires Company Portal 11.2.2099.0 or later, installation in System context, a Required assignment, selection in the policy, and the desktop-onboarding setting enabled.",
-          "product": "Windows Autopilot device preparation",
+          "title": "Autopilot device preparation documents post-sign-in Company Portal onboarding",
+          "detail": "For user-driven deployments, Company Portal can launch after first sign-in to show required-app installation and compliance status and track remaining setup. The documented configuration requires Company Portal 11.2.2099.0 or later, installation in System context, a Required assignment, selection in the policy, and the desktop-onboarding setting enabled.",
+          "product": "Windows Autopilot",
           "sourceId": "doc-2026-12-15-windows-autopilot-device-preparation-user-driven-microsoft-entra-join-step-6-create-a-windows-au-50"
         },
         {
-          "title": "Configuration Manager 2609 upgrades require enhanced CMG security",
-          "detail": "The 2609 guidance adds a blocking prerequisite for existing cloud management gateways: CMG enhanced security must be enabled before the upgrade. The prerequisite check blocks the upgrade until the Configuration Manager console workflow is completed.",
-          "product": "Configuration Manager — version 2609 upgrade",
-          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
+          "title": "Intune documents Windows software compliance for restricted software",
+          "detail": "A new article covers creating and assigning policies that mark enrolled Windows 10 and Windows 11 devices noncompliant when restricted software is detected. Conditional Access scenarios require Microsoft Entra ID P1 or P2.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-16-create-a-windows-software-compliance-policy-in-microsoft-intune-microsoft-intune-microsoft-learn-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T20:18:03.350Z",
+      "generatedAt": "2026-12-17T02:21:14.739Z",
       "usage": {
-        "inputTokens": 11106,
-        "outputTokens": 7781,
-        "costUsd": 0.011558
+        "inputTokens": 11102,
+        "outputTokens": 10044,
+        "costUsd": 0.014273
       }
     }
   },
@@ -11555,65 +11589,59 @@
       }
     },
     "2026-12": {
-      "headline": "Manual enrollment URLs and five-digit Windows revisions top December’s Intune priorities",
-      "overview": "December was mostly documentation maintenance, but the consequential exceptions affect Windows enrollment, compliance, and device-management lifecycle decisions. Intune ended DNS CNAME-based auto-discovery for Windows MDM-only enrollment on December 15, 2026; the month also brought a five-digit Windows 11 revision warning and explicit Apple, Jamf, and Android migration boundaries. Most other supplied entries are ordinary metadata, wording, formatting, or troubleshooting edits rather than capability rollouts.",
-      "adminImpact": "Update affected Windows MDM-only enrollment instructions so users enter the Microsoft enrollment server URL, and audit upper OS version limits ending in .9999. Route new Apple User Enrollment through account-driven enrollment, migrate Jamf-managed macOS devices to Device Compliance integration, and plan alternatives for Android Device Administrator deployments on GMS devices. Existing Windows devices and other enrollment methods are unaffected by the CNAME change; existing Apple devices with the enrollment profile remain supported.",
+      "headline": "Intune ends Windows CNAME enrollment discovery while Apple and Android paths shift",
+      "overview": "December was dominated by editorial refreshes, but several lifecycle and compliance changes require attention. Starting December 15, Intune Windows MDM-only enrollment no longer supports DNS CNAME auto-discovery, new Apple User Enrollment enrollments should use account-driven enrollment, and Android device administrator management is deprecated and unavailable on GMS devices. Five-digit Windows 11 revisions can cause devices to be marked noncompliant when upper OS-version limits end in .9999, while Configuration Manager 2609 upgrades can be blocked until CMG enhanced security is enabled.",
+      "adminImpact": "Update Windows MDM-only enrollment instructions for manual Microsoft enrollment-server URL entry; audit Intune upper OS-version limits ending in .9999; route new Apple User Enrollment deployments through account-driven enrollment; and identify DA-managed GMS Android devices for migration, while checking whether non-GMS devices fall within the limited Android 15-and-earlier support scope. Before a Configuration Manager 2609 upgrade, enable CMG enhanced security and complete the prerequisite workflow.",
       "keyChanges": [
         {
           "title": "Windows MDM-only enrollment loses DNS CNAME auto-discovery",
-          "detail": "Starting December 15, 2026, Intune no longer supports DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Affected users must manually enter the Microsoft enrollment server URL; existing devices and other enrollment methods are unaffected.",
-          "product": "Intune",
+          "detail": "Starting December 15, 2026, Intune ends support for DNS CNAME-based auto-discovery in Windows MDM-only enrollment. Affected users must manually enter the Microsoft enrollment server URL; existing devices and other enrollment methods are unaffected.",
+          "product": "Intune — Windows MDM-only enrollment",
           "sourceId": "MC1509780"
         },
         {
-          "title": "Five-digit Windows 11 revisions can trip .9999 upper OS limits",
-          "detail": "Windows 11 build revision numbers now exceed four digits. Intune configurations with upper OS version limits ending in .9999 may mark devices noncompliant and cause access issues, so those limits need review and updating.",
-          "product": "Intune",
+          "title": "Five-digit Windows 11 revisions affect Intune OS-version limits",
+          "detail": "Windows 11 build revision numbers now exceed four digits, reaching five digits. Intune upper OS-version limits ending in .9999 can mark devices noncompliant and cause access issues, so those limits should be reviewed and updated.",
+          "product": "Intune — OS-version compliance limits",
           "sourceId": "MC1575953"
         },
         {
-          "title": "New Apple User Enrollment moves to account-driven enrollment",
-          "detail": "Intune now states that Apple User Enrollment with the Company Portal is deprecated and unavailable for newly enrolled devices. New enrollments should use account-driven enrollment; existing devices with the enrollment profile remain supported.",
-          "product": "Intune",
+          "title": "New Apple User Enrollment enrollments move to account-driven enrollment",
+          "detail": "Apple User Enrollment with the Intune Company Portal is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
+          "product": "Intune — Apple User Enrollment",
           "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-11"
         },
         {
-          "title": "Jamf Pro Conditional Access platform is unsupported",
-          "detail": "The updated Intune guidance says the platform supporting Jamf Pro’s Conditional Access feature has been unsupported since January 31, 2025, and directs administrators to migrate macOS devices to Device Compliance integration.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-15-jamf-managed-device-compliance-with-microsoft-entra-id-microsoft-intune-microsoft-learn-20"
+          "title": "Android device administrator management is unavailable on GMS devices",
+          "detail": "Intune’s updated Android guidance states that device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS, so administrators should plan migration for affected GMS fleets.",
+          "product": "Intune — Android device administrator management",
+          "sourceId": "doc-2026-12-01-restrictions-47"
         },
         {
-          "title": "Android Device Administrator guidance excludes GMS devices",
-          "detail": "Updated Intune guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS; administrators using DA on GMS devices should move to another Android management option.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-01-restrictions-47"
+          "title": "Configuration Manager 2609 blocks upgrades without CMG enhanced security",
+          "detail": "The 2609 guidance adds a prerequisite check that blocks upgrades when enhanced security isn’t enabled on existing cloud management gateways. Administrators must enable CMG enhanced security in the Configuration Manager console and complete the workflow before retrying the check.",
+          "product": "Configuration Manager — version 2609 and CMG",
+          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T20:18:03.350Z",
+      "generatedAt": "2026-12-17T02:21:14.739Z",
       "usage": {
-        "inputTokens": 6452,
-        "outputTokens": 7712,
-        "costUsd": 0.010545
+        "inputTokens": 6500,
+        "outputTokens": 5574,
+        "costUsd": 0.007989
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-16T20:18:03.350Z",
+  "generatedAt": "2026-12-17T02:21:14.739Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-11": {
-      "inputTokens": 14371,
-      "outputTokens": 9293,
-      "requests": 3,
-      "costUsd": 0.014026
-    },
     "2026-11-12": {
       "inputTokens": 31262,
       "outputTokens": 23431,
@@ -11739,18 +11767,24 @@
       "outputTokens": 56617,
       "requests": 12,
       "costUsd": 0.084314
+    },
+    "2026-12-17": {
+      "inputTokens": 18972,
+      "outputTokens": 16533,
+      "requests": 3,
+      "costUsd": 0.023634
     }
   },
   "lastRun": {
-    "inputTokens": 19809,
-    "outputTokens": 18936,
+    "inputTokens": 18972,
+    "outputTokens": 16533,
     "requests": 3,
-    "costUsd": 0.026685
+    "costUsd": 0.023634
   },
   "totalUsage": {
-    "inputTokens": 4461461,
-    "outputTokens": 2953336,
-    "requests": 591,
-    "costUsd": 4.436295
+    "inputTokens": 4480433,
+    "outputTokens": 2969869,
+    "requests": 594,
+    "costUsd": 4.459929
   }
 }

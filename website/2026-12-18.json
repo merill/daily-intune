@@ -1,0 +1,223 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/configmgr/core/plan-design/changes/whats-new-version-2609.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "patch": "diff --git a/intune/configmgr/core/plan-design/changes/whats-new-version-2609.md b/intune/configmgr/core/plan-design/changes/whats-new-version-2609.md\nindex b7b28c42..f306ba99 100644\n--- a/intune/configmgr/core/plan-design/changes/whats-new-version-2609.md\n+++ b/intune/configmgr/core/plan-design/changes/whats-new-version-2609.md\n@@ -18,7 +18,7 @@ ms.reviewer:\n - payur\n - hugowu\n - qiani\n-ms.date: 2026-11-29T00:00:00Z\n+ms.date: 2026-12-11T00:00:00Z\n ms.subservice: core-infra\n ms.topic: whats-new\n ms.collection: tier3\n@@ -46,6 +46,8 @@ Update 2609 for Configuration Manager current branch is delivered as an in-conso\n \r\n The original generally available version 2609 update was released on October 26, 2026, and unpublished on November 11, 2026. The replacement update was released on December 11, 2026.\r\n \r\n+For sites that installed version 2609 from the early update ring package `EEB7BD91-031A-4B7E-A49A-885D9EC848AC` or the original generally available package `8B9745E4-B815-49D6-8FAA-5FDC8B3DF4FC`, see [KB39838027: Catch-up update for Microsoft Configuration Manager version 2609](../../../hotfix/2609/39838027). This catch-up update brings those installations to the equivalent of the December 11, 2026 GA release for the fixes documented in that article.\r\n+\r\n Always review the latest checklist for installing this update. For more information, see [Checklist for installing update 2609](../../servers/manage/checklist-for-installing-update-2609). After you update a site, also review the [Post-update checklist](../../servers/manage/checklist-for-installing-update-2609#post-update-checklist).\r\n \r\n To take full advantage of new Configuration Manager changes, after you update the site, also update clients to the latest version. New functionality appears in the Configuration Manager console when you update the site and console, but the complete scenario isn't functional until the client version is also the latest.\r\n@@ -119,6 +121,8 @@ Before upgrading, in the Configuration Manager console, go to **Administration**\n \r\n The workflow uses managed identities and the server app to access the CMG's Azure Storage account instead of storage account keys. For background, see [CMG enhanced security option](whats-new-in-version-2409#cmg-enhanced-security-option). For the workflow and required Azure permissions, see [CMG shared key access changes](../../servers/deploy/install/release-notes#cmg-shared-key-access-changes).\r\n \r\n+If you already upgraded to an earlier version 2609 package, installing the catch-up hotfix doesn't enable **CMG enhanced security**. Complete the configuration process described in [KB39838027: Required action for CMG enhanced security](../../../hotfix/2609/39838027#required-action-for-cmg-enhanced-security).\r\n+\r\n ### Shared key access automatically disabled for CMG storage\r\n \r\n Shared key access is automatically disabled for cloud management gateway (CMG) storage, even if you haven't previously selected the option to disable it in the console.\r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/core/plan-design/changes/whats-new-version-2609.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/changes/whats-new-version-2609",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/core/plan-design/changes/whats-new-version-2609.md",
+      "firstSeenAt": "2026-12-18T02:19:59.519Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Version 2609 documentation adds catch-up update and CMG security guidance",
+        "summary": "The page now directs sites using the early update ring or original 2609 package to KB39838027. It also states that installing the catch-up hotfix alone doesn't enable CMG enhanced security and links to required configuration steps.",
+        "adminImpact": "Affected administrators should review KB39838027, install the catch-up update where applicable, and complete the CMG enhanced security configuration process.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/configmgr/hotfix/2603/38982839.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 2,
+      "changes": 9,
+      "patch": "diff --git a/intune/configmgr/hotfix/2603/38982839.md b/intune/configmgr/hotfix/2603/38982839.md\nindex 79467f43..e101fa9a 100644\n--- a/intune/configmgr/hotfix/2603/38982839.md\n+++ b/intune/configmgr/hotfix/2603/38982839.md\n@@ -18,7 +18,7 @@ ms.reviewer:\n - payur\n - hugowu\n - qiani\n-ms.date: 2026-09-07T00:00:00Z\n+ms.date: 2026-12-13T00:00:00Z\n ms.subservice: core-infra\n ms.topic: reference\n document_id: 887932cb-ded3-0f9d-f575-0848a684905a\n@@ -43,7 +43,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/memdocs/blob/m\n \r\n Important\r\n \r\n-This update is superseded by [KB 39398030](39398030).\r\n+For Configuration Manager version 2603, this update was superseded by [KB 39398030](39398030). These fixes were later included in the update rollup [KB 39169655](39169655).\r\n+\r\n+For Configuration Manager version 2509, this update is superseded by [KB 39398030](39398030) and [KB 40430090](40430090).\r\n+\r\n+For Configuration Manager version 2503, this update is superseded by [KB 39398030](39398030).\r\n \r\n ## Summary of KB38982839\r\n \r\n@@ -97,6 +101,7 @@ File information is available in the following downloadable text files:\n \r\n ## Release history\r\n \r\n+- December 2026: Added supersedence information for KB 40430090 for version 2509\r\n - September 2026: Added inclusion information for KB 39169655\r\n - August 2026: Initial hotfix release\r\n - August 2026: Added supersedence information for KB 39398030\r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/hotfix/2603/38982839.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/38982839",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/hotfix/2603/38982839.md",
+      "firstSeenAt": "2026-12-18T02:19:59.528Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated Configuration Manager hotfix supersedence details",
+        "summary": "The article date was updated, and supersedence information was expanded for Configuration Manager versions 2603, 2509, and 2503, including related KBs and an update rollup.",
+        "adminImpact": "Administrators can use the version-specific KB references to identify the applicable replacement updates.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/configmgr/hotfix/2603/39398030.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "changes": 7,
+      "patch": "diff --git a/intune/configmgr/hotfix/2603/39398030.md b/intune/configmgr/hotfix/2603/39398030.md\nindex 43cbd038..0b6ebff4 100644\n--- a/intune/configmgr/hotfix/2603/39398030.md\n+++ b/intune/configmgr/hotfix/2603/39398030.md\n@@ -18,7 +18,7 @@ ms.reviewer:\n - payur\n - hugowu\n - qiani\n-ms.date: 2026-10-13T00:00:00Z\n+ms.date: 2026-12-13T00:00:00Z\n ms.subservice: core-infra\n ms.topic: reference\n document_id: c6a9b413-1458-69ca-91e9-49e76df4566a\n@@ -41,6 +41,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/memdocs/blob/m\n \n *Applies to: Configuration Manager (current branch, version 2603, and versions 2509 and 2503 with update rollup installed)*\r\n \r\n+Important\r\n+\r\n+For Configuration Manager version 2509, this update is superseded by [KB 40430090](40430090). This update remains applicable to version 2503.\r\n+\r\n ## Summary of KB39398030\r\n \r\n This update supersedes [KB 38982839](38982839) and [KB 38232642](38232642) and includes all fixes from those updates along with fixes for the following security issues in Configuration Manager:\r\n@@ -98,6 +102,7 @@ File information is available in the following downloadable text files:\n \r\n ## Release history\r\n \r\n+- December 2026: Added supersedence information for KB 40430090 for version 2509\r\n - October 2026: Added inclusion information for KB 39169655\r\n - August 2026: Initial hotfix release\r\n \r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/hotfix/2603/39398030.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/39398030",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/hotfix/2603/39398030.md",
+      "firstSeenAt": "2026-12-18T02:19:59.539Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Supersedence guidance added for KB 39398030",
+        "summary": "The documentation now states that KB 39398030 is superseded by KB 40430090 for Configuration Manager version 2509, while remaining applicable to version 2503. The page date was also updated.",
+        "adminImpact": "Administrators can use the added version-specific guidance to identify the applicable update.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/configmgr/hotfix/2603/40345593.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "changes": 7,
+      "patch": "diff --git a/intune/configmgr/hotfix/2603/40345593.md b/intune/configmgr/hotfix/2603/40345593.md\nindex 35658675..9f93fcaa 100644\n--- a/intune/configmgr/hotfix/2603/40345593.md\n+++ b/intune/configmgr/hotfix/2603/40345593.md\n@@ -18,7 +18,7 @@ ms.reviewer:\n - payur\n - hugowu\n - qiani\n-ms.date: 2026-11-03T00:00:00Z\n+ms.date: 2026-12-13T00:00:00Z\n ms.subservice: core-infra\n ms.topic: reference\n document_id: 83b2b4c5-e198-554c-df3f-ea70058b9388\n@@ -41,6 +41,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/memdocs/blob/m\n \n *Applies to: Configuration Manager (current branch, version 2603 with update rollup KB39169655 installed)*\r\n \r\n+Important\r\n+\r\n+This update is superseded by [KB 40430090](40430090) for Configuration Manager version 2603.\r\n+\r\n ## Summary of KB40345593\r\n \r\n This update resolves a token verification issue that occurs after you install the [update rollup for Microsoft Configuration Manager version 2603 (KB39169655)](39169655).\r\n@@ -101,6 +105,7 @@ File information is available in the following downloadable text file:\n \r\n ## Release history\r\n \r\n+- December 2026: Added supersedence information for KB 40430090\r\n - November 2026: Initial update release\r\n \r\n ## References\r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/hotfix/2603/40345593.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2603/40345593",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/hotfix/2603/40345593.md",
+      "firstSeenAt": "2026-12-18T02:19:59.547Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "KB 40345593 page adds supersedence information",
+        "summary": "The documentation now states that KB 40345593 is superseded by KB 40430090 for Configuration Manager version 2603 and updates the page date to December 13, 2026.",
+        "adminImpact": "Administrators reviewing this hotfix can use the supersedence note to identify the newer applicable KB.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/configmgr/hotfix/2609/2377842.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 62,
+      "changes": 64,
+      "patch": "diff --git a/intune/configmgr/hotfix/2609/2377842.md b/intune/configmgr/hotfix/2609/2377842.md\nindex 0d8249b8..21668b9c 100644\n--- a/intune/configmgr/hotfix/2609/2377842.md\n+++ b/intune/configmgr/hotfix/2609/2377842.md\n@@ -18,7 +18,7 @@ ms.reviewer:\n - payur\n - hugowu\n - qiani\n-ms.date: 2026-11-29T00:00:00Z\n+ms.date: 2026-12-11T00:00:00Z\n ms.subservice: core-infra\n ms.topic: reference\n ms.collection: tier3\n@@ -62,67 +62,7 @@ Release version 2609 of Configuration Manager current branch contains fixes and\n \r\n ## Additional fixes and changes in the December 11, 2026 release\r\n \r\n-The December 11, 2026 release fixes issues introduced in the original generally available version 2609 update. It also includes security improvements and a new CMG enhanced security prerequisite check. Fixes carried forward from the original version 2609 release are listed separately below.\r\n-\r\n-### Microsoft Entra user group discovery removes Active Directory group relationships\r\n-\r\n-A full [Microsoft Entra user group discovery](../../core/servers/deploy/configure/about-discovery-methods#bkmk_azuregroupdisco) cycle might remove Active Directory user-group relationships from the Configuration Manager database. User collections with query-based membership rules that depend on Active Directory group membership might lose some or all members after collection evaluation. Deployments targeted to these collections might no longer reach the intended users.\r\n-\r\n-### Security improvements\r\n-\r\n-Security fixes address the SMS Provider, inventory, SMS Database Monitor, software updates, and management points.\r\n-\r\n-### Blocking prerequisite check for CMG enhanced security\r\n-\r\n-A new upgrade prerequisite check requires **CMG enhanced security** to be enabled for existing cloud management gateways (CMGs). If enhanced security isn't enabled, the check blocks the upgrade. Before upgrading, in the Configuration Manager console, go to **Administration** &gt; **Cloud Services** &gt; **Cloud Management Gateway**, select the CMG, and select **CMG enhanced security**. Complete the workflow before retrying the prerequisite check. For background, see [CMG enhanced security option](../../core/plan-design/changes/whats-new-in-version-2409#cmg-enhanced-security-option). For the workflow and required Azure permissions, see [CMG shared key access changes](../../core/servers/deploy/install/release-notes#cmg-shared-key-access-changes).\r\n-\r\n-### Task sequence status messages fail after restarting into Windows with CNG/KSP boot media certificates\r\n-\r\n-Task sequences that use boot media with an imported public key infrastructure (PKI) certificate backed by a Cryptography Next Generation (CNG) key storage provider (KSP) might fail to send status messages after restarting from Windows PE into the full Windows OS.\r\n-\r\n-**smsts.log** records error `0x80072f9a` (`ERROR_WINHTTP_CLIENT_CERT_NO_ACCESS_PRIVATE_KEY`). Each failed attempt to send a status message is retried, adding delays to OS deployment. The Windows PE phase isn't affected.\r\n-\r\n-### HTTPS pull-distribution points using CNG certificates fail to send content-job state messages\r\n-\r\n-When content is distributed to a pull-distribution point in an HTTPS environment that uses a CNG certificate, the pull-distribution point might fail to send state messages reporting content-job progress to the management point.\r\n-\r\n-**PullDP.log** records entries similar to the following:\r\n-\r\n-```text\r\n-CNG key handle detected with PKCS12_NO_PERSIST_KEY. Keeping non-persist flag to avoid disk accumulation.\r\n-Failed to get information for MP: https://mp1.contoso.com. 80072f99.\r\n-Failed to get information for MP: https://mp2.contoso.com. 80072f99.\r\n-Failed to validate an MP from registry: https://mp1.contoso.com*https://mp2.contoso.com. 00000000\r\n-Cannot connect with winhttp; 80072ee5\r\n-```\r\n-\r\n-### Content downloads fail with HTTP 403.7 from PKI HTTPS distribution points\r\n-\r\n-Clients and pull-distribution points might fail to download content from HTTPS distribution points that use PKI certificates. Downloads can fail even when the downloading client or pull-distribution point has a valid client certificate.\r\n-\r\n-The source distribution point's IIS log records HTTP status `403.7`. Not all downloads are affected; connections that have already negotiated a valid client certificate might succeed.\r\n-\r\n-**DataTransferService.log** can record entries similar to the following:\r\n-\r\n-```text\r\n-HttpRequestResponse HRESULT=87d0027e\r\n-GetDirectoryList_HTTP Error sending DAV request. HTTP code 403, status 'Forbidden'\r\n-GetDirectoryList_HTTP GetDirectoryList_HTTP('https://dp.contoso.com:443/SMS_DP_SMSPKG$/Content_<content-id>.1') failed with code 0x87d0027e.\r\n-```\r\n-\r\n-### Remote reporting services point health check fails\r\n-\r\n-The health check for a remote reporting services point can fail. **srsrp.log** records an `InitializeSrsWhenNeeded` error with the message \"The system cannot find the file specified\".\r\n-\r\n-### Management point location fallback fails\r\n-\r\n-When the management point location service can't find available management points using boundary groups, it attempts fallback. This fallback can fail, and **MP\\_GetAuth.log** records the following errors:\r\n-\r\n-```text\r\n-HRESULT: 0x80040E14\r\n-SQL native error: 8146\r\n-Procedure GetMPLocationFallback has no parameters and arguments were supplied.\r\n-```\r\n+For the additional fixes, security improvements, and CMG enhanced security configuration guidance for this release, see [KB39838027: Catch-up update for Microsoft Configuration Manager version 2609](39838027). That update brings installations of the original GA and early update ring packages to the equivalent of the December 11, 2026 GA release for those fixes. Fixes carried forward from the original version 2609 release are listed separately below.\r\n \r\n ## Issues that are fixed\r\n \r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/hotfix/2609/2377842.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/hotfix/2609/2377842",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/hotfix/2609/2377842.md",
+      "firstSeenAt": "2026-12-18T02:19:59.555Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "2609 update details moved to KB39838027",
+        "summary": "The release page date changed to December 11, 2026, and its detailed fixes, security improvements, and CMG enhanced security guidance were replaced with a link to KB39838027.",
+        "adminImpact": "Review KB39838027 before upgrading. CMG enhanced security must be enabled for existing CMGs or the upgrade prerequisite check will block the upgrade.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/configmgr/hotfix/index.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "patch": "diff --git a/intune/configmgr/hotfix/index.md b/intune/configmgr/hotfix/index.md\nindex aeb788d1..47441145 100644\n--- a/intune/configmgr/hotfix/index.md\n+++ b/intune/configmgr/hotfix/index.md\n@@ -22,7 +22,7 @@ ms.reviewer:\n - qiani\n ms.subservice: core-infra\n ms.topic: landing-page\n-ms.date: 2026-11-03T00:00:00Z\n+ms.date: 2026-12-13T00:00:00Z\n document_id: 44b6e3c1-c0ff-b9ab-b751-be915f43213c\n document_version_independent_id: 78df709e-f702-5cae-1539-89231a720345\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/configmgr/hotfix/index.yml\n@@ -59,6 +59,7 @@ Knowledge Base articles for Microsoft Configuration Manager hotfixes, update rol\n - [KB 39398030 Security update for scripts, SMS Provider, MPE, and DDR](2603/39398030)\r\n - [KB 39169655 Update rollup for Microsoft Configuration Manager version 2603](2603/39169655)\r\n - [KB 40345593 Bulk registration token verification fails after 2603 update rollup](2603/40345593)\r\n+- [KB 40430090 Security update for Configuration Manager 2603 and 2509](2603/40430090)\r\n \r\n ## Configuration Manager 2509\r\n \r\n@@ -71,6 +72,7 @@ Knowledge Base articles for Microsoft Configuration Manager hotfixes, update rol\n - [KB 37864969 Second update rollup for Microsoft Configuration Manager version 2509](2509/37864969)\r\n - [KB 38982839 Security update for the SMS Provider and administration service](2603/38982839)\r\n - [KB 39398030 Security update for scripts, SMS Provider, MPE, and DDR](2603/39398030)\r\n+- [KB 40430090 Security update for Configuration Manager 2603 and 2509](2603/40430090)\r\n \r\n ## Configuration Manager 2503\r\n \r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/hotfix/index.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/hotfix/index",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/hotfix/index.md",
+      "firstSeenAt": "2026-12-18T02:19:59.562Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Hotfix index adds KB 40430090 security update",
+        "summary": "The Configuration Manager hotfix page was dated December 13, 2026 and now lists KB 40430090 for Configuration Manager 2603 and 2509.",
+        "adminImpact": "Administrators can use the updated index to locate the security update details.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "patch": "diff --git a/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md b/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md\nindex db22afb6..4e96c1a9 100644\n--- a/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md\n+++ b/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md\n@@ -22,6 +22,8 @@ ms.date: 2024-04-18T00:00:00Z\n ms.subservice: software-updates\n ms.topic: reference\n ms.collection: tier3\n+ai-usage: ai-assisted\n+ms.custom: msecd-doc-authoring-1032\n document_id: 675af475-6082-11d4-8540-daf0c6f1636e\n document_version_independent_id: 6b484365-3805-5c3f-cafb-7163066f1219\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md\n@@ -51,6 +53,7 @@ To make it easier to find custom catalogs, we're providing a list of links as a\n | Custom catalog provider | URL |\r\n | --- | --- |\r\n | Adobe | Multiple catalogs are available from Adobe. https://www.adobe.com/devnet-docs/acrobatetk/tools/DesktopDeployment/sccm.html |\r\n+| ASUS | https://dlcdnccls.asus.com/data/ASUSCatalog/ASUSCatalog.cab |\r\n | Centero Software Manager | https://docs.software-manager.com/docs/csm-for-sccm |\r\n | Dell | *Partner catalog* available in the **Third-Party Software Update Catalogs** node https://www.dell.com/support/article/sln311138/https://downloads.dell.com/Catalog/DellSDPCatalogPC.cabhttps://downloads.dell.com/Catalog/DellSDPCatalog.cab |\r\n | Fujitsu | https://support.ts.fujitsu.com/GFSMS/globalflash/FJSVUMCatalogForSCCM.cab |\r\n",
+      "baseCommitSha": "e515bc108a0b4901c6c1d963f66ad643e4d418e9",
+      "commitSha": "c569882bbd68cff542d92215ce04dd60f59254e7",
+      "commitMessage": "Mirror Learn: 7 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-18 01:52:00 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/third-party-software-update-catalogs",
+      "eventId": "intune-docs:c569882bbd68cff542d92215ce04dd60f59254e7:modified:intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md",
+      "firstSeenAt": "2026-12-18T02:19:59.570Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "ASUS catalog added to the documentation",
+        "summary": "The third-party software update catalogs table now includes ASUS with its catalog URL.",
+        "adminImpact": "Administrators can reference the ASUS catalog when reviewing available third-party update catalogs. No action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 7,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 7 updated, and 0 removed Microsoft Intune documentation files across 1 documentation area.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/configmgr",
+        "summary": "The page now directs sites using the early update ring or original 2609 package to KB39838027. It also states that installing the catch-up hotfix alone doesn't enable CMG enhanced security and links to required configuration steps. The article date was updated, and supersedence information was expanded for Configuration Manager versions 2603, 2509, and 2503, including related KBs and an update rollup. The documentation now states that KB 39398030 is superseded by KB 40430090 for Configuration Manager version 2509, while remaining applicable to version 2503. The page date was also updated. The documentation now states that KB 40345593 is superseded by KB 40430090 for Configuration Manager ver",
+        "sourceFiles": [
+          "intune/configmgr/core/plan-design/changes/whats-new-version-2609.md",
+          "intune/configmgr/hotfix/2603/38982839.md",
+          "intune/configmgr/hotfix/2603/39398030.md",
+          "intune/configmgr/hotfix/2603/40345593.md",
+          "intune/configmgr/hotfix/2609/2377842.md",
+          "intune/configmgr/hotfix/index.md",
+          "intune/configmgr/sum/deploy-use/third-party-software-update-catalogs.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/configmgr",
+        "detail": "The page now directs sites using the early update ring or original 2609 package to KB39838027. It also states that installing the catch-up hotfix alone doesn't enable CMG enhanced security and links to required configuration steps. The article date was updated, and supersedence information was expanded for Configuration Manager versions 2603, 2509, and 2503, including related KBs and an update rollup. The documentation now states that KB 39398030 is superseded by KB 40430090 for Configuration Manager version 2509, while remaining applicable to version 2503. The page date was also updated. The documentation now states that KB 40345593 is superseded by KB 40430090 for Configuration Manager ver"
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/device-configuration/settings-catalog/ref-android-settings.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/intune/device-configuration/settings-catalog/ref-android-settings.md b/intune/device-configuration/settings-catalog/ref-android-settings.md\nindex e5e7d62c..a073ff7d 100644\n--- a/intune/device-configuration/settings-catalog/ref-android-settings.md\n+++ b/intune/device-configuration/settings-catalog/ref-android-settings.md\n@@ -584,7 +584,7 @@ Note\n     - Android Enterprise corporate-owned devices with a work profile (COPE) running Android 10 and earlier\r\n     - Android Enterprise corporate owned fully managed (COBO)\r\n     - Android Enterprise corporate owned dedicated devices (COSU)\r\n-- **Number of days work profile is allowed to be switched off**: Enter the number of days the work profile can stay off. Enter `0` to disable this setting. For any other value, the minimum is `3` days. There's no documented upper limit.\r\n+- **Maximum days to turn off work profile**: Enter the number of days the work profile can stay off. Enter `0` to disable this setting. For any other value, the minimum is `3` days. There's no documented upper limit.\r\n \r\n     Applies to:\r\n \r\n",
+      "baseCommitSha": "149aa4e2531b4a7ad3574500e521b05431af8645",
+      "commitSha": "36d1b43babb1e09fb6de70280cc91fb929bba9ab",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-22 01:51:46 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-configuration/settings-catalog/ref-android-settings.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/ref-android-settings",
+      "eventId": "intune-docs:36d1b43babb1e09fb6de70280cc91fb929bba9ab:modified:intune/device-configuration/settings-catalog/ref-android-settings.md",
+      "firstSeenAt": "2026-12-22T02:21:35.417Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Work profile setting label updated",
+        "summary": "The documented setting name changed from “Number of days work profile is allowed to be switched off” to “Maximum days to turn off work profile.” Its documented values and limits remain the same.",
+        "adminImpact": "Admins should use the new label when locating this setting in the Android settings catalog.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/device-management/actions/collect-diagnostics.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "patch": "diff --git a/intune/device-management/actions/collect-diagnostics.md b/intune/device-management/actions/collect-diagnostics.md\nindex 663eb8ad..9d3eba7c 100644\n--- a/intune/device-management/actions/collect-diagnostics.md\n+++ b/intune/device-management/actions/collect-diagnostics.md\n@@ -14,10 +14,12 @@ ms.service: microsoft-intune\n ms.collection: M365-identity-device-management\n ms.subservice: remote-actions\n zone_pivot_group_filename: device-management/actions/zone-pivot-groups.json\n-ms.date: 2025-10-27T00:00:00Z\n+ms.date: 2026-12-21T00:00:00Z\n ms.topic: how-to\n ms.reviewer: jlynn\n zone_pivot_groups: d4b2a9c3-d659-4922-8403-9b50d065fc07\n+ai-usage: ai-assisted\n+ms.custom: msecd-doc-authoring-1033\n document_id: 35adda04-cb96-e42b-6292-76ea881b6e01\n document_version_independent_id: 35adda04-cb96-e42b-6292-76ea881b6e01\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-management/actions/collect-diagnostics.md\n@@ -69,7 +71,9 @@ The *collect diagnostics* action lets you collect and download managed device di\n ![](../../media/icons/16/network-connectivity.svg)**Network and connectivity requirements**\r\n \r\n > \r\n-> For diagnostics to be able to upload successfully from the client, make sure that the URL for your region isn't blocked on the network. Refer to endpoint.microsoft.com, Tenant Administration | Tenant Status, to identify the geo and data center for your tenant:\r\n+> Devices must be able to access the endpoints listed in [Network endpoints for Microsoft Intune](../../fundamentals/endpoints).\r\n+> \r\n+> Diagnostics uploads also require access to the URLs for your tenant's region. To find your tenant's geographic location and data center, open the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431) and select **Tenant administration** &gt; **Tenant status**. Allow access to the URLs listed for that region:\r\n > \r\n > - Americas:\r\n > \r\n",
+      "baseCommitSha": "149aa4e2531b4a7ad3574500e521b05431af8645",
+      "commitSha": "36d1b43babb1e09fb6de70280cc91fb929bba9ab",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-22 01:51:46 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-management/actions/collect-diagnostics.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-management/actions/collect-diagnostics",
+      "eventId": "intune-docs:36d1b43babb1e09fb6de70280cc91fb929bba9ab:modified:intune/device-management/actions/collect-diagnostics.md",
+      "firstSeenAt": "2026-12-22T02:21:35.427Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Collect diagnostics documentation updates network access guidance",
+        "summary": "The instructions now link to Microsoft Intune network endpoints and explain how to find the tenant-region URLs required for diagnostics uploads.",
+        "adminImpact": "Verify that devices and network controls allow the listed Intune endpoints and your tenant-region URLs so diagnostics uploads succeed.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/whats-new/in-development.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 10,
+      "changes": 10,
+      "patch": "diff --git a/intune/whats-new/in-development.md b/intune/whats-new/in-development.md\nindex 23b1eeb7..574250b2 100644\n--- a/intune/whats-new/in-development.md\n+++ b/intune/whats-new/in-development.md\n@@ -83,16 +83,6 @@ Applies to:\n \r\n - macOS 15 and later\r\n \r\n-## Device enrollment\r\n-\r\n-### Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants\r\n-\r\n-Microsoft Intune will automatically enable just-in-time (JIT) registration for eligible iOS/iPadOS tenants with the 2611 release. This change will apply to tenants with Microsoft Authenticator deployed as a required app and an existing device single sign-on (SSO) extension policy that doesn't already include the required JIT registration configuration. Intune will add the required configuration to the existing policy, so no administrator action will be needed. Users will be able to complete device registration from a supported work or school app without an additional Company Portal sign-in.\r\n-\r\n-Applies to:\r\n-\r\n-- iOS/iPadOS\r\n-\r\n ## Device management\r\n \r\n ### Updated minimum supported version for macOS\r\n",
+      "baseCommitSha": "149aa4e2531b4a7ad3574500e521b05431af8645",
+      "commitSha": "36d1b43babb1e09fb6de70280cc91fb929bba9ab",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-22 01:51:46 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/whats-new/in-development.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/whats-new/in-development",
+      "eventId": "intune-docs:36d1b43babb1e09fb6de70280cc91fb929bba9ab:modified:intune/whats-new/in-development.md",
+      "firstSeenAt": "2026-12-22T02:21:35.438Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "In-development JIT registration entry removed",
+        "summary": "The in-development page no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release, including the stated Microsoft Authenticator and device SSO policy conditions.",
+        "adminImpact": "Review the updated roadmap information; no administrator action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "intune/whats-new/index.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/intune/whats-new/index.md b/intune/whats-new/index.md\nindex a492ed11..44fa4f8d 100644\n--- a/intune/whats-new/index.md\n+++ b/intune/whats-new/index.md\n@@ -874,7 +874,7 @@ Applies to:\n \r\n #### Limit how long an Android work profile can stay off\r\n \r\n-Microsoft Intune now supports the **Number of days work profile is allowed to be switched off** setting in the Android Enterprise settings catalog, so you can limit how long a work profile stays turned off. Enter the maximum number of days, with a minimum of three, or enter **0** to disable the restriction. There's no documented upper limit, giving you flexibility for your organization's needs.\r\n+Microsoft Intune now supports the **Maximum days to turn off work profile** setting in the Android Enterprise settings catalog, so you can limit how long a work profile stays turned off. Enter the maximum number of days, with a minimum of three, or enter **0** to disable the restriction. There's no documented upper limit, giving you flexibility for your organization's needs.\r\n \r\n Applies to:\r\n \r\n",
+      "baseCommitSha": "149aa4e2531b4a7ad3574500e521b05431af8645",
+      "commitSha": "36d1b43babb1e09fb6de70280cc91fb929bba9ab",
+      "commitMessage": "Mirror Learn: 4 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-22 01:51:46 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/whats-new/index.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/whats-new/index",
+      "eventId": "intune-docs:36d1b43babb1e09fb6de70280cc91fb929bba9ab:modified:intune/whats-new/index.md",
+      "firstSeenAt": "2026-12-22T02:21:35.744Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Clarified work profile setting name and zero-value behavior",
+        "summary": "The documentation now names the Android Enterprise setting “Maximum days to turn off work profile” and states that entering 0 disables the restriction.",
+        "adminImpact": "Administrators should use the updated setting name and can interpret a value of 0 as removing the restriction. No action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 4,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 4 updated, and 0 removed Microsoft Intune documentation files across 3 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/device-configuration",
+        "summary": "The documented setting name changed from “Number of days work profile is allowed to be switched off” to “Maximum days to turn off work profile.” Its documented values and limits remain the same.",
+        "sourceFiles": [
+          "intune/device-configuration/settings-catalog/ref-android-settings.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/device-management",
+        "summary": "The instructions now link to Microsoft Intune network endpoints and explain how to find the tenant-region URLs required for diagnostics uploads.",
+        "sourceFiles": [
+          "intune/device-management/actions/collect-diagnostics.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "intune/whats-new",
+        "summary": "The in-development page no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release, including the stated Microsoft Authenticator and device SSO policy conditions. The documentation now names the Android Enterprise setting “Maximum days to turn off work profile” and states that entering 0 disables the restriction.",
+        "sourceFiles": [
+          "intune/whats-new/in-development.md",
+          "intune/whats-new/index.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/device-configuration",
+        "detail": "The documented setting name changed from “Number of days work profile is allowed to be switched off” to “Maximum days to turn off work profile.” Its documented values and limits remain the same."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/device-management",
+        "detail": "The instructions now link to Microsoft Intune network endpoints and explain how to find the tenant-region URLs required for diagnostics uploads."
+      },
+      {
+        "category": "Doc update",
+        "headline": "intune/whats-new",
+        "detail": "The in-development page no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release, including the stated Microsoft Authenticator and device SSO policy conditions. The documentation now names the Android Enterprise setting “Maximum days to turn off work profile” and states that entering 0 disables the restriction."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

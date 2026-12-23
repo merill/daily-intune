@@ -8993,6 +8993,28 @@
         "outputTokens": 3070,
         "costUsd": 0.003949
       }
+    },
+    "2026-12-23": {
+      "headline": "MDM scope changes may delay enrollment during Windows and OOBE joins",
+      "overview": "The Enable Automatic MDM guidance now documents that changes to MDM user scope can take time to propagate. During that window, Windows joins—including OOBE joins—may use the previous scope and complete without initiating Intune enrollment.",
+      "adminImpact": "After changing MDM user scope, wait for the updated scope to take effect before starting dependent Windows joins. Otherwise, enrollment restrictions might not be evaluated.",
+      "keyChanges": [
+        {
+          "title": "Automatic MDM guidance adds scope-propagation timing",
+          "detail": "The guidance explains that Windows joins may continue using the previous MDM user scope while a change propagates, allowing joins to complete without starting Intune enrollment. Administrators should account for this delay before initiating dependent joins.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-23-enable-automatic-mdm-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-23T20:17:27.288Z",
+      "usage": {
+        "inputTokens": 1020,
+        "outputTokens": 577,
+        "costUsd": 0.000896
+      }
     }
   },
   "weeks": {
@@ -11201,43 +11223,43 @@
       }
     },
     "2026-12-21": {
-      "headline": "Android work profile setting renamed while diagnostics guidance adds tenant-region URLs",
-      "overview": "This was a documentation-focused week for Intune. The most useful changes affect Android settings discovery and diagnostics uploads: Microsoft Learn now uses a shorter work profile setting name, documents that 0 disables its restriction, and adds network endpoint guidance including tenant-region URLs. The in-development roadmap also no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release.",
-      "adminImpact": "Use “Maximum days to turn off work profile” when locating the Android setting and interpret 0 as disabling the restriction. For diagnostics uploads, verify that network controls permit the listed Intune endpoints and the tenant-region URLs. The roadmap change carries no stated administrator action.",
+      "headline": "MDM scope changes may delay Intune enrollment during Windows joins",
+      "overview": "The week’s most consequential update documents a propagation delay after MDM user-scope changes: Windows joins, including OOBE joins, may use the previous scope and complete without initiating Intune enrollment. Other updates refine diagnostics network guidance, rename an Android work-profile setting, and remove an automatic iOS/iPadOS JIT-registration entry from the development roadmap.",
+      "adminImpact": "Allow updated MDM user scope to take effect before starting dependent Windows joins. For diagnostics uploads, verify access to the listed Intune endpoints and tenant-region URLs. Android administrators should search for the renamed setting, while the roadmap change calls for review of current planning references; no configuration action is stated.",
       "keyChanges": [
         {
-          "title": "Android work profile setting gets a new label",
-          "detail": "The documented Android setting name changed from “Number of days work profile is allowed to be switched off” to “Maximum days to turn off work profile.” The documented values and limits did not change, so administrators should use the new label when searching the Android settings catalog.",
-          "product": "Intune Android settings catalog",
-          "sourceId": "doc-2026-12-22-ref-android-settings-01"
+          "title": "MDM user-scope changes can lag Windows enrollment joins",
+          "detail": "The enrollment guidance now states that scope changes may take time to propagate. During that interval, Windows joins—including OOBE joins—might use the previous scope and finish without initiating Intune enrollment.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-23-enable-automatic-mdm-01"
         },
         {
-          "title": "The Android setting documentation defines 0 as unrestricted",
-          "detail": "The documentation index now uses “Maximum days to turn off work profile” and states that entering 0 disables the restriction. This gives administrators a direct interpretation for that value.",
-          "product": "Intune Android Enterprise",
-          "sourceId": "doc-2026-12-22-index-04"
-        },
-        {
-          "title": "Diagnostics guidance adds Intune and tenant-region endpoint details",
-          "detail": "The collection instructions now link to Microsoft Intune network endpoints and explain how to find the tenant-region URLs required for diagnostics uploads. Network controls should allow both the listed endpoints and the applicable tenant-region URLs.",
-          "product": "Intune diagnostics",
+          "title": "Diagnostics guidance adds tenant-region upload URL instructions",
+          "detail": "Collect Diagnostics now links to Microsoft Intune network endpoints and explains how to find the tenant-region URLs required for diagnostics uploads. Network controls should allow the applicable endpoints.",
+          "product": "Intune",
           "sourceId": "doc-2026-12-22-collect-diagnostics-02"
         },
         {
-          "title": "The in-development page drops the automatic JIT registration entry",
-          "detail": "The roadmap no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release, including the previously stated Microsoft Authenticator and device SSO policy conditions. The update changes the published roadmap information; no administrator action is specified.",
-          "product": "Intune iOS/iPadOS device registration",
+          "title": "Android work-profile restriction receives a new setting label",
+          "detail": "The setting name changed from “Number of days work profile is allowed to be switched off” to “Maximum days to turn off work profile.” Its documented values and limits remain the same.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-22-ref-android-settings-01"
+        },
+        {
+          "title": "Automatic iOS/iPadOS JIT registration leaves the development roadmap",
+          "detail": "The In Development page no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release, including the stated Microsoft Authenticator and device SSO policy conditions.",
+          "product": "Intune",
           "sourceId": "doc-2026-12-22-in-development-03"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-22T02:21:45.925Z",
+      "generatedAt": "2026-12-23T20:17:27.288Z",
       "usage": {
-        "inputTokens": 1140,
-        "outputTokens": 1022,
-        "costUsd": 0.001454
+        "inputTokens": 1265,
+        "outputTokens": 1909,
+        "costUsd": 0.002544
       }
     }
   },
@@ -11749,37 +11771,37 @@
       }
     },
     "2026-12": {
-      "headline": "Windows MDM-only enrollment now requires manual Microsoft server URLs after CNAME support ends",
-      "overview": "December’s highest-impact Intune changes were enrollment lifecycle and compatibility changes rather than a broad feature launch. Beginning December 15, 2026, Windows MDM-only enrollment no longer supports DNS CNAME auto-discovery, so affected users must enter the Microsoft enrollment server URL. Microsoft also warned that five-digit Windows 11 revision numbers can invalidate upper OS-version limits ending in .9999. Apple guidance directs new User Enrollment devices to account-driven enrollment, while migrated automated-enrollment profiles require Company Portal on new enrollments. Android device administrator guidance now clearly limits GMS scenarios, with much of the remaining material focused on documentation and troubleshooting clarification.",
-      "adminImpact": "Revise Windows MDM-only enrollment instructions for manual Microsoft enrollment-server URL entry; existing devices and other enrollment methods are unaffected. Review and update Intune maximum OS-version limits that end in .9999 to accommodate five-digit Windows 11 revisions. Use account-driven enrollment for new Apple User Enrollment devices, and review migrated iOS/iPadOS automated-enrollment profiles because Company Portal is deployed as a required app on new enrollments even when the legacy profile specified No. Identify Android device administrator deployments on GMS devices and plan another Android management option; support documentation remains available only for some Android 15 and earlier devices without GMS.",
+      "headline": "Windows MDM-only enrollment loses CNAME discovery on December 15",
+      "overview": "December’s actionable changes center on Windows enrollment, Windows 11 compliance versioning, Apple enrollment lifecycle, and the Configuration Manager 2609 upgrade gate. Intune also explicitly narrows Android device administrator scope; much of the remaining material is wording, metadata, and formatting maintenance.",
+      "adminImpact": "Update Windows MDM-only enrollment instructions for manual Microsoft enrollment-server URL entry and audit upper OS-version limits ending in .9999. Use account-driven enrollment for new Apple User Enrollment devices, review Android device administrator deployments on GMS devices, and enable CMG enhanced security before upgrading existing gateways with Configuration Manager 2609.",
       "keyChanges": [
         {
-          "title": "CNAME discovery ends for Windows MDM-only enrollment",
-          "detail": "Starting December 15, Intune no longer supports DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Affected users must manually enter the Microsoft enrollment server URL; existing devices and other enrollment methods are unaffected.",
+          "title": "Windows MDM-only enrollment now requires manual server URLs",
+          "detail": "Starting December 15, 2026, Intune ends DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Users in affected enrollments must enter the Microsoft enrollment server URL manually; existing devices and other enrollment methods are unaffected.",
           "product": "Intune",
           "sourceId": "MC1509780"
         },
         {
-          "title": "Five-digit Windows revisions can trigger OS-limit noncompliance",
-          "detail": "Windows 11 build revision numbers now exceed four digits. Devices may be marked noncompliant when an Intune upper OS-version limit ends in .9999, so those limits should be reviewed and updated.",
+          "title": "Five-digit Windows 11 revisions can trigger false noncompliance",
+          "detail": "Windows 11 build revision numbers now exceed four digits. Intune configurations with upper OS-version limits ending in .9999 can mark devices noncompliant, so administrators should review and update those limits.",
           "product": "Intune",
           "sourceId": "MC1575953"
         },
         {
-          "title": "New Apple User Enrollment uses account-driven enrollment",
-          "detail": "Intune guidance states that Apple User Enrollment with the Company Portal is deprecated and unavailable for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
+          "title": "New Apple User Enrollment devices move to account-driven enrollment",
+          "detail": "Apple User Enrollment with the Intune Company Portal is deprecated and unavailable for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
           "product": "Intune",
           "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-11"
         },
         {
-          "title": "Migrated Apple enrollment profiles deploy Company Portal as required",
-          "detail": "For new enrollments using migrated iOS/iPadOS automated-enrollment profiles, Company Portal deploys as a required app even when the legacy profile set installation to No. Existing enrollments are unaffected.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-15-authentication-methods-for-apple-automated-device-enrollment-microsoft-intune-microsoft-learn-06"
+          "title": "Configuration Manager 2609 upgrades require CMG enhanced security",
+          "detail": "The updated 2609 guidance adds a blocking prerequisite requiring enhanced security on existing cloud management gateways before the upgrade. Administrators must enable the setting in the Configuration Manager console and complete the configuration workflow before retrying the prerequisite check.",
+          "product": "Configuration Manager",
+          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
         },
         {
-          "title": "Android device administrator scope is clarified for GMS devices",
-          "detail": "The updated guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS, with administrators directed toward other management options for affected deployments.",
+          "title": "Android device administrator management is unavailable on GMS devices",
+          "detail": "Intune guidance now specifies that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS; affected administrators should review alternative Android management options.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-restrictions-47"
         }
@@ -11787,27 +11809,21 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-22T02:21:45.925Z",
+      "generatedAt": "2026-12-23T20:17:27.288Z",
       "usage": {
         "inputTokens": 6816,
-        "outputTokens": 4887,
-        "costUsd": 0.007228
+        "outputTokens": 2646,
+        "costUsd": 0.004538
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-22T02:21:45.925Z",
+  "generatedAt": "2026-12-23T20:17:27.288Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-17": {
-      "inputTokens": 35955,
-      "outputTokens": 27402,
-      "requests": 6,
-      "costUsd": 0.040073
-    },
     "2026-11-18": {
       "inputTokens": 39636,
       "outputTokens": 28975,
@@ -11921,18 +11937,24 @@
       "outputTokens": 8979,
       "requests": 3,
       "costUsd": 0.012631
+    },
+    "2026-12-23": {
+      "inputTokens": 9101,
+      "outputTokens": 5132,
+      "requests": 3,
+      "costUsd": 0.007979
     }
   },
   "lastRun": {
-    "inputTokens": 9279,
-    "outputTokens": 8979,
+    "inputTokens": 9101,
+    "outputTokens": 5132,
     "requests": 3,
-    "costUsd": 0.012631
+    "costUsd": 0.007979
   },
   "totalUsage": {
-    "inputTokens": 4580342,
-    "outputTokens": 3051915,
-    "requests": 610,
-    "costUsd": 4.578365
+    "inputTokens": 4589443,
+    "outputTokens": 3057047,
+    "requests": 613,
+    "costUsd": 4.586344
   }
 }

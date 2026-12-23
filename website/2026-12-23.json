@@ -1,0 +1,61 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/device-enrollment/windows/enable-automatic-mdm.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 1,
+      "changes": 9,
+      "patch": "diff --git a/intune/device-enrollment/windows/enable-automatic-mdm.md b/intune/device-enrollment/windows/enable-automatic-mdm.md\nindex 77f1865e..0d0ba621 100644\n--- a/intune/device-enrollment/windows/enable-automatic-mdm.md\n+++ b/intune/device-enrollment/windows/enable-automatic-mdm.md\n@@ -13,8 +13,10 @@ feedback_system: Standard\n ms.service: microsoft-intune\n ms.collection: M365-identity-device-management\n ms.subservice: enrollment\n-ms.date: 2026-03-06T00:00:00Z\n+ms.date: 2026-12-21T00:00:00Z\n ms.topic: how-to\n+ai-usage: ai-assisted\n+ms.custom: msecd-doc-authoring-1033\n document_id: 2b67a8a1-4468-b2f4-f7c9-20665d3fc0db\n document_version_independent_id: 2b67a8a1-4468-b2f4-f7c9-20665d3fc0db\n original_content_git_url: https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/device-enrollment/windows/enable-automatic-mdm.md\n@@ -137,6 +139,11 @@ Intune also supports unlicensed admin access, which lets administrators sign in\n \r\n - Device users must access the Company Portal website through Microsoft Edge to view apps assigned for specific versions of Windows. Other browsers such as Google Chrome, Mozilla Firefox, and Internet Explorer do not support this type of filtering.\r\n - After enrollment, you'll see two records in the Microsoft Intune admin center if automatic MDM enrollment is disabled and devices are joined to Microsoft Entra ID. To stop the duplicate records, instruct users on joined devices to **Settings** &gt; **Accounts** &gt; **Access work or school**. Then they can **Connect** using the same account.\r\n+- **Allow time for MDM user scope changes to take effect.** Changes to **MDM user scope** (**None**, **Some**, or **All**) might not take effect immediately across Microsoft Entra services. During this propagation period, some device sign-ins might use the previous configuration.\r\n+\r\n+    If the previous configuration doesn't include the user in MDM user scope, Windows might complete the Microsoft Entra join without initiating Intune enrollment. Intune enrollment restrictions aren't evaluated when no enrollment request is made.\r\n+\r\n+    Before starting Windows device joins that depend on the updated scope, allow time for the change to take effect. This includes joins during the out-of-box experience (OOBE).\r\n \r\n ## Known issues\r\n \r\n",
+      "baseCommitSha": "36d1b43babb1e09fb6de70280cc91fb929bba9ab",
+      "commitSha": "59325be6161b89768410ca58cfe45fdb73434631",
+      "commitMessage": "Mirror Learn: 1 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-23 19:52:11 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/device-enrollment/windows/enable-automatic-mdm.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/device-enrollment/windows/enable-automatic-mdm",
+      "eventId": "intune-docs:59325be6161b89768410ca58cfe45fdb73434631:modified:intune/device-enrollment/windows/enable-automatic-mdm.md",
+      "firstSeenAt": "2026-12-23T20:17:21.469Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Allow MDM user scope changes to propagate before Windows joins",
+        "summary": "The documentation now explains that changes to MDM user scope may take time to propagate. During that period, Windows joins—including OOBE joins—might use the previous scope and complete without initiating Intune enrollment.",
+        "adminImpact": "Wait for the updated scope to take effect before starting dependent Windows joins; otherwise enrollment restrictions may not be evaluated.",
+        "actionRequired": true,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 1,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Microsoft Intune documentation files across 1 documentation area.",
+    "groups": [
+      {
+        "category": "Feature update",
+        "title": "intune/device-enrollment",
+        "summary": "The documentation now explains that changes to MDM user scope may take time to propagate. During that period, Windows joins—including OOBE joins—might use the previous scope and complete without initiating Intune enrollment.",
+        "sourceFiles": [
+          "intune/device-enrollment/windows/enable-automatic-mdm.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Feature update",
+        "headline": "intune/device-enrollment",
+        "detail": "The documentation now explains that changes to MDM user scope may take time to propagate. During that period, Windows joins—including OOBE joins—might use the previous scope and complete without initiating Intune enrollment."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

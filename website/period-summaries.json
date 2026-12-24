@@ -9015,6 +9015,52 @@
         "outputTokens": 577,
         "costUsd": 0.000896
       }
+    },
+    "2026-12-24": {
+      "headline": "Rootless Microsoft Tunnel, Azure load balancing, and client scenarios get deployment guidance",
+      "overview": "Sixteen new Intune pages build out a Microsoft Tunnel Gateway deployment collection, covering architecture, proxies, Linux hosts and certificates, Azure load balancing, highly available servers, clients, advanced settings, monitoring, logs, and troubleshooting. Notable additions document rootless MTG installation, IP-ban thresholds and commands, Azure Load Balancer PROXY Protocol guidance, and the reinstallation required when switching modes. The existing Tunnel overview now provides clearer supported-platform coverage and a direct link to the deployment walkthrough.",
+      "adminImpact": "Administrators planning Tunnel deployments can follow the new procedures from infrastructure planning through client configuration and operations. The Azure Monitor logging path requires virtual machines, while the client guidance says MDM and MAM scenarios cannot be applied together on one device. The supplied changes state no mandatory action or deadline for existing deployments.",
+      "keyChanges": [
+        {
+          "title": "Azure load-balanced deployments get a concrete infrastructure checklist",
+          "detail": "The Azure tutorial specifies resource groups, virtual networks, subnets, two RHEL 9.4 virtual machines, network interfaces, and inbound security rules for an advanced load-balanced Microsoft Tunnel deployment.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-24-tutorial-create-microsoft-tunnel-servers-and-networks-in-azure-microsoft-intune-microsoft-learn-07"
+        },
+        {
+          "title": "Rootless installation and IP-ban thresholds are documented together",
+          "detail": "The procedure covers rootless Microsoft Tunnel Gateway installation, IP-ban thresholds and commands, and Azure Load Balancer PROXY Protocol guidance. Switching between modes requires reinstallation.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-24-tutorial-configure-rootless-microsoft-tunnel-and-ip-bans-microsoft-intune-microsoft-learn-10"
+        },
+        {
+          "title": "MDM and MAM Tunnel client scenarios spell out a device limitation",
+          "detail": "The client guide covers Android and iOS MDM and MAM requirements, per-app and on-demand VPN examples, custom settings, and MAM certificate and licensing guidance. It states that MDM and MAM scenarios cannot be applied together on one device.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-24-tutorial-configure-microsoft-tunnel-client-scenarios-microsoft-intune-microsoft-learn-12"
+        },
+        {
+          "title": "Azure Monitor logging guidance specifies a VM-based collection path",
+          "detail": "The procedure uses a Log Analytics workspace, data collection rule, Syslog collection through Azure Monitor Agent, agent verification, and queries for Microsoft Tunnel server logs. Virtual machines are required; physical machines are unsupported.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-24-tutorial-collect-microsoft-tunnel-logs-with-azure-monitor-microsoft-intune-microsoft-learn-16"
+        },
+        {
+          "title": "Graph-based server settings and silent installation get a dedicated procedure",
+          "detail": "The tutorial explains how to configure advanced server settings through Microsoft Graph, including session timeouts and TLS ciphers, and covers silent reinstallation and new installation procedures. These settings are retained across server upgrades.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-24-tutorial-configure-microsoft-tunnel-settings-and-silent-installation-microsoft-intune-microsoft--11"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-24T02:21:40.443Z",
+      "usage": {
+        "inputTokens": 3450,
+        "outputTokens": 4705,
+        "costUsd": 0.006336
+      }
     }
   },
   "weeks": {
@@ -11223,43 +11269,49 @@
       }
     },
     "2026-12-21": {
-      "headline": "MDM scope changes may delay Intune enrollment during Windows joins",
-      "overview": "The week’s most consequential update documents a propagation delay after MDM user-scope changes: Windows joins, including OOBE joins, may use the previous scope and complete without initiating Intune enrollment. Other updates refine diagnostics network guidance, rename an Android work-profile setting, and remove an automatic iOS/iPadOS JIT-registration entry from the development roadmap.",
-      "adminImpact": "Allow updated MDM user scope to take effect before starting dependent Windows joins. For diagnostics uploads, verify access to the listed Intune endpoints and tenant-region URLs. Android administrators should search for the renamed setting, while the roadmap change calls for review of current planning references; no configuration action is stated.",
+      "headline": "New Microsoft Tunnel guide spans rootless deployment, high availability, monitoring, and troubleshooting",
+      "overview": "The week was dominated by a new Microsoft Tunnel Gateway deployment series covering architecture, proxies, certificates, single-server and highly available Azure deployments, client configuration, rootless installation, IP bans, load balancing, troubleshooting, logging, and health monitoring. The most consequential separate clarification concerns Automatic MDM enrollment: Windows joins can temporarily use the previous MDM user scope while changes propagate. Smaller updates renamed an Android Enterprise setting, documented its value of 0, and added tenant-region endpoint guidance for diagnostics uploads.",
+      "adminImpact": "Administrators planning or operating Microsoft Tunnel deployments now have a centralized, scenario-based set of procedures, including important prerequisites and limitations such as the need to reinstall when switching Tunnel modes and the requirement for virtual machines when using Azure Monitor log collection. Administrators changing MDM user scope should allow the change to propagate before starting dependent Windows joins, or enrollment might not begin under the intended scope.",
       "keyChanges": [
         {
-          "title": "MDM user-scope changes can lag Windows enrollment joins",
-          "detail": "The enrollment guidance now states that scope changes may take time to propagate. During that interval, Windows joins—including OOBE joins—might use the previous scope and finish without initiating Intune enrollment.",
-          "product": "Intune",
+          "title": "Microsoft Tunnel deployment guidance is reorganized into an end-to-end series",
+          "detail": "A new landing page brings together architecture, proxy, server, certificate, client, deployment, troubleshooting, monitoring, and management guidance. The related tutorials provide separate paths for single-server and highly available deployments.",
+          "product": "Intune — Microsoft Tunnel Gateway",
+          "sourceId": "doc-2026-12-24-microsoft-tunnel-deployment-documentation-microsoft-intune-microsoft-learn-01"
+        },
+        {
+          "title": "Rootless Tunnel installation and IP-ban configuration are documented",
+          "detail": "The new tutorial covers rootless Microsoft Tunnel Gateway installation, IP-ban thresholds and commands, and Azure Load Balancer use with PROXY Protocol. It also states that switching between modes requires reinstallation.",
+          "product": "Intune — Microsoft Tunnel Gateway",
+          "sourceId": "doc-2026-12-24-tutorial-configure-rootless-microsoft-tunnel-and-ip-bans-microsoft-intune-microsoft-learn-10"
+        },
+        {
+          "title": "Highly available Azure Tunnel deployments receive detailed setup procedures",
+          "detail": "The new guide documents installing highly available gateways on Azure RHEL virtual machines, including networking, Podman, gateway registration, Conditional Access, and an Android client example. Related guidance covers Azure Load Balancer frontend and backend configuration, public DNS, TLS, and Intune site configuration.",
+          "product": "Intune — Microsoft Tunnel Gateway",
+          "sourceId": "doc-2026-12-24-tutorial-install-highly-available-microsoft-tunnel-gateways-microsoft-intune-microsoft-learn-09"
+        },
+        {
+          "title": "Azure Monitor logging guidance adds a concrete infrastructure limitation",
+          "detail": "Administrators can centralize logs from multiple Tunnel Gateway servers by creating a Log Analytics workspace and data collection rule, configuring Syslog collection with Azure Monitor Agent, and querying the logs. The documented solution requires virtual machines; physical machines are unsupported.",
+          "product": "Intune — Microsoft Tunnel Gateway",
+          "sourceId": "doc-2026-12-24-tutorial-collect-microsoft-tunnel-logs-with-azure-monitor-microsoft-intune-microsoft-learn-16"
+        },
+        {
+          "title": "Automatic MDM scope changes are documented as eventually propagating",
+          "detail": "After the MDM user scope changes, Windows joins—including OOBE joins—might continue using the previous scope and complete without initiating Intune enrollment until the change propagates. Administrators should wait before starting joins that depend on the new scope.",
+          "product": "Intune — Automatic MDM enrollment",
           "sourceId": "doc-2026-12-23-enable-automatic-mdm-01"
-        },
-        {
-          "title": "Diagnostics guidance adds tenant-region upload URL instructions",
-          "detail": "Collect Diagnostics now links to Microsoft Intune network endpoints and explains how to find the tenant-region URLs required for diagnostics uploads. Network controls should allow the applicable endpoints.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-22-collect-diagnostics-02"
-        },
-        {
-          "title": "Android work-profile restriction receives a new setting label",
-          "detail": "The setting name changed from “Number of days work profile is allowed to be switched off” to “Maximum days to turn off work profile.” Its documented values and limits remain the same.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-22-ref-android-settings-01"
-        },
-        {
-          "title": "Automatic iOS/iPadOS JIT registration leaves the development roadmap",
-          "detail": "The In Development page no longer lists automatic JIT registration for eligible iOS/iPadOS tenants with the 2611 release, including the stated Microsoft Authenticator and device SSO policy conditions.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-22-in-development-03"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-23T20:17:27.288Z",
+      "generatedAt": "2026-12-24T02:21:40.443Z",
       "usage": {
-        "inputTokens": 1265,
-        "outputTokens": 1909,
-        "costUsd": 0.002544
+        "inputTokens": 3821,
+        "outputTokens": 2281,
+        "costUsd": 0.003501
       }
     }
   },
@@ -11771,37 +11823,37 @@
       }
     },
     "2026-12": {
-      "headline": "Windows MDM-only enrollment loses CNAME discovery on December 15",
-      "overview": "December’s actionable changes center on Windows enrollment, Windows 11 compliance versioning, Apple enrollment lifecycle, and the Configuration Manager 2609 upgrade gate. Intune also explicitly narrows Android device administrator scope; much of the remaining material is wording, metadata, and formatting maintenance.",
-      "adminImpact": "Update Windows MDM-only enrollment instructions for manual Microsoft enrollment-server URL entry and audit upper OS-version limits ending in .9999. Use account-driven enrollment for new Apple User Enrollment devices, review Android device administrator deployments on GMS devices, and enable CMG enhanced security before upgrading existing gateways with Configuration Manager 2609.",
+      "headline": "Windows MDM-only enrollment loses CNAME discovery, forcing manual server URLs",
+      "overview": "December’s clearest operational changes are the December 15 end of DNS CNAME auto-discovery for Windows MDM-only enrollment, a blocking CMG enhanced-security check for Configuration Manager 2609, and the need to review Intune OS-version limits for five-digit Windows 11 revisions. Enrollment guidance also directs new Apple User Enrollment deployments to account-driven enrollment and clarifies that Android device administrator management is unavailable on GMS devices. New Microsoft Tunnel deployment tutorials and many wording and metadata refreshes were secondary.",
+      "adminImpact": "Revise Windows MDM-only enrollment instructions for manual enrollment-server URL entry and audit Intune upper OS-version limits ending in .9999. Before upgrading to Configuration Manager 2609, enable CMG enhanced security and complete the required configuration workflow. Use account-driven enrollment for new Apple User Enrollment devices. Identify Android device-administrator-managed GMS devices and plan migration to another Android management option.",
       "keyChanges": [
         {
-          "title": "Windows MDM-only enrollment now requires manual server URLs",
-          "detail": "Starting December 15, 2026, Intune ends DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Users in affected enrollments must enter the Microsoft enrollment server URL manually; existing devices and other enrollment methods are unaffected.",
+          "title": "Windows MDM-only enrollment switches from CNAME discovery to manual server URLs",
+          "detail": "Starting December 15, 2026, Intune no longer supports DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Affected users must enter the Microsoft enrollment server URL; existing devices and other enrollment methods are unaffected.",
           "product": "Intune",
           "sourceId": "MC1509780"
         },
         {
-          "title": "Five-digit Windows 11 revisions can trigger false noncompliance",
-          "detail": "Windows 11 build revision numbers now exceed four digits. Intune configurations with upper OS-version limits ending in .9999 can mark devices noncompliant, so administrators should review and update those limits.",
-          "product": "Intune",
-          "sourceId": "MC1575953"
-        },
-        {
-          "title": "New Apple User Enrollment devices move to account-driven enrollment",
-          "detail": "Apple User Enrollment with the Intune Company Portal is deprecated and unavailable for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the enrollment profile remain supported.",
-          "product": "Intune",
-          "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-11"
-        },
-        {
-          "title": "Configuration Manager 2609 upgrades require CMG enhanced security",
-          "detail": "The updated 2609 guidance adds a blocking prerequisite requiring enhanced security on existing cloud management gateways before the upgrade. Administrators must enable the setting in the Configuration Manager console and complete the configuration workflow before retrying the prerequisite check.",
+          "title": "Configuration Manager 2609 upgrades now require CMG enhanced security",
+          "detail": "The 2609 prerequisite check blocks upgrades when existing cloud management gateways lack enhanced security. Enable CMG enhanced security in the Configuration Manager console and complete the workflow before retrying the check.",
           "product": "Configuration Manager",
           "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
         },
         {
-          "title": "Android device administrator management is unavailable on GMS devices",
-          "detail": "Intune guidance now specifies that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS; affected administrators should review alternative Android management options.",
+          "title": "Five-digit Windows 11 revisions can break Intune upper OS-version limits",
+          "detail": "Windows 11 revision numbers now exceed four digits. Policies capped at a revision ending in .9999 can mark devices noncompliant and cause access issues, so administrators should review and update their upper OS-version limits.",
+          "product": "Intune",
+          "sourceId": "MC1575953"
+        },
+        {
+          "title": "Apple User Enrollment with Company Portal is unavailable for new enrollments",
+          "detail": "The Company Portal-based Apple User Enrollment profile is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the profile remain supported.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-11"
+        },
+        {
+          "title": "Android device administrator management is deprecated on GMS devices",
+          "detail": "Intune guidance now specifies that device administrator management is unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS.",
           "product": "Intune",
           "sourceId": "doc-2026-12-01-restrictions-47"
         }
@@ -11809,27 +11861,21 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-23T20:17:27.288Z",
+      "generatedAt": "2026-12-24T02:21:40.443Z",
       "usage": {
-        "inputTokens": 6816,
-        "outputTokens": 2646,
-        "costUsd": 0.004538
+        "inputTokens": 6951,
+        "outputTokens": 3708,
+        "costUsd": 0.00584
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-23T20:17:27.288Z",
+  "generatedAt": "2026-12-24T02:21:40.443Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-18": {
-      "inputTokens": 39636,
-      "outputTokens": 28975,
-      "requests": 6,
-      "costUsd": 0.042697
-    },
     "2026-11-19": {
       "inputTokens": 36276,
       "outputTokens": 32024,
@@ -11943,18 +11989,24 @@
       "outputTokens": 5132,
       "requests": 3,
       "costUsd": 0.007979
+    },
+    "2026-12-24": {
+      "inputTokens": 14222,
+      "outputTokens": 10694,
+      "requests": 3,
+      "costUsd": 0.015677
     }
   },
   "lastRun": {
-    "inputTokens": 9101,
-    "outputTokens": 5132,
+    "inputTokens": 14222,
+    "outputTokens": 10694,
     "requests": 3,
-    "costUsd": 0.007979
+    "costUsd": 0.015677
   },
   "totalUsage": {
-    "inputTokens": 4589443,
-    "outputTokens": 3057047,
-    "requests": 613,
-    "costUsd": 4.586344
+    "inputTokens": 4603665,
+    "outputTokens": 3067741,
+    "requests": 616,
+    "costUsd": 4.602021
   }
 }

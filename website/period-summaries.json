@@ -9061,6 +9061,28 @@
         "outputTokens": 4705,
         "costUsd": 0.006336
       }
+    },
+    "2026-12-31": {
+      "headline": "Tunnel MAM for iOS adds documented logging-callback guidance for SDK developers",
+      "overview": "The period contained one Intune update focused on the Apple Tunnel MAM for iOS SDK. The guidance now describes a logging callback for collecting and processing logs, while retaining the requirement for developers to implement the logging delegate and logging calls.",
+      "adminImpact": "No administrator action is stated. The update primarily informs developers integrating the Tunnel MAM for iOS SDK.",
+      "keyChanges": [
+        {
+          "title": "Tunnel MAM for iOS logging callback guidance",
+          "detail": "The updated guidance describes a callback for collecting and processing logs and continues to state that developers must implement the logging delegate and logging calls.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-31-tunnel-mam-ios-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-31T02:21:30.659Z",
+      "usage": {
+        "inputTokens": 994,
+        "outputTokens": 689,
+        "costUsd": 0.001026
+      }
     }
   },
   "weeks": {
@@ -11313,6 +11335,28 @@
         "outputTokens": 2281,
         "costUsd": 0.003501
       }
+    },
+    "2026-12-28": {
+      "headline": "Tunnel for MAM on iOS adds logging-callback guidance for SDK developers",
+      "overview": "The period contains one Intune documentation update. Tunnel MAM for iOS now describes a logging callback for collecting and processing logs, while retaining guidance that developers must implement the logging delegate and logging calls.",
+      "adminImpact": "No administrator action is stated. The update primarily informs developers integrating the Tunnel MAM iOS SDK.",
+      "keyChanges": [
+        {
+          "title": "Tunnel MAM for iOS documents logging callback behavior",
+          "detail": "The documentation now explains a logging callback used to collect and process logs. Developers must still implement the logging delegate and the logging calls.",
+          "product": "Intune",
+          "sourceId": "doc-2026-12-31-tunnel-mam-ios-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-31T02:21:30.659Z",
+      "usage": {
+        "inputTokens": 810,
+        "outputTokens": 383,
+        "costUsd": 0.000622
+      }
     }
   },
   "months": {
@@ -11824,82 +11868,58 @@
     },
     "2026-12": {
       "headline": "Windows MDM-only enrollment loses CNAME discovery, forcing manual server URLs",
-      "overview": "December’s clearest operational changes are the December 15 end of DNS CNAME auto-discovery for Windows MDM-only enrollment, a blocking CMG enhanced-security check for Configuration Manager 2609, and the need to review Intune OS-version limits for five-digit Windows 11 revisions. Enrollment guidance also directs new Apple User Enrollment deployments to account-driven enrollment and clarifies that Android device administrator management is unavailable on GMS devices. New Microsoft Tunnel deployment tutorials and many wording and metadata refreshes were secondary.",
-      "adminImpact": "Revise Windows MDM-only enrollment instructions for manual enrollment-server URL entry and audit Intune upper OS-version limits ending in .9999. Before upgrading to Configuration Manager 2609, enable CMG enhanced security and complete the required configuration workflow. Use account-driven enrollment for new Apple User Enrollment devices. Identify Android device-administrator-managed GMS devices and plan migration to another Android management option.",
+      "overview": "Intune ended DNS CNAME-based auto-discovery for Windows MDM-only enrollment on December 15, 2026, requiring affected users to enter the Microsoft enrollment server URL manually. The month also exposed a five-digit Windows 11 revision compatibility risk, moved new Apple User Enrollment devices to account-driven enrollment, and clarified Android device administrator scope. Separately, Configuration Manager 2609 now blocks upgrades when CMG enhanced security is not enabled.",
+      "adminImpact": "Update Windows MDM-only enrollment instructions for manual server-URL entry; existing devices and other enrollment methods are unaffected. Audit Intune maximum OS-version limits, especially upper bounds ending in .9999, to accommodate five-digit revisions. Enable CMG enhanced security before upgrading existing Configuration Manager 2609 environments. Use account-driven enrollment for new Apple User Enrollment devices and review DA-managed GMS Android devices for migration to another management option.",
       "keyChanges": [
         {
-          "title": "Windows MDM-only enrollment switches from CNAME discovery to manual server URLs",
-          "detail": "Starting December 15, 2026, Intune no longer supports DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Affected users must enter the Microsoft enrollment server URL; existing devices and other enrollment methods are unaffected.",
-          "product": "Intune",
+          "title": "Windows MDM-only enrollment loses DNS CNAME auto-discovery",
+          "detail": "Starting December 15, Intune no longer supports DNS CNAME-based auto-discovery for Windows MDM-only enrollment. Affected users must enter the Microsoft enrollment server URL manually; existing devices and other enrollment methods are unaffected.",
+          "product": "Intune — Windows MDM-only enrollment",
           "sourceId": "MC1509780"
         },
         {
-          "title": "Configuration Manager 2609 upgrades now require CMG enhanced security",
-          "detail": "The 2609 prerequisite check blocks upgrades when existing cloud management gateways lack enhanced security. Enable CMG enhanced security in the Configuration Manager console and complete the workflow before retrying the check.",
-          "product": "Configuration Manager",
-          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
-        },
-        {
-          "title": "Five-digit Windows 11 revisions can break Intune upper OS-version limits",
-          "detail": "Windows 11 revision numbers now exceed four digits. Policies capped at a revision ending in .9999 can mark devices noncompliant and cause access issues, so administrators should review and update their upper OS-version limits.",
-          "product": "Intune",
+          "title": "Five-digit Windows 11 revisions can invalidate upper OS limits",
+          "detail": "Windows 11 build revision numbers now exceed four digits. Devices can be marked noncompliant when an Intune upper OS-version limit ends in .9999, so configurations should be reviewed and updated for five-digit revisions.",
+          "product": "Intune — compliance OS version limits",
           "sourceId": "MC1575953"
         },
         {
-          "title": "Apple User Enrollment with Company Portal is unavailable for new enrollments",
-          "detail": "The Company Portal-based Apple User Enrollment profile is deprecated and no longer available for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices with the profile remain supported.",
-          "product": "Intune",
+          "title": "Configuration Manager 2609 adds a CMG enhanced-security upgrade gate",
+          "detail": "The 2609 prerequisite check blocks upgrades of existing cloud management gateways when CMG enhanced security is not enabled. Administrators must enable the setting in the Configuration Manager console before retrying the upgrade check.",
+          "product": "Configuration Manager — version 2609",
+          "sourceId": "doc-2026-12-15-what-s-new-in-version-2609-configuration-manager-microsoft-learn-58"
+        },
+        {
+          "title": "New Apple User Enrollment devices move to account-driven enrollment",
+          "detail": "Apple User Enrollment with the Intune Company Portal is deprecated and unavailable for newly enrolled devices. New enrollments should use account-driven enrollment, while existing devices using the enrollment profile remain supported.",
+          "product": "Intune — Apple User Enrollment",
           "sourceId": "doc-2026-12-15-overview-of-apple-user-enrollment-in-microsoft-intune-microsoft-intune-microsoft-learn-11"
         },
         {
-          "title": "Android device administrator management is deprecated on GMS devices",
-          "detail": "Intune guidance now specifies that device administrator management is unavailable on devices with Google Mobile Services. Support documentation remains available for some Android 15 and earlier devices without GMS.",
-          "product": "Intune",
+          "title": "Android device administrator support is scoped around GMS availability",
+          "detail": "Updated Intune guidance states that Android device administrator management is deprecated and unavailable on devices with Google Mobile Services. Support documentation remains for some Android 15 and earlier devices without GMS, so administrators should review affected devices and alternative management options.",
+          "product": "Intune — Android device administrator management",
           "sourceId": "doc-2026-12-01-restrictions-47"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-24T02:21:40.443Z",
+      "generatedAt": "2026-12-31T02:21:30.659Z",
       "usage": {
-        "inputTokens": 6951,
-        "outputTokens": 3708,
-        "costUsd": 0.00584
+        "inputTokens": 7044,
+        "outputTokens": 6353,
+        "costUsd": 0.009032
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-24T02:21:40.443Z",
+  "generatedAt": "2026-12-31T02:21:30.659Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-19": {
-      "inputTokens": 36276,
-      "outputTokens": 32024,
-      "requests": 6,
-      "costUsd": 0.045684
-    },
-    "2026-11-21": {
-      "inputTokens": 18895,
-      "outputTokens": 17595,
-      "requests": 3,
-      "costUsd": 0.024893
-    },
-    "2026-11-24": {
-      "inputTokens": 8876,
-      "outputTokens": 6220,
-      "requests": 3,
-      "costUsd": 0.009239
-    },
-    "2026-11-25": {
-      "inputTokens": 8896,
-      "outputTokens": 8795,
-      "requests": 3,
-      "costUsd": 0.012333
-    },
     "2026-11-26": {
       "inputTokens": 18695,
       "outputTokens": 21114,
@@ -11995,18 +12015,24 @@
       "outputTokens": 10694,
       "requests": 3,
       "costUsd": 0.015677
+    },
+    "2026-12-31": {
+      "inputTokens": 8848,
+      "outputTokens": 7425,
+      "requests": 3,
+      "costUsd": 0.01068
     }
   },
   "lastRun": {
-    "inputTokens": 14222,
-    "outputTokens": 10694,
+    "inputTokens": 8848,
+    "outputTokens": 7425,
     "requests": 3,
-    "costUsd": 0.015677
+    "costUsd": 0.01068
   },
   "totalUsage": {
-    "inputTokens": 4603665,
-    "outputTokens": 3067741,
-    "requests": 616,
-    "costUsd": 4.602021
+    "inputTokens": 4612513,
+    "outputTokens": 3075166,
+    "requests": 619,
+    "costUsd": 4.612701
   }
 }

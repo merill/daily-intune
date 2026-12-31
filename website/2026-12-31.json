@@ -1,0 +1,61 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "intune/developer/app-sdk/tunnel-mam-ios.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 5,
+      "changes": 6,
+      "patch": "diff --git a/intune/developer/app-sdk/tunnel-mam-ios.md b/intune/developer/app-sdk/tunnel-mam-ios.md\nindex 744d03a1..8b079ad9 100644\n--- a/intune/developer/app-sdk/tunnel-mam-ios.md\n+++ b/intune/developer/app-sdk/tunnel-mam-ios.md\n@@ -269,13 +269,9 @@ The `MicrosoftTunnelAPI` includes the following methods:\n     - `kLoggingSeverityMajor`\r\n     - `kLoggingSeverityCrit`\r\n \r\n-Warning\r\n-\r\n-Don't use debug keys in deployed apps. The keys can log and show user identifiable information and security data.\r\n-\r\n ### Logging on iOS/iPadOS LOB apps\r\n \r\n-Integrating the SDK doesn't automatically enable logging. The developer must add the appropriate code to implement the logging delegate framework and make the appropriate logging calls. The specific implementation varies depending on the SDK and the developer's requirements.\r\n+The Tunnel for MAM SDK exposes a logging callback for customers to collect and process logs. The developer must add the appropriate code to implement the logging delegate framework and make the appropriate logging calls. The specific implementation varies depending on the SDK and the developer's requirements.\r\n \r\n The developer should:\r\n \r\n",
+      "baseCommitSha": "c582238311b5253ff5dcefeb28007e00ed864aac",
+      "commitSha": "b847c0ea09b6051ddd9455c0c336767a0c16e220",
+      "commitMessage": "Mirror Learn: 1 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-31 01:52:03 +0000",
+      "githubUrl": "https://github.com/merill/intune-docs-mirror/blob/main/intune/developer/app-sdk/tunnel-mam-ios.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/intune/developer/app-sdk/tunnel-mam-ios",
+      "eventId": "intune-docs:b847c0ea09b6051ddd9455c0c336767a0c16e220:modified:intune/developer/app-sdk/tunnel-mam-ios.md",
+      "firstSeenAt": "2026-12-31T02:21:25.347Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Tunnel for MAM iOS logging guidance updated",
+        "summary": "The documentation now describes a logging callback for collecting and processing logs, while retaining guidance that developers must implement the logging delegate and logging calls.",
+        "adminImpact": "No administrator action is stated; this primarily informs SDK developers.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 1,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Microsoft Intune documentation files across 1 documentation area.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "intune/developer",
+        "summary": "The documentation now describes a logging callback for collecting and processing logs, while retaining guidance that developers must implement the logging delegate and logging calls.",
+        "sourceFiles": [
+          "intune/developer/app-sdk/tunnel-mam-ios.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "intune/developer",
+        "detail": "The documentation now describes a logging callback for collecting and processing logs, while retaining guidance that developers must implement the logging delegate and logging calls."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
